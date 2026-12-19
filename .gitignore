@@ -31,6 +31,10 @@ desktop.ini
 *.key
 *.pem
 
+# Website build outputs
+website/node_modules/
+website/dist/
+
 # Temporary working dirs
 Source_Code/_slide_figs/
 Source_Code/_slide_pngs/

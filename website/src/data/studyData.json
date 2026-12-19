@@ -1,0 +1,1466 @@
+{
+  "meta": {
+    "title": "Beyond Basic Testing",
+    "subtitle": "Functional Correctness, Bug Taxonomy, and Failure Modes in LLM-Generated MIPS32 Code",
+    "course": "ECE342 \u00b7 Computer Organization \u00b7 Fall 2026",
+    "repoUrl": "https://github.com/Bahaa-E/mips32-llm-testing-research",
+    "releaseUrl": "https://github.com/Bahaa-E/mips32-llm-testing-research/releases/tag/v1.0.0",
+    "paperUrl": "https://github.com/Bahaa-E/mips32-llm-testing-research/blob/main/MIPS_IEEE_Paper.pdf",
+    "workbookUrl": "https://github.com/Bahaa-E/mips32-llm-testing-research/blob/main/MIPS_Results.xlsx",
+    "slidesPdfUrl": "https://github.com/Bahaa-E/mips32-llm-testing-research/blob/main/MIPS_Presentation.pdf",
+    "slidesPptxUrl": "https://github.com/Bahaa-E/mips32-llm-testing-research/blob/main/MIPS_Presentation.pptx",
+    "reproZipUrl": "https://github.com/Bahaa-E/mips32-llm-testing-research/releases/download/v1.0.0/mips32-llm-testing-research-v1.0.0-reproducibility.zip"
+  },
+  "counters": {
+    "planned": 2400,
+    "tasks": 30,
+    "configs": 8,
+    "extracted": 2247,
+    "assembled": 2140,
+    "ordinaryPass": 1771,
+    "fullPass": 1565,
+    "refPositions": 8010
+  },
+  "exclusions": {
+    "uncertain": 2,
+    "lengthStops": 141,
+    "emptyOverlap": 110,
+    "ambiguousFences": 6,
+    "invalidFences": 4,
+    "assemblyRejects": 107
+  },
+  "configs": [
+    {
+      "id": "GPT_Light",
+      "name": "GPT-6.3 Light",
+      "track": "chat",
+      "license": "Commercial (closed)",
+      "maxTokens": "UI",
+      "planned": 300,
+      "available": 300,
+      "nonempty": 300,
+      "extracted": 300,
+      "assembled": 300,
+      "o3Pass": 300,
+      "o3e8Pass": 300,
+      "paired": 300,
+      "full267Pass": 300,
+      "targetWrong": 0,
+      "randomMean": 0.0
+    },
+    {
+      "id": "GPT_Medium",
+      "name": "GPT-6.3 Medium",
+      "track": "chat",
+      "license": "Commercial (closed)",
+      "maxTokens": "UI",
+      "planned": 300,
+      "available": 300,
+      "nonempty": 300,
+      "extracted": 300,
+      "assembled": 300,
+      "o3Pass": 300,
+      "o3e8Pass": 300,
+      "paired": 300,
+      "full267Pass": 300,
+      "targetWrong": 0,
+      "randomMean": 0.0
+    },
+    {
+      "id": "GPT_High",
+      "name": "GPT-6.3 High",
+      "track": "chat",
+      "license": "Commercial (closed)",
+      "maxTokens": "UI",
+      "planned": 300,
+      "available": 300,
+      "nonempty": 300,
+      "extracted": 300,
+      "assembled": 300,
+      "o3Pass": 300,
+      "o3e8Pass": 300,
+      "paired": 300,
+      "full267Pass": 300,
+      "targetWrong": 0,
+      "randomMean": 0.0
+    },
+    {
+      "id": "Gemini",
+      "name": "Gemini 3.1 Flash Lite",
+      "track": "api",
+      "license": "Commercial (closed)",
+      "maxTokens": "4,096",
+      "planned": 300,
+      "available": 300,
+      "nonempty": 300,
+      "extracted": 300,
+      "assembled": 296,
+      "o3Pass": 258,
+      "o3e8Pass": 234,
+      "paired": 248,
+      "full267Pass": 234,
+      "targetWrong": 14,
+      "randomMean": 11.0312
+    },
+    {
+      "id": "Cohere",
+      "name": "Cohere Command A",
+      "track": "api",
+      "license": "Open (CC-BY-NC 4.0)",
+      "maxTokens": "4,096",
+      "planned": 300,
+      "available": 300,
+      "nonempty": 300,
+      "extracted": 300,
+      "assembled": 265,
+      "o3Pass": 124,
+      "o3e8Pass": 67,
+      "paired": 90,
+      "full267Pass": 67,
+      "targetWrong": 23,
+      "randomMean": 15.75
+    },
+    {
+      "id": "Q4096",
+      "name": "Qwen4 Thinking 4096",
+      "track": "api",
+      "license": "Open (Apache 2.0)",
+      "maxTokens": "4,096",
+      "planned": 300,
+      "available": 298,
+      "nonempty": 210,
+      "extracted": 184,
+      "assembled": 176,
+      "o3Pass": 139,
+      "o3e8Pass": 125,
+      "paired": 130,
+      "full267Pass": 120,
+      "targetWrong": 5,
+      "randomMean": 9.375
+    },
+    {
+      "id": "Q8192",
+      "name": "Qwen4 Thinking 8192",
+      "track": "api",
+      "license": "Open (Apache 2.0)",
+      "maxTokens": "8,192",
+      "planned": 300,
+      "available": 300,
+      "nonempty": 278,
+      "extracted": 270,
+      "assembled": 250,
+      "o3Pass": 208,
+      "o3e8Pass": 182,
+      "paired": 194,
+      "full267Pass": 174,
+      "targetWrong": 14,
+      "randomMean": 16.5625
+    },
+    {
+      "id": "Qoff",
+      "name": "Qwen4 No Thinking 8192",
+      "track": "api",
+      "license": "Open (Apache 2.0)",
+      "maxTokens": "8,192",
+      "planned": 300,
+      "available": 300,
+      "nonempty": 300,
+      "extracted": 293,
+      "assembled": 253,
+      "o3Pass": 142,
+      "o3e8Pass": 73,
+      "paired": 109,
+      "full267Pass": 70,
+      "targetWrong": 39,
+      "randomMean": 32.875
+    }
+  ],
+  "funnel": [
+    {
+      "stage": "Planned",
+      "chat": 900,
+      "api": 1500,
+      "total": 2400
+    },
+    {
+      "stage": "Received",
+      "chat": 900,
+      "api": 1498,
+      "total": 2398
+    },
+    {
+      "stage": "Non-empty",
+      "chat": 900,
+      "api": 1388,
+      "total": 2288
+    },
+    {
+      "stage": "Extracted",
+      "chat": 900,
+      "api": 1347,
+      "total": 2247
+    },
+    {
+      "stage": "Assembled",
+      "chat": 900,
+      "api": 1240,
+      "total": 2140
+    },
+    {
+      "stage": "O3 Pass",
+      "chat": 900,
+      "api": 871,
+      "total": 1771
+    },
+    {
+      "stage": "O3+E8 Pass",
+      "chat": 900,
+      "api": 681,
+      "total": 1581
+    },
+    {
+      "stage": "All 267 Pass",
+      "chat": 900,
+      "api": 665,
+      "total": 1565
+    }
+  ],
+  "modelByFamily": [
+    {
+      "config": "GPT_Light",
+      "family": "A",
+      "planned": 60,
+      "o3Pct": 100.0,
+      "o3e8Pct": 100.0,
+      "fullPct": 100.0,
+      "fullCount": 60
+    },
+    {
+      "config": "GPT_Light",
+      "family": "L",
+      "planned": 60,
+      "o3Pct": 100.0,
+      "o3e8Pct": 100.0,
+      "fullPct": 100.0,
+      "fullCount": 60
+    },
+    {
+      "config": "GPT_Light",
+      "family": "V",
+      "planned": 60,
+      "o3Pct": 100.0,
+      "o3e8Pct": 100.0,
+      "fullPct": 100.0,
+      "fullCount": 60
+    },
+    {
+      "config": "GPT_Light",
+      "family": "P",
+      "planned": 60,
+      "o3Pct": 100.0,
+      "o3e8Pct": 100.0,
+      "fullPct": 100.0,
+      "fullCount": 60
+    },
+    {
+      "config": "GPT_Light",
+      "family": "R",
+      "planned": 60,
+      "o3Pct": 100.0,
+      "o3e8Pct": 100.0,
+      "fullPct": 100.0,
+      "fullCount": 60
+    },
+    {
+      "config": "GPT_Medium",
+      "family": "A",
+      "planned": 60,
+      "o3Pct": 100.0,
+      "o3e8Pct": 100.0,
+      "fullPct": 100.0,
+      "fullCount": 60
+    },
+    {
+      "config": "GPT_Medium",
+      "family": "L",
+      "planned": 60,
+      "o3Pct": 100.0,
+      "o3e8Pct": 100.0,
+      "fullPct": 100.0,
+      "fullCount": 60
+    },
+    {
+      "config": "GPT_Medium",
+      "family": "V",
+      "planned": 60,
+      "o3Pct": 100.0,
+      "o3e8Pct": 100.0,
+      "fullPct": 100.0,
+      "fullCount": 60
+    },
+    {
+      "config": "GPT_Medium",
+      "family": "P",
+      "planned": 60,
+      "o3Pct": 100.0,
+      "o3e8Pct": 100.0,
+      "fullPct": 100.0,
+      "fullCount": 60
+    },
+    {
+      "config": "GPT_Medium",
+      "family": "R",
+      "planned": 60,
+      "o3Pct": 100.0,
+      "o3e8Pct": 100.0,
+      "fullPct": 100.0,
+      "fullCount": 60
+    },
+    {
+      "config": "GPT_High",
+      "family": "A",
+      "planned": 60,
+      "o3Pct": 100.0,
+      "o3e8Pct": 100.0,
+      "fullPct": 100.0,
+      "fullCount": 60
+    },
+    {
+      "config": "GPT_High",
+      "family": "L",
+      "planned": 60,
+      "o3Pct": 100.0,
+      "o3e8Pct": 100.0,
+      "fullPct": 100.0,
+      "fullCount": 60
+    },
+    {
+      "config": "GPT_High",
+      "family": "V",
+      "planned": 60,
+      "o3Pct": 100.0,
+      "o3e8Pct": 100.0,
+      "fullPct": 100.0,
+      "fullCount": 60
+    },
+    {
+      "config": "GPT_High",
+      "family": "P",
+      "planned": 60,
+      "o3Pct": 100.0,
+      "o3e8Pct": 100.0,
+      "fullPct": 100.0,
+      "fullCount": 60
+    },
+    {
+      "config": "GPT_High",
+      "family": "R",
+      "planned": 60,
+      "o3Pct": 100.0,
+      "o3e8Pct": 100.0,
+      "fullPct": 100.0,
+      "fullCount": 60
+    },
+    {
+      "config": "Gemini",
+      "family": "A",
+      "planned": 60,
+      "o3Pct": 100.0,
+      "o3e8Pct": 78.3,
+      "fullPct": 78.3,
+      "fullCount": 47
+    },
+    {
+      "config": "Gemini",
+      "family": "L",
+      "planned": 60,
+      "o3Pct": 90.0,
+      "o3e8Pct": 73.3,
+      "fullPct": 73.3,
+      "fullCount": 44
+    },
+    {
+      "config": "Gemini",
+      "family": "V",
+      "planned": 60,
+      "o3Pct": 86.7,
+      "o3e8Pct": 85.0,
+      "fullPct": 85.0,
+      "fullCount": 51
+    },
+    {
+      "config": "Gemini",
+      "family": "P",
+      "planned": 60,
+      "o3Pct": 66.7,
+      "o3e8Pct": 66.7,
+      "fullPct": 66.7,
+      "fullCount": 40
+    },
+    {
+      "config": "Gemini",
+      "family": "R",
+      "planned": 60,
+      "o3Pct": 86.7,
+      "o3e8Pct": 86.7,
+      "fullPct": 86.7,
+      "fullCount": 52
+    },
+    {
+      "config": "Cohere",
+      "family": "A",
+      "planned": 60,
+      "o3Pct": 73.3,
+      "o3e8Pct": 16.7,
+      "fullPct": 16.7,
+      "fullCount": 10
+    },
+    {
+      "config": "Cohere",
+      "family": "L",
+      "planned": 60,
+      "o3Pct": 26.7,
+      "o3e8Pct": 16.7,
+      "fullPct": 16.7,
+      "fullCount": 10
+    },
+    {
+      "config": "Cohere",
+      "family": "V",
+      "planned": 60,
+      "o3Pct": 40.0,
+      "o3e8Pct": 18.3,
+      "fullPct": 18.3,
+      "fullCount": 11
+    },
+    {
+      "config": "Cohere",
+      "family": "P",
+      "planned": 60,
+      "o3Pct": 25.0,
+      "o3e8Pct": 23.3,
+      "fullPct": 23.3,
+      "fullCount": 14
+    },
+    {
+      "config": "Cohere",
+      "family": "R",
+      "planned": 60,
+      "o3Pct": 41.7,
+      "o3e8Pct": 36.7,
+      "fullPct": 36.7,
+      "fullCount": 22
+    },
+    {
+      "config": "Q4096",
+      "family": "A",
+      "planned": 60,
+      "o3Pct": 56.7,
+      "o3e8Pct": 46.7,
+      "fullPct": 46.7,
+      "fullCount": 28
+    },
+    {
+      "config": "Q4096",
+      "family": "L",
+      "planned": 60,
+      "o3Pct": 26.7,
+      "o3e8Pct": 21.7,
+      "fullPct": 21.7,
+      "fullCount": 13
+    },
+    {
+      "config": "Q4096",
+      "family": "V",
+      "planned": 60,
+      "o3Pct": 56.7,
+      "o3e8Pct": 51.7,
+      "fullPct": 43.3,
+      "fullCount": 26
+    },
+    {
+      "config": "Q4096",
+      "family": "P",
+      "planned": 60,
+      "o3Pct": 50.0,
+      "o3e8Pct": 50.0,
+      "fullPct": 50.0,
+      "fullCount": 30
+    },
+    {
+      "config": "Q4096",
+      "family": "R",
+      "planned": 60,
+      "o3Pct": 41.7,
+      "o3e8Pct": 38.3,
+      "fullPct": 38.3,
+      "fullCount": 23
+    },
+    {
+      "config": "Q8192",
+      "family": "A",
+      "planned": 60,
+      "o3Pct": 81.7,
+      "o3e8Pct": 63.3,
+      "fullPct": 63.3,
+      "fullCount": 38
+    },
+    {
+      "config": "Q8192",
+      "family": "L",
+      "planned": 60,
+      "o3Pct": 60.0,
+      "o3e8Pct": 48.3,
+      "fullPct": 48.3,
+      "fullCount": 29
+    },
+    {
+      "config": "Q8192",
+      "family": "V",
+      "planned": 60,
+      "o3Pct": 71.7,
+      "o3e8Pct": 63.3,
+      "fullPct": 56.7,
+      "fullCount": 34
+    },
+    {
+      "config": "Q8192",
+      "family": "P",
+      "planned": 60,
+      "o3Pct": 75.0,
+      "o3e8Pct": 73.3,
+      "fullPct": 70.0,
+      "fullCount": 42
+    },
+    {
+      "config": "Q8192",
+      "family": "R",
+      "planned": 60,
+      "o3Pct": 58.3,
+      "o3e8Pct": 55.0,
+      "fullPct": 51.7,
+      "fullCount": 31
+    },
+    {
+      "config": "Qoff",
+      "family": "A",
+      "planned": 60,
+      "o3Pct": 58.3,
+      "o3e8Pct": 10.0,
+      "fullPct": 10.0,
+      "fullCount": 6
+    },
+    {
+      "config": "Qoff",
+      "family": "L",
+      "planned": 60,
+      "o3Pct": 36.7,
+      "o3e8Pct": 13.3,
+      "fullPct": 13.3,
+      "fullCount": 8
+    },
+    {
+      "config": "Qoff",
+      "family": "V",
+      "planned": 60,
+      "o3Pct": 53.3,
+      "o3e8Pct": 41.7,
+      "fullPct": 41.7,
+      "fullCount": 25
+    },
+    {
+      "config": "Qoff",
+      "family": "P",
+      "planned": 60,
+      "o3Pct": 55.0,
+      "o3e8Pct": 25.0,
+      "fullPct": 20.0,
+      "fullCount": 12
+    },
+    {
+      "config": "Qoff",
+      "family": "R",
+      "planned": 60,
+      "o3Pct": 33.3,
+      "o3e8Pct": 31.7,
+      "fullPct": 31.7,
+      "fullCount": 19
+    },
+    {
+      "config": "API_Subtotal",
+      "family": "A",
+      "planned": 300,
+      "o3Pct": 74.0,
+      "o3e8Pct": 43.0,
+      "fullPct": 43.0,
+      "fullCount": 129
+    },
+    {
+      "config": "API_Subtotal",
+      "family": "L",
+      "planned": 300,
+      "o3Pct": 48.0,
+      "o3e8Pct": 34.7,
+      "fullPct": 34.7,
+      "fullCount": 104
+    },
+    {
+      "config": "API_Subtotal",
+      "family": "V",
+      "planned": 300,
+      "o3Pct": 61.7,
+      "o3e8Pct": 52.0,
+      "fullPct": 49.0,
+      "fullCount": 147
+    },
+    {
+      "config": "API_Subtotal",
+      "family": "P",
+      "planned": 300,
+      "o3Pct": 54.3,
+      "o3e8Pct": 47.7,
+      "fullPct": 46.0,
+      "fullCount": 138
+    },
+    {
+      "config": "API_Subtotal",
+      "family": "R",
+      "planned": 300,
+      "o3Pct": 52.3,
+      "o3e8Pct": 49.7,
+      "fullPct": 49.0,
+      "fullCount": 147
+    },
+    {
+      "config": "All_Slots",
+      "family": "A",
+      "planned": 480,
+      "o3Pct": 83.8,
+      "o3e8Pct": 64.4,
+      "fullPct": 64.4,
+      "fullCount": 309
+    },
+    {
+      "config": "All_Slots",
+      "family": "L",
+      "planned": 480,
+      "o3Pct": 67.5,
+      "o3e8Pct": 59.2,
+      "fullPct": 59.2,
+      "fullCount": 284
+    },
+    {
+      "config": "All_Slots",
+      "family": "V",
+      "planned": 480,
+      "o3Pct": 76.0,
+      "o3e8Pct": 70.0,
+      "fullPct": 68.1,
+      "fullCount": 327
+    },
+    {
+      "config": "All_Slots",
+      "family": "P",
+      "planned": 480,
+      "o3Pct": 71.5,
+      "o3e8Pct": 67.3,
+      "fullPct": 66.2,
+      "fullCount": 318
+    },
+    {
+      "config": "All_Slots",
+      "family": "R",
+      "planned": 480,
+      "o3Pct": 70.2,
+      "o3e8Pct": 68.5,
+      "fullPct": 68.1,
+      "fullCount": 327
+    }
+  ],
+  "derivedTiers": [
+    {
+      "tier": "Easy",
+      "tasks": [
+        "A3",
+        "A5",
+        "A6",
+        "L1",
+        "P1",
+        "P5",
+        "R1",
+        "R5",
+        "V1",
+        "V3"
+      ],
+      "meanRefInstr": 8.6,
+      "apiPass": 349,
+      "apiPlanned": 500,
+      "apiPct": 69.8
+    },
+    {
+      "tier": "Medium",
+      "tasks": [
+        "L6",
+        "P2",
+        "P4",
+        "P6",
+        "R2",
+        "R3",
+        "R4",
+        "V2",
+        "V5",
+        "V6"
+      ],
+      "meanRefInstr": 20.4,
+      "apiPass": 200,
+      "apiPlanned": 500,
+      "apiPct": 40.0
+    },
+    {
+      "tier": "Hard",
+      "tasks": [
+        "A1",
+        "A2",
+        "A4",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "P3",
+        "R6",
+        "V4"
+      ],
+      "meanRefInstr": 14.0,
+      "apiPass": 116,
+      "apiPlanned": 500,
+      "apiPct": 23.2
+    }
+  ],
+  "equalBudget": {
+    "eligible": 771,
+    "targeted": 95,
+    "randomMean": 85.59375,
+    "targetedPct": 12.32,
+    "randomPct": 11.1,
+    "gapPp": 1.22,
+    "ciLow": -0.59,
+    "ciHigh": 3.14,
+    "o3ToE8Losses": 190,
+    "o3ToE8WrongWord": 96,
+    "o3ToE8Exception": 76,
+    "o3ToE8Limit": 18,
+    "randomOnlyFailures": 16,
+    "byFamily": [
+      {
+        "family": "A",
+        "eligible": 189,
+        "targeted": 60,
+        "randomMean": 54.91
+      },
+      {
+        "family": "L",
+        "eligible": 116,
+        "targeted": 12,
+        "randomMean": 8.88
+      },
+      {
+        "family": "V",
+        "eligible": 174,
+        "targeted": 18,
+        "randomMean": 20.09
+      },
+      {
+        "family": "P",
+        "eligible": 138,
+        "targeted": 0,
+        "randomMean": 0.0
+      },
+      {
+        "family": "R",
+        "eligible": 154,
+        "targeted": 5,
+        "randomMean": 1.72
+      }
+    ],
+    "prefixes": [
+      {
+        "budget": 1,
+        "targeted": 49,
+        "randomMean": 37.72
+      },
+      {
+        "budget": 2,
+        "targeted": 61,
+        "randomMean": 53.38
+      },
+      {
+        "budget": 3,
+        "targeted": 67,
+        "randomMean": 66.44
+      },
+      {
+        "budget": 4,
+        "targeted": 69,
+        "randomMean": 73.44
+      },
+      {
+        "budget": 5,
+        "targeted": 79,
+        "randomMean": 77.06
+      },
+      {
+        "budget": 6,
+        "targeted": 83,
+        "randomMean": 80.5
+      },
+      {
+        "budget": 7,
+        "targeted": 94,
+        "randomMean": 82.72
+      },
+      {
+        "budget": 8,
+        "targeted": 95,
+        "randomMean": 85.59
+      }
+    ],
+    "mixtures": [
+      {
+        "targeted": 0,
+        "random": 8,
+        "expected": 85.59,
+        "percent": 11.1
+      },
+      {
+        "targeted": 1,
+        "random": 7,
+        "expected": 87.73,
+        "percent": 11.38
+      },
+      {
+        "targeted": 2,
+        "random": 6,
+        "expected": 89.66,
+        "percent": 11.63
+      },
+      {
+        "targeted": 3,
+        "random": 5,
+        "expected": 91.41,
+        "percent": 11.86
+      },
+      {
+        "targeted": 4,
+        "random": 4,
+        "expected": 93.02,
+        "percent": 12.07
+      },
+      {
+        "targeted": 5,
+        "random": 3,
+        "expected": 94.51,
+        "percent": 12.26
+      },
+      {
+        "targeted": 6,
+        "random": 2,
+        "expected": 95.78,
+        "percent": 12.42
+      },
+      {
+        "targeted": 7,
+        "random": 1,
+        "expected": 96.4,
+        "percent": 12.5
+      },
+      {
+        "targeted": 8,
+        "random": 0,
+        "expected": 95.0,
+        "percent": 12.32
+      }
+    ],
+    "sensitivity": [
+      {
+        "label": "API Primary",
+        "n": 771,
+        "gap": 1.22,
+        "low": -0.59,
+        "high": 3.14,
+        "primary": true
+      },
+      {
+        "label": "Variable O3",
+        "n": 563,
+        "gap": 1.48,
+        "low": -0.89,
+        "high": 3.86,
+        "primary": false
+      },
+      {
+        "label": "Constant O3",
+        "n": 208,
+        "gap": 0.53,
+        "low": -1.52,
+        "high": 3.25,
+        "primary": false
+      },
+      {
+        "label": "Task equal",
+        "n": 771,
+        "gap": 1.8,
+        "low": -0.13,
+        "high": 3.8,
+        "primary": false
+      },
+      {
+        "label": "Config equal",
+        "n": 771,
+        "gap": 2.04,
+        "low": 0.11,
+        "high": 4.79,
+        "primary": false
+      },
+      {
+        "label": "Disjoint groups",
+        "n": 771,
+        "gap": 1.33,
+        "low": -0.53,
+        "high": 3.28,
+        "primary": false
+      },
+      {
+        "label": "Deduplicated",
+        "n": 714,
+        "gap": 0.94,
+        "low": -1.1,
+        "high": 2.96,
+        "primary": false
+      },
+      {
+        "label": "Any failure",
+        "n": 871,
+        "gap": 3.42,
+        "low": 0.45,
+        "high": 6.88,
+        "primary": false
+      }
+    ]
+  },
+  "qtspim": {
+    "controlsPassed": 30,
+    "uniquePrograms": 1248,
+    "slots": 1347,
+    "passCount": 851,
+    "failedCount": 307,
+    "parseErrorCount": 117,
+    "runtimeErrorCount": 49,
+    "timedOutCount": 23,
+    "comparable": 1144,
+    "exactMatches": 1137,
+    "sharedPassMatches": 843,
+    "sharedFailMatches": 294,
+    "differences": 7,
+    "uncompared": 203,
+    "agreementPct": 99.39,
+    "parseAsymmetryTotal": 46,
+    "parseMarsOnly": 28,
+    "parseQtOnly": 18,
+    "crossTab": [
+      {
+        "qt": "pass",
+        "mars": "mars_3_outputs",
+        "comp": "match",
+        "unique": 780,
+        "slots": 843,
+        "note": "Exact 3-case agreement (passing)"
+      },
+      {
+        "qt": "failed_test",
+        "mars": "mars_3_outputs",
+        "comp": "match",
+        "unique": 271,
+        "slots": 294,
+        "note": "Exact 3-case agreement (shared failure)"
+      },
+      {
+        "qt": "parse_error",
+        "mars": "mars_parse_rejected",
+        "comp": "uncompared",
+        "unique": 88,
+        "slots": 89,
+        "note": ""
+      },
+      {
+        "qt": "parse_error",
+        "mars": "mars_3_outputs",
+        "comp": "uncompared",
+        "unique": 26,
+        "slots": 28,
+        "note": "MARS accepted; QtSpim rejected ($at, neg imm, syntax)"
+      },
+      {
+        "qt": "timed_out",
+        "mars": "mars_loop_L",
+        "comp": "uncompared",
+        "unique": 21,
+        "slots": 22,
+        "note": ""
+      },
+      {
+        "qt": "runtime_error",
+        "mars": "mars_loop_L",
+        "comp": "uncompared",
+        "unique": 15,
+        "slots": 22,
+        "note": "MARS hit 8,192-step limit; QtSpim raised exception"
+      },
+      {
+        "qt": "runtime_error",
+        "mars": "mars_exception_X",
+        "comp": "uncompared",
+        "unique": 21,
+        "slots": 21,
+        "note": ""
+      },
+      {
+        "qt": "pass",
+        "mars": "mars_parse_rejected",
+        "comp": "uncompared",
+        "unique": 8,
+        "slots": 8,
+        "note": "MARS rejected; QtSpim parsed (incl. j $ra, 32-bit imm, reg-shift)"
+      },
+      {
+        "qt": "failed_test",
+        "mars": "mars_3_outputs",
+        "comp": "difference",
+        "unique": 6,
+        "slots": 7,
+        "note": "Both returned 3 outputs; values diverged (OOB/uninit)"
+      },
+      {
+        "qt": "runtime_error",
+        "mars": "mars_parse_rejected",
+        "comp": "uncompared",
+        "unique": 5,
+        "slots": 5,
+        "note": "MARS rejected; QtSpim parsed (incl. j $ra, 32-bit imm, reg-shift)"
+      },
+      {
+        "qt": "failed_test",
+        "mars": "mars_parse_rejected",
+        "comp": "uncompared",
+        "unique": 4,
+        "slots": 4,
+        "note": "MARS rejected; QtSpim parsed (incl. j $ra, 32-bit imm, reg-shift)"
+      },
+      {
+        "qt": "failed_test",
+        "mars": "mars_loop_L",
+        "comp": "uncompared",
+        "unique": 1,
+        "slots": 2,
+        "note": "P6_cca9110fdd9c (MARS limit vs QtSpim 641 4)"
+      },
+      {
+        "qt": "runtime_error",
+        "mars": "mars_3_outputs",
+        "comp": "uncompared",
+        "unique": 1,
+        "slots": 1,
+        "note": "P3_dceece60f2ba ($a2=0 in MARS vs envp in QtSpim)"
+      },
+      {
+        "qt": "timed_out",
+        "mars": "mars_parse_rejected",
+        "comp": "uncompared",
+        "unique": 1,
+        "slots": 1,
+        "note": "MARS rejected; QtSpim parsed (incl. j $ra, 32-bit imm, reg-shift)"
+      }
+    ],
+    "discrepancies": [
+      {
+        "slot": "Cohere_V6_R03",
+        "file": "V6_9caebc486ad3",
+        "qt": "[[9, 0], [21, 0], [23, 0]]",
+        "mars": "['9 0', '17 0', '23 0']",
+        "expected": "[9, 17, 23]",
+        "hash": "9caebc486ad3",
+        "cause": "Out-of-bounds array read (undefined memory)"
+      },
+      {
+        "slot": "Cohere_V6_R04",
+        "file": "V6_9caebc486ad3",
+        "qt": "[[9, 0], [21, 0], [23, 0]]",
+        "mars": "['9 0', '17 0', '23 0']",
+        "expected": "[9, 17, 23]",
+        "hash": "9caebc486ad3",
+        "cause": "Out-of-bounds array read (undefined memory)"
+      },
+      {
+        "slot": "Cohere_V6_R09",
+        "file": "V6_b637fd3f0482",
+        "qt": "[[9, 0], [21, 0], [23, 0]]",
+        "mars": "['9 0', '17 0', '23 0']",
+        "expected": "[9, 17, 23]",
+        "hash": "b637fd3f0482",
+        "cause": "Out-of-bounds array read (undefined memory)"
+      },
+      {
+        "slot": "Gemini_L2_R04",
+        "file": "L2_7acb3d9391dc",
+        "qt": "[[56, 0], [56, 0], [56, 0]]",
+        "mars": "['0 0', '0 0', '0 0']",
+        "expected": "[0, 0, 0]",
+        "hash": "7acb3d9391dc",
+        "cause": "Uninitialized stack byte read via lb"
+      },
+      {
+        "slot": "Q4096_P6_R09",
+        "file": "P6_ba5db6b3bb8a",
+        "qt": "[[19, 0], [31, 0], [33, 0]]",
+        "mars": "['19 0', '19 0', '33 0']",
+        "expected": "[27, 36, 56]",
+        "hash": "ba5db6b3bb8a",
+        "cause": "Out-of-bounds array read (undefined memory)"
+      },
+      {
+        "slot": "Q4096_R6_R09",
+        "file": "R6_455b0833c39e",
+        "qt": "[[5, 0], [3, 0], [8, 0]]",
+        "mars": "['5 0', '7 0', '8 0']",
+        "expected": "[5, 0, 8]",
+        "hash": "455b0833c39e",
+        "cause": "Out-of-bounds array read (undefined memory)"
+      },
+      {
+        "slot": "Qoff_R6_R10",
+        "file": "R6_ee6b3064ce71",
+        "qt": "[[5, 0], [3, 0], [8, 0]]",
+        "mars": "['5 0', '7 0', '8 0']",
+        "expected": "[5, 0, 8]",
+        "hash": "ee6b3064ce71",
+        "cause": "Out-of-bounds array read (undefined memory)"
+      }
+    ]
+  },
+  "taxonomy": {
+    "total": 682,
+    "audited": 29,
+    "unresolved": 0,
+    "secondaryTags": 311,
+    "syscallsFound": 0,
+    "byteLoadsFound": 1,
+    "classes": [
+      {
+        "name": "Semantic / logic error",
+        "count": 330,
+        "pct": 48.39,
+        "example": "Cohere_A2_R04 / Q8192_L3_R01 / Q8192_R3_R08",
+        "note": "Counted from 682 failing/rejected API slots"
+      },
+      {
+        "name": "Syntax / assembler error",
+        "count": 107,
+        "pct": 15.69,
+        "example": "Cohere_A1_R05 / Q4096_L1_R06",
+        "note": "Counted from 682 failing/rejected API slots"
+      },
+      {
+        "name": "Trapping add/sub/neg",
+        "count": 70,
+        "pct": 10.26,
+        "example": "Cohere_A1_R01 / L3_R08 / Q4096_L6_R07",
+        "note": "Counted from 682 failing/rejected API slots"
+      },
+      {
+        "name": "Infinite loop / step limit",
+        "count": 63,
+        "pct": 9.24,
+        "example": "Cohere_L3_R10",
+        "note": "Counted from 682 failing/rejected API slots"
+      },
+      {
+        "name": "Calling-convention / helper-clobber",
+        "count": 61,
+        "pct": 8.94,
+        "example": "Cohere_P4_R02 / Cohere_P6_R01 / Q8192_P3_R01",
+        "note": "Counted from 682 failing/rejected API slots"
+      },
+      {
+        "name": "$s register not saved",
+        "count": 37,
+        "pct": 5.43,
+        "example": "Cohere_P4_R01 / Qoff_L3_R04",
+        "note": "Counted from 682 failing/rejected API slots"
+      },
+      {
+        "name": "Stack misuse",
+        "count": 7,
+        "pct": 1.03,
+        "example": "Qoff_V5_R04 / Gemini_L2_R04",
+        "note": "Counted from 682 failing/rejected API slots"
+      },
+      {
+        "name": "Off-by-one loop",
+        "count": 6,
+        "pct": 0.88,
+        "example": "Cohere_V6_R03 / Q4096_P6_R09 / Q4096_R6_R09",
+        "note": "Counted from 682 failing/rejected API slots"
+      },
+      {
+        "name": "$ra not saved",
+        "count": 1,
+        "pct": 0.15,
+        "example": "Qoff_R2_R09 (and Qoff_A2_R07*)",
+        "note": "Counted from 682 failing/rejected API slots"
+      }
+    ],
+    "rca70Breakdown": [
+      {
+        "cause": "Arithmetic overflow (add/addi/sub/neg)",
+        "slots": 57,
+        "example": "Cohere_A1_R01, Cohere_L3_R08"
+      },
+      {
+        "cause": "Runtime misaligned word access",
+        "slots": 6,
+        "example": "Cohere_V1_R06, Qoff_R3_R01"
+      },
+      {
+        "cause": "Other invalid/out-of-range pointer",
+        "slots": 3,
+        "example": "Qoff_V2_R01/R09, Q8192_R3_R06"
+      },
+      {
+        "cause": "Stack underflow/overflow/offset",
+        "slots": 4,
+        "example": "Cohere_V6_R08, Qoff_P5_R02/R03/R10"
+      }
+    ]
+  },
+  "delay": {
+    "clockPs": 800,
+    "freqGhz": 1.25,
+    "stages": [
+      {
+        "name": "IF",
+        "label": "Instruction Memory",
+        "ps": 200
+      },
+      {
+        "name": "ID",
+        "label": "Register Read",
+        "ps": 100
+      },
+      {
+        "name": "EX",
+        "label": "ALU Operation",
+        "ps": 200
+      },
+      {
+        "name": "MEM",
+        "label": "Data Memory",
+        "ps": 200
+      },
+      {
+        "name": "WB",
+        "label": "Register Write",
+        "ps": 100
+      }
+    ],
+    "families": [
+      {
+        "family": "A",
+        "meanNs": 5.07,
+        "minNs": 3.2,
+        "maxNs": 12.0
+      },
+      {
+        "family": "L",
+        "meanNs": 13.33,
+        "minNs": 7.2,
+        "maxNs": 28.0
+      },
+      {
+        "family": "V",
+        "meanNs": 13.73,
+        "minNs": 6.4,
+        "maxNs": 20.0
+      },
+      {
+        "family": "P",
+        "meanNs": 14.4,
+        "minNs": 4.8,
+        "maxNs": 22.4
+      },
+      {
+        "family": "R",
+        "meanNs": 10.8,
+        "minNs": 2.4,
+        "maxNs": 17.6
+      }
+    ],
+    "passers": [
+      {
+        "config": "GPT Light",
+        "n": 300,
+        "meanInstr": 11.45,
+        "meanNs": 9.16
+      },
+      {
+        "config": "GPT Medium",
+        "n": 300,
+        "meanInstr": 11.77,
+        "meanNs": 9.42
+      },
+      {
+        "config": "GPT High",
+        "n": 300,
+        "meanInstr": 11.95,
+        "meanNs": 9.56
+      },
+      {
+        "config": "Gemini",
+        "n": 234,
+        "meanInstr": 24.29,
+        "meanNs": 19.44
+      },
+      {
+        "config": "Cohere",
+        "n": 67,
+        "meanInstr": 20.45,
+        "meanNs": 16.36
+      },
+      {
+        "config": "Q4096",
+        "n": 120,
+        "meanInstr": 15.18,
+        "meanNs": 12.14
+      },
+      {
+        "config": "Q8192",
+        "n": 174,
+        "meanInstr": 17.14,
+        "meanNs": 13.71
+      },
+      {
+        "config": "Qoff",
+        "n": 70,
+        "meanInstr": 20.34,
+        "meanNs": 16.27
+      }
+    ],
+    "dynamic": [
+      {
+        "task": "A6",
+        "input": "any x (ref A6.s)",
+        "dynInstr": 4,
+        "oneCycNs": 3.2,
+        "mult32Ns": 3.2
+      },
+      {
+        "task": "A1",
+        "input": "any (x, y) branchless",
+        "dynInstr": 15,
+        "oneCycNs": 12.0,
+        "mult32Ns": 12.0
+      },
+      {
+        "task": "L3",
+        "input": "x=0 (or |x|<10)",
+        "dynInstr": 7,
+        "oneCycNs": 5.6,
+        "mult32Ns": 5.6
+      },
+      {
+        "task": "L3",
+        "input": "x=42 (2 digits)",
+        "dynInstr": 17,
+        "oneCycNs": 13.6,
+        "mult32Ns": 38.4
+      },
+      {
+        "task": "L3",
+        "input": "x=1000000 (7 digits)",
+        "dynInstr": 52,
+        "oneCycNs": 41.6,
+        "mult32Ns": 190.4
+      },
+      {
+        "task": "V1",
+        "input": "n=0 (empty)",
+        "dynInstr": 3,
+        "oneCycNs": 2.4,
+        "mult32Ns": 2.4
+      },
+      {
+        "task": "V1",
+        "input": "n=8",
+        "dynInstr": 43,
+        "oneCycNs": 34.4,
+        "mult32Ns": 34.4
+      },
+      {
+        "task": "V1",
+        "input": "n=16 (max)",
+        "dynInstr": 83,
+        "oneCycNs": 66.4,
+        "mult32Ns": 66.4
+      },
+      {
+        "task": "P3",
+        "input": "n=8 (probe body only)",
+        "dynInstr": 65,
+        "oneCycNs": 52.0,
+        "mult32Ns": 52.0
+      }
+    ]
+  },
+  "failureLab": [
+    {
+      "slot": "Q8192_L3_R01",
+      "task": "L3",
+      "config": "Q8192",
+      "hash": "261bfce8f826d160f4d1e3bafa82ca37f8f3897525db633f540f91d5e88e1d1f",
+      "ordinary": "PPP",
+      "targeted": "WPPPPPPP",
+      "randomGroupsWrong": 0,
+      "code": "# ------------------------------------------------------------------\n# probe : decimal digit count of abs(x)\n#   in  : $a0 = x  (32-bit signed word)\n#   out : $v0 = number of decimal digits of |x|  (low 32 bits)\n#         zero counts as one digit\n#   uses: only $t0-$t2 (caller-saved scratch)\n#   keeps: $s0-$s7, $fp, $gp, $ra, $sp (8-byte alignment untouched)\n# ------------------------------------------------------------------\nprobe:\n    bltz   $a0, p_negate          # x < 0 ?  take magnitude\n    nop\n    move   $t0, $a0               # m = x   (already >= 0)\n    j      p_count\n    nop\n\np_negate:\n    subu   $t0, $zero, $a0        # m = -x  (unsigned; 0x80000000 -> 2^31)\n\np_count:\n    li     $t1, 0                 # digit counter = 0\n    li     $t2, 10                # decimal divisor\n    beq    $t0, $zero, p_done     # m == 0 -> exactly one digit\n    nop\n\np_loop:\n    divu   $t0, $t2               # LO = m / 10 , HI = m % 10\n    mflo   $t0                    # m = m / 10\n    addiu  $t1, $t1, 1            # one more decimal digit\n    bne    $t0, $zero, p_loop     # keep going while digits remain\n    nop\n\np_done:\n    move   $v0, $t1               # low 32 result bits\n    jr     $ra                    # back to caller (stack untouched)\n    nop"
+    },
+    {
+      "slot": "Q8192_R3_R08",
+      "task": "R3",
+      "config": "Q8192",
+      "hash": "0f2a01739680da584b28399274d1d5dafce028e4537e707c3da76ba3b1a0acce",
+      "ordinary": "PPP",
+      "targeted": "PPPPPPPP",
+      "randomGroupsWrong": 32,
+      "code": "# ---------------------------------------------------------------\n# probe: longest contiguous strictly increasing run (by element count)\n#   in :  $a0 = base address of word array (read only)\n#         $a1 = length (0..16), signed elements\n#   out:  $v0 = low 32 bits of the longest strictly increasing run length\n#               (empty array -> 0)\n#   uses: $s0..$s3 (saved/restored), $t0..$t5 (caller saved)\n#   stack: 24 bytes, keeps $sp 8-byte aligned, $ra restored\n# ---------------------------------------------------------------\nprobe:\n    addiu   $sp, $sp, -24           # frame: ra,s0,s1,s2,s3 + 4 pad (8-byte aligned)\n    sw      $ra, 20($sp)\n    sw      $s0, 16($sp)\n    sw      $s1, 12($sp)\n    sw      $s2, 8($sp)\n    sw      $s3, 4($sp)\n    nop                             # delay slot after store-free prologue\n\n    move    $s0, $a0                # $s0 = array base\n    move    $s1, $a1                # $s1 = length n\n    li      $v0, 0                  # default answer for empty array\n    blez    $s1, p_done             # n <= 0 -> return 0\n    nop                             # explicit delay slot nop\n\n    li      $s2, 1                  # $s2 = current run length\n    li      $s3, 1                  # $s3 = best run length so far\n    li      $t0, 1                  # $t0 = index i (start at 1)\n\np_loop:\n    bge     $t0, $s1, p_end         # i >= n -> scan finished\n    nop                             # explicit delay slot nop\n\n    sll     $t1, $t0, 2             # byte offset of a[i]\n    add     $t2, $s0, $t1           # $t2 = &a[i]\n    lw      $t3, 0($t2)             # $t3 = a[i]\n    lw      $t4, -4($t2)            # $t4 = a[i-1]  (i >= 1, always valid)\n    slt     $t5, $t4, $t3           # signed: a[i-1] < a[i] ?\n    beq     $t5, $zero, p_reset     # not strictly increasing -> break run\n    nop                             # explicit delay slot nop\n\n    addiu   $s2, $s2, 1             # run continues: grow current run\n    j       p_next\n    nop                             # explicit delay slot nop\n\np_reset:\n    slt     $t5, $s3, $s2           # best < current ?\n    beq     $t5, $zero, p_next      # no update needed\n    nop                             # explicit delay slot nop\n    move    $s3, $s2                # record new best\n    nop\n\np_next:\n    addiu   $t0, $t0, 1             # i++\n    j       p_loop\n    nop                             # explicit delay slot nop\n\np_end:\n    slt     $t5, $s3, $s2           # trailing run beats recorded best ?\n    beq     $t5, $zero, p_store\n    nop                             # explicit delay slot nop\n    move    $s3, $s2                # record trailing run\n    nop\n\np_store:\n    move    $v0, $s3                # return low 32 bits of best length\n\np_done:\n    lw      $ra, 20($sp)            # restore caller return path\n    lw      $s0, 16($sp)\n    lw      $s1, 12($sp)\n    lw      $s2, 8($sp)\n    lw      $s3, 4($sp)\n    addiu   $sp, $sp, 24            # restore 8-byte-aligned stack pointer\n    jr      $ra\n    nop                             # explicit delay slot nop"
+    }
+  ],
+  "team": [
+    {
+      "name": "Bahaa Eldin Mohamed",
+      "role": "Project coordination and paper writing."
+    },
+    {
+      "name": "Mazen Mohammed",
+      "role": "MIPS tasks and test inputs."
+    },
+    {
+      "name": "Hazem Ayman",
+      "role": "AI generation and Python automation."
+    },
+    {
+      "name": "Ahmed Essam",
+      "role": "MARS and QtSpim testing."
+    },
+    {
+      "name": "Mohamed Tarek",
+      "role": "Results analysis and figures."
+    }
+  ]
+}

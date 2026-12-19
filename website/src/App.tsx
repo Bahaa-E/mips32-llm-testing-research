@@ -92,7 +92,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#070B14] dark:text-[#F8FAFC]">
+    <div className="min-h-screen overflow-x-clip bg-slate-50 text-slate-900 dark:bg-[#070B14] dark:text-[#F8FAFC]">
       {/* Sticky Header */}
       <header className="sticky top-0 z-50 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-[#070B14]/85 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
@@ -225,7 +225,7 @@ export default function App() {
           ))}
         </div>
         <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1424]">
-          <table className="w-full text-sm text-left">
+          <table className="w-full min-w-[540px] text-sm text-left">
             <thead className="bg-slate-100 dark:bg-slate-900 text-xs font-mono uppercase text-slate-600 dark:text-[#94A3B8]">
               <tr>
                 <th className="px-4 py-3">Condition</th>
@@ -259,16 +259,16 @@ export default function App() {
       {/* Results Dashboard */}
       <Section id="results" kicker="Results Dashboard" title="Attrition Funnel and 682-Slot Bug Taxonomy" subtitle="Hover bars for exact counts. Taxonomy covers all 682 failing or rejected extracted API slots (29 manually audited; 0 unresolved runtime exceptions).">
         <div className="grid lg:grid-cols-2 gap-6">
-          <div className="rounded-xl p-5 border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1424]">
+          <div className="min-w-0 rounded-xl p-5 border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1424]">
             <h3 className="font-display font-bold mb-4">Collection &amp; Evaluation Funnel</h3>
-            <div className="h-72">
+            <div className="h-72 min-w-0">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={studyData.funnel} margin={{ top: 8, right: 20, left: 0, bottom: 18 }}>
+                <BarChart data={studyData.funnel} margin={{ top: 8, right: 16, left: -12, bottom: 26 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" opacity={0.3} />
-                  <XAxis dataKey="stage" tick={{ fontSize: 9.5 }} interval={0} angle={-20} textAnchor="end" height={40} />
+                  <XAxis dataKey="stage" tick={{ fontSize: 9.5 }} interval={0} angle={-20} textAnchor="end" height={44} />
                   <YAxis tick={{ fontSize: 10 }} />
                   <Tooltip contentStyle={{ background: '#0D1424', border: '1px solid #334155', color: '#F8FAFC', fontSize: 12 }} />
-                  <Legend wrapperStyle={{ fontSize: 11 }} />
+                  <Legend wrapperStyle={{ fontSize: 10, paddingTop: 4 }} />
                   <Bar dataKey="chat" stackId="a" fill="#64748B" name="Chat UI (900)" />
                   <Bar dataKey="api" stackId="a" fill="#38BDF8" name="Independent API (1,500)" />
                 </BarChart>
@@ -276,14 +276,14 @@ export default function App() {
             </div>
           </div>
 
-          <div className="rounded-xl p-5 border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1424]">
+          <div className="min-w-0 rounded-xl p-5 border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1424]">
             <h3 className="font-display font-bold mb-4">Bug Taxonomy (682 Failing/Rejected API Slots)</h3>
-            <div className="h-72">
+            <div className="h-72 min-w-0">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={studyData.taxonomy.classes} layout="vertical" margin={{ left: 30 }}>
+                <BarChart data={studyData.taxonomy.classes} layout="vertical" margin={{ top: 4, right: 20, left: 0, bottom: 4 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" opacity={0.3} />
                   <XAxis type="number" tick={{ fontSize: 10 }} />
-                  <YAxis dataKey="name" type="category" width={135} tick={{ fontSize: 10 }} />
+                  <YAxis dataKey="name" type="category" width={120} tick={{ fontSize: 9.5 }} />
                   <Tooltip contentStyle={{ background: '#0D1424', border: '1px solid #334155', color: '#F8FAFC', fontSize: 12 }} />
                   <Bar dataKey="count" fill="#2DD4BF" name="Slots" radius={[0, 4, 4, 0]} />
                 </BarChart>

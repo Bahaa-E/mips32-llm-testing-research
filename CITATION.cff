@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, dataset, or analysis, please cite it using the metadata below."
+title: "Beyond Basic Testing: Functional Correctness, Bug Taxonomy, and Failure Modes in LLM-Generated MIPS32 Code"
+type: software
+authors:
+  - family-names: "Mohamed"
+    given-names: "Bahaa Eldin"
+    email: "b.mohamed2433@nu.edu.eg"
+  - family-names: "Mohammed"
+    given-names: "Mazen"
+    email: "m.mohammed2467@nu.edu.eg"
+  - family-names: "Ayman"
+    given-names: "Hazem"
+    email: "H.Ayman2487@nu.edu.eg"
+  - family-names: "Essam"
+    given-names: "Ahmed"
+    email: "a.essam2467@nu.edu.eg"
+  - family-names: "Tarek"
+    given-names: "Mohamed"
+    email: "m.tarek2472@nu.edu.eg"
+version: "1.0.0"
+date-released: "2026-12-19"
+repository-code: "https://github.com/Bahaa-E/mips32-llm-testing-research"
+url: "https://github.com/Bahaa-E/mips32-llm-testing-research"
+abstract: "Computer Organization course research project evaluating targeted edge-case testing versus random testing for AI-generated MIPS32 assembly across 2,400 planned response slots, 30 programming tasks, and 8 model configurations using MARS 4.5 and QtSpim 9.1.24."
+keywords:
+  - mips32
+  - assembly
+  - computer-organization
+  - llm
+  - code-generation
+  - software-testing
+  - bug-taxonomy
+  - mars
+  - qtspim
+  - reproducible-research

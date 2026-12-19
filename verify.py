@@ -45,6 +45,9 @@ doc_figs = [
 for df in doc_figs:
     assert Path(f'docs/figures/{df}.png').exists() and Path(f'docs/figures/{df}.svg').exists(), f'Missing docs figure {df}'
 
+for anim in ['hero-banner.svg', 'workflow-animated.svg', 'l3-failure-demo.svg']:
+    assert Path(f'docs/assets/{anim}').exists(), f'Missing animated SVG {anim}'
+
 # 3. MIPS_Results.xlsx (13 sheets, >=350 live formulas, 0 errors)
 required_sheets = ['Summary', 'Model_x_Family', 'Funnel', 'Equal_Budget', 'Sensitivity',
                    'QtSpim_vs_MARS', 'Bug_Taxonomy', 'Delay_Model', 'Reproducibility']

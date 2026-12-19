@@ -1,3 +1,5 @@
+![Animated MIPS32 single-cycle processor datapath hero banner for Beyond Basic Testing](docs/assets/hero-banner.svg)
+
 # Beyond Basic Testing: Functional Correctness, Bug Taxonomy, and Failure Modes in LLM-Generated MIPS32 Code
 
 [![Verify Research Repository](https://github.com/Bahaa-E/mips32-llm-testing-research/actions/workflows/verify.yml/badge.svg)](https://github.com/Bahaa-E/mips32-llm-testing-research/actions/workflows/verify.yml)
@@ -22,6 +24,8 @@ A MIPS32 procedure can return the expected word while corrupting a saved registe
 
 ## Research Pipeline
 
+![Animated evaluation pipeline showing real attrition from 30 tasks and 2,400 planned slots to 682-slot taxonomy and QtSpim cross-verification](docs/assets/workflow-animated.svg)
+
 ```mermaid
 flowchart LR
     A["30 MIPS32 Tasks<br/>(A, L, V, P, R)"] --> B["8 Conditions<br/>(2,400 planned slots)"]
@@ -37,6 +41,12 @@ flowchart LR
 ```
 
 ![Collection and Evaluation Attrition Funnel](docs/figures/01_collection_funnel.png)
+
+## Real Recorded Failure Spotlight (`Q8192_L3_R01`)
+
+![Animated recorded failure trace for Q8192_L3_R01 showing O3 passing, R256 missing x=0, and E8 catching the bug](docs/assets/l3-failure-demo.svg)
+
+*Even when comments state the right specification ("m == 0 -> exactly one digit"), `Q8192_L3_R01` leaves `$t1 = 0` and jumps straight to `p_done`—passing all 3 ordinary inputs and all 32 random groups, yet returning `0` instead of `1` on targeted input `x = 0`.*
 
 ---
 

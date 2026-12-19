@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 190" width="100%" role="img" aria-label="Animated research workflow from 30 MIPS32 tasks and 2,400 planned slots to 682-slot taxonomy and cross-simulator verification">
+  <style>
+    .bg { fill: #070B14; }
+    .box { fill: #0D1424; stroke: #334155; stroke-width: 1.5; rx: 8; }
+    .box-hi { fill: #0D1424; stroke: #38BDF8; stroke-width: 1.6; rx: 8; }
+    .box-ok { fill: #0D1424; stroke: #2DD4BF; stroke-width: 1.6; rx: 8; }
+    .conn { fill: none; stroke: #1E3A5F; stroke-width: 2; }
+    .sig { fill: none; stroke: #38BDF8; stroke-width: 2.2; stroke-dasharray: 12 40; animation: dash 2.4s linear infinite; }
+    .t { font-family: "Space Grotesk", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #F8FAFC; text-anchor: middle; }
+    .n { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 14px; font-weight: 700; fill: #38BDF8; text-anchor: middle; }
+    .nt { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; font-weight: 700; fill: #2DD4BF; text-anchor: middle; }
+    .s { font-family: "Inter", "Segoe UI", sans-serif; font-size: 10px; fill: #94A3B8; text-anchor: middle; }
+    .hdr { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 10.5px; fill: #94A3B8; letter-spacing: 1px; }
+    @keyframes dash { from { stroke-dashoffset: 52; } to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .sig { animation: none !important; stroke-dasharray: none; } }
+  </style>
+  <rect class="bg" width="1160" height="190" rx="10"/>
+  <text x="26" y="28" class="hdr">EVALUATION PIPELINE (ACTUAL ATTRITION COUNTS — NOT EVERY RESPONSE REACHES EVERY STAGE)</text>
+
+  <!-- Connectors -->
+  <path d="M 156 105 L 184 105 M 316 105 L 344 105 M 476 105 L 504 105 M 636 105 L 664 105 M 796 105 L 824 105 M 956 105 L 984 105" class="conn"/>
+  <path d="M 156 105 L 184 105 M 316 105 L 344 105 M 476 105 L 504 105 M 636 105 L 664 105 M 796 105 L 824 105 M 956 105 L 984 105" class="sig"/>
+
+  <!-- 7 Stage Boxes -->
+  <rect x="24" y="54" width="132" height="102" class="box"/>
+  <text x="90" y="79" class="t">Benchmark</text>
+  <text x="90" y="106" class="n">30 Tasks</text>
+  <text x="90" y="126" class="s">5 families (A,L,V,P,R)</text>
+  <text x="90" y="142" class="s">267 cases / task</text>
+
+  <rect x="184" y="54" width="132" height="102" class="box-hi"/>
+  <text x="250" y="79" class="t">8 Conditions</text>
+  <text x="250" y="106" class="n">2,400</text>
+  <text x="250" y="126" class="s">900 chat · 1,500 API</text>
+  <text x="250" y="142" class="s">2,398 received</text>
+
+  <rect x="344" y="54" width="132" height="102" class="box"/>
+  <text x="410" y="79" class="t">Extraction</text>
+  <text x="410" y="106" class="n">2,247</text>
+  <text x="410" y="126" class="s">141 length · 110 empty</text>
+  <text x="410" y="142" class="s">10 fence rejects</text>
+
+  <rect x="504" y="54" width="132" height="102" class="box"/>
+  <text x="570" y="79" class="t">MARS Asm.</text>
+  <text x="570" y="106" class="n">2,140</text>
+  <text x="570" y="126" class="s">107 rejected</text>
+  <text x="570" y="142" class="s">1,240 API · 900 chat</text>
+
+  <rect x="664" y="54" width="132" height="102" class="box-hi"/>
+  <text x="730" y="79" class="t">O3 → All 267</text>
+  <text x="730" y="106" class="n">1,565</text>
+  <text x="730" y="126" class="s">O3: 1,771 · O3+E8: 1,581</text>
+  <text x="730" y="142" class="s">API full: 665 (44.3%)</text>
+
+  <rect x="824" y="54" width="132" height="102" class="box-ok"/>
+  <text x="890" y="79" class="t">QtSpim (O3)</text>
+  <text x="890" y="106" class="nt">1,137 / 1,144</text>
+  <text x="890" y="126" class="s">99.39% match · 7 diff</text>
+  <text x="890" y="142" class="s">46 parse asymmetry</text>
+
+  <rect x="984" y="54" width="152" height="102" class="box-ok"/>
+  <text x="1060" y="79" class="t">Taxonomy &amp; Stats</text>
+  <text x="1060" y="106" class="nt">682 Fails</text>
+  <text x="1060" y="126" class="s">0 unres. · D=+1.22 pp</text>
+  <text x="1060" y="142" class="s">95% CI [−0.59, +3.14]</text>
+</svg>

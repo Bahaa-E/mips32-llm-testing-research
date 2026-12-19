@@ -1,17 +1,26 @@
-"""Build clean, minimal 10-minute (10-slide, 600s notes) ECE342 Project 5 presentation deck."""
+"""Build accessible 10-minute (10-slide, ~1,400-word notes, >=18 pt body, >=14 pt chart labels) ECE342 Project 5 deck."""
+import csv
+import tempfile
+from collections import defaultdict
 from pathlib import Path
-from pptx import Presentation
-from pptx.util import Inches, Pt
-from pptx.dml.color import RGBColor
-from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
-from pptx.enum.shapes import MSO_SHAPE
 
-OUT_DIR = Path(__file__).resolve().parent.parent
-OUT_DIR.mkdir(parents=True, exist_ok=True)
-FIG_DIR = Path(__file__).resolve().parent / '_slide_pngs'
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+import matplotlib.patches as mpatches
+import numpy as np
+from pptx import Presentation
+from pptx.dml.color import RGBColor
+from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+from pptx.util import Inches, Pt
+
+HERE = Path(__file__).resolve().parent
+OUT_DIR = HERE.parent
+RES = HERE / 'results'
 OUT_PPTX = OUT_DIR / 'MIPS_Presentation.pptx'
 
-# Palette (matches IEEE paper matplotlib palette)
+# Palette (matches IEEE paper colorblind-safe palette)
 NAVY   = RGBColor(0x1F, 0x3A, 0x5F)
 BLUE   = RGBColor(0x00, 0x72, 0xB2)
 VERM   = RGBColor(0xD5, 0x5E, 0x00)
@@ -20,20 +29,217 @@ BG     = RGBColor(0xFF, 0xFF, 0xFF)
 CARD   = RGBColor(0xF4, 0xF6, 0xF9)
 BORDER = RGBColor(0xD0, 0xD7, 0xDE)
 DARK   = RGBColor(0x1A, 0x20, 0x2C)
-MUTED  = RGBColor(0x55, 0x60, 0x70)
+MUTED  = RGBColor(0x4A, 0x55, 0x68)
 WHITE  = RGBColor(0xFF, 0xFF, 0xFF)
+
+C_NAVY   = '#1F3A5F'
+C_BLUE   = '#0072B2'
+C_SKY    = '#56B4E9'
+C_TEAL   = '#009E73'
+C_ORANGE = '#E69F00'
+C_VERM   = '#D55E00'
+C_PURPLE = '#7A4FBF'
 
 FONT = 'Calibri'
 
-prs = Presentation()
-prs.slide_width = Inches(13.333)
-prs.slide_height = Inches(7.5)
-BLANK = prs.slide_layouts[6]
+
+def rcsv(name):
+    with open(RES / f'{name}.csv', encoding='utf-8') as f:
+        return list(csv.DictReader(f))
 
 
+# ------------------------------------------------------------------
+# Large-label slide charts (rendered at exact slide inches so >=14 pt visually)
+# ------------------------------------------------------------------
+def make_slide_charts(cdir: Path):
+    plt.rcParams.update({'font.family': 'DejaVu Sans', 'axes.edgecolor': '#334155', 'axes.linewidth': 1.0})
+
+    # 1. pass@1 horizontal bars (5.8 x 4.4 in -> placed at width 5.85 in => 1:1 pt size!)
+    sum_rows = {r['config']: r for r in rcsv('summary')}
+    slots = rcsv('slots')
+    full_pass = defaultdict(int)
+    for s in slots:
+        if s['ordinary'] + s['targeted'] + s['random'] == 'P' * 267:
+            full_pass[s['config']] += 1
+    cfgs = [
+        ('Cohere', 'Cohere'),
+        ('Qoff', 'Q8192 off'),
+        ('Q4096', 'Q4096 on'),
+        ('Q8192', 'Q8192 on'),
+        ('Gemini', 'Gemini'),
+        ('GPT_Light', 'GPT L/M/H*'),
+    ]
+    labels = [lbl for _, lbl in cfgs]
+    o3 = [100 * int(sum_rows[k]['ordinary_pass']) / 300 for k, _ in cfgs]
+    o3e8 = [100 * int(sum_rows[k]['all11_pass']) / 300 for k, _ in cfgs]
+    all267 = [100 * full_pass[k] / 300 for k, _ in cfgs]
+
+    fig, ax = plt.subplots(figsize=(6.0, 4.3))
+    y = np.arange(len(labels))
+    h = 0.26
+    ax.barh(y + h, o3, h, color=C_SKY, label='O3 (3)')
+    ax.barh(y, o3e8, h, color=C_BLUE, label='O3+E8 (11)')
+    ax.barh(y - h, all267, h, color=C_NAVY, label='All 267')
+    for yi, v in zip(y, all267):
+        ax.text(v + 1.5, yi - h, f'{v:.1f}%', va='center', fontsize=14, fontweight='bold', color=C_NAVY)
+    ax.set_yticks(y)
+    ax.set_yticklabels(labels, fontsize=14, fontweight='bold')
+    ax.set_xlim(0, 118)
+    ax.set_xlabel('First-attempt pass@1 (% of 300)', fontsize=14)
+    ax.tick_params(axis='x', labelsize=14)
+    ax.legend(loc='lower right', fontsize=13.5, frameon=True, facecolor='white')
+    ax.axhline(4.5, color='#94A3B8', linestyle='--', linewidth=1.2)
+    ax.grid(axis='x', linestyle=':', alpha=0.5)
+    ax.set_axisbelow(True)
+    ax.spines['top'].set_visible(False)
+    ax.spines['right'].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(cdir / 'rates.png', dpi=200)
+    plt.close(fig)
+
+    # 2. Equal-budget prefix line chart (5.9 x 3.85 in)
+    pref = rcsv('prefix')
+    bx = [int(r['budget']) for r in pref]
+    ty = [int(r['target']) for r in pref]
+    ry = [float(r['random_mean']) for r in pref]
+    fig, ax = plt.subplots(figsize=(5.9, 3.8))
+    ax.plot(bx, ty, '-o', color=C_VERM, linewidth=3.2, markersize=9, label='Targeted (E8)')
+    ax.plot(bx, ry, '--s', color=C_BLUE, linewidth=3.0, markersize=8, label='Random mean (32×8)')
+    ax.text(8.05, ty[-1] + 2.5, '95', fontsize=15, fontweight='bold', color=C_VERM, ha='right')
+    ax.text(8.05, ry[-1] - 7.5, '85.6', fontsize=15, fontweight='bold', color=C_BLUE, ha='right')
+    ax.set_xticks(bx)
+    ax.set_xlabel('Extra input budget (tests)', fontsize=14.5)
+    ax.set_ylabel('Wrong-word hits (/ 771)', fontsize=14.5)
+    ax.set_ylim(28, 108)
+    ax.tick_params(labelsize=14)
+    ax.legend(loc='upper left', fontsize=14, frameon=False)
+    ax.grid(True, linestyle=':', alpha=0.5)
+    ax.spines['top'].set_visible(False)
+    ax.spines['right'].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(cdir / 'budget.png', dpi=200)
+    plt.close(fig)
+
+    # 3. Bootstrap CI forest plot (5.9 x 3.8 in)
+    rob = rcsv('robust')
+    comp = {r['group']: r for r in rcsv('comparison')}['API']
+    ci_rows = [('API primary', float(comp['gap_pp']), float(comp['lower']), float(comp['upper']), True)]
+    short_names = {
+        'Variable O3': 'Variable O3',
+        'Constant O3': 'Constant O3',
+        'Task equal': 'Task equal',
+        'Config equal': 'Config equal',
+        'Disjoint groups': 'Disjoint grp.',
+        'Deduplicated': 'Deduplicated',
+        'Any failure': 'Any failure',
+    }
+    for r in rob:
+        ci_rows.append((short_names.get(r['analysis'], r['analysis']), float(r['gap']), float(r['low']), float(r['high']), False))
+    fig, ax = plt.subplots(figsize=(5.9, 3.8))
+    yy = np.arange(len(ci_rows))[::-1]
+    ax.axvline(0, color='#334155', linestyle='--', linewidth=1.6)
+    for yi, (lbl, g, lo, hi, prim) in zip(yy, ci_rows):
+        col = C_VERM if prim else (C_BLUE if lo > 0 else '#64748B')
+        ax.plot([lo, hi], [yi, yi], color=col, linewidth=3.4 if prim else 2.5, solid_capstyle='round')
+        ax.plot(g, yi, 'o', color=col, markersize=9 if prim else 7)
+    ax.set_yticks(yy)
+    ax.set_yticklabels([r[0] for r in ci_rows], fontsize=13.5, fontweight='bold')
+    ax.set_xlim(-2.2, 7.6)
+    ax.set_xlabel('Gap: targeted − random (pp, 95% CI)', fontsize=14)
+    ax.tick_params(axis='x', labelsize=14)
+    ax.grid(axis='x', linestyle=':', alpha=0.5)
+    ax.spines['top'].set_visible(False)
+    ax.spines['right'].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(cdir / 'difference.png', dpi=200)
+    plt.close(fig)
+
+    # 4. Bug taxonomy bar chart (6.5 x 4.4 in)
+    tax = [r for r in rcsv('bug_taxonomy_summary') if int(r['count']) > 0]
+    tax.sort(key=lambda r: int(r['count']), reverse=True)
+    short_map = {
+        'Semantic / logic error (wrong word)': 'Semantic / logic',
+        'Syntax / assembler error': 'Syntax / assem.',
+        'Exception (trapping add/sub/neg)': 'Trapping ops*',
+        'Infinite loop / step limit': 'Infinite loop',
+        'Calling-convention / helper-clobber': 'Call conv./helper',
+        '$s register not saved': '$s not saved',
+        'Stack misuse': 'Stack misuse',
+        'Off-by-one loop': 'Off-by-one loop',
+        '$ra not saved': '$ra not saved',
+    }
+    colors = [C_BLUE, C_ORANGE, C_VERM, C_PURPLE, C_TEAL, C_SKY, C_NAVY, '#8C564B', '#64748B']
+    fig, ax = plt.subplots(figsize=(6.4, 4.35))
+    yt = np.arange(len(tax))[::-1]
+    cnts = [int(r['count']) for r in tax]
+    ax.barh(yt, cnts, color=colors[:len(tax)], height=0.68)
+    for yi, c in zip(yt, cnts):
+        ax.text(c + 6, yi, str(c), va='center', fontsize=14, fontweight='bold', color='#1A202C')
+    ax.set_yticks(yt)
+    ax.set_yticklabels([short_map.get(r['bug_class'], r['bug_class']) for r in tax], fontsize=14)
+    ax.set_xlim(0, 395)
+    ax.set_xlabel('API slots (total n = 682)', fontsize=14)
+    ax.tick_params(axis='x', labelsize=14)
+    ax.grid(axis='x', linestyle=':', alpha=0.5)
+    ax.set_axisbelow(True)
+    ax.spines['top'].set_visible(False)
+    ax.spines['right'].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(cdir / 'taxonomy.png', dpi=200)
+    plt.close(fig)
+
+    # 5. Delay range chart + critical path (6.0 x 3.2 in + 6.0 x 1.7 in)
+    dm = rcsv('delay_model')
+    fams = [('A', 'Arith.'), ('L', 'Loops'), ('V', 'Vectors'), ('P', 'Procs.'), ('R', 'Remain.')]
+    by_f = defaultdict(list)
+    for r in dm:
+        by_f[r['family']].append(float(r['static_body_ns']))
+    fig, ax = plt.subplots(figsize=(6.0, 3.15))
+    yd = np.arange(len(fams))[::-1]
+    for yi, (fk, flbl) in zip(yd, fams):
+        vals = by_f[fk]
+        mn, mx, avg = min(vals), max(vals), sum(vals) / len(vals)
+        ax.plot([mn, mx], [yi, yi], color='#CBD5E1', linewidth=6, solid_capstyle='round', zorder=1)
+        ax.scatter(vals, [yi] * len(vals), color=C_SKY, edgecolor=C_NAVY, linewidth=1.0, s=70, zorder=2)
+        ax.plot(avg, yi, 'D', color=C_VERM, markersize=10, zorder=3)
+        ax.text(mx + 1.1, yi, f'{avg:.1f} ns', va='center', fontsize=14, fontweight='bold', color='#1A202C')
+    ax.set_yticks(yd)
+    ax.set_yticklabels([l for _, l in fams], fontsize=14.5, fontweight='bold')
+    ax.set_xlim(0, 38)
+    ax.set_xlabel('Static latency (ns; 800 ps / instr.)', fontsize=14)
+    ax.tick_params(axis='x', labelsize=14)
+    ax.grid(axis='x', linestyle=':', alpha=0.5)
+    ax.set_axisbelow(True)
+    ax.spines['top'].set_visible(False)
+    ax.spines['right'].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(cdir / 'delay.png', dpi=200)
+    plt.close(fig)
+
+    fig, ax = plt.subplots(figsize=(6.0, 1.55))
+    x = 0
+    for code, ps, col in [('IF', 200, C_NAVY), ('ID', 100, C_BLUE), ('EX', 200, C_TEAL), ('MEM', 200, C_ORANGE), ('WB', 100, C_VERM)]:
+        rect = mpatches.FancyBboxPatch((x + 6, 0.18), ps - 12, 0.56,
+                                       boxstyle='round,pad=0.01,rounding_size=0.04',
+                                       facecolor=col, edgecolor='white', linewidth=1.2)
+        ax.add_patch(rect)
+        ax.text(x + ps / 2, 0.53, code, ha='center', va='center', color='white', fontsize=15, fontweight='bold')
+        ax.text(x + ps / 2, 0.30, f'{ps}', ha='center', va='center', color='white', fontsize=13)
+        x += ps
+    ax.text(400, 0.90, '800 ps Critical Path (1.25 GHz, P&H Fig. 4.26)', ha='center', va='bottom', fontsize=14.5, fontweight='bold', color=C_NAVY)
+    ax.set_xlim(-10, 810)
+    ax.set_ylim(0.05, 1.12)
+    ax.axis('off')
+    fig.tight_layout(pad=0.2)
+    fig.savefig(cdir / 'path.png', dpi=200)
+    plt.close(fig)
+
+
+# ------------------------------------------------------------------
+# Presentation helpers (strict >=18 pt body text!)
+# ------------------------------------------------------------------
 def set_bg(slide, color=BG):
-    bg = slide.background
-    fill = bg.fill
+    fill = slide.background.fill
     fill.solid()
     fill.fore_color.rgb = color
 
@@ -52,11 +258,11 @@ def add_card(slide, x, y, w, h, fill=CARD, border=BORDER):
     sh.fill.solid()
     sh.fill.fore_color.rgb = fill
     sh.line.color.rgb = border
-    sh.line.width = Pt(1.0)
+    sh.line.width = Pt(1.2)
     return sh
 
 
-def add_text(slide, x, y, w, h, text, size=16, bold=False, italic=False, color=DARK, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP):
+def add_text(slide, x, y, w, h, text, size=18, bold=False, italic=False, color=DARK, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP):
     tb = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
     tf = tb.text_frame
     tf.word_wrap = True
@@ -77,7 +283,7 @@ def add_text(slide, x, y, w, h, text, size=16, bold=False, italic=False, color=D
     return tb
 
 
-def add_bullets(slide, x, y, w, h, items, size=15, space_after=8, color=DARK):
+def add_bullets(slide, x, y, w, h, items, size=18, space_after=12, color=DARK):
     tb = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
     tf = tb.text_frame
     tf.word_wrap = True
@@ -110,30 +316,22 @@ def add_bullets(slide, x, y, w, h, items, size=15, space_after=8, color=DARK):
 
 def add_header(slide, kicker, title, slide_num):
     set_bg(slide, BG)
-    add_bar(slide, 0, 0, 13.333, 0.12, NAVY)
-    add_text(slide, 0.7, 0.30, 9.5, 0.32, kicker.upper(), size=11, bold=True, color=BLUE)
-    add_text(slide, 0.7, 0.56, 11.8, 0.62, title, size=27, bold=True, color=NAVY)
-    add_bar(slide, 0.7, 1.24, 11.93, 0.025, BORDER)
-    # Footer
-    add_text(slide, 0.7, 7.05, 9.0, 0.3, 'ECE342 Computer Organization  ·  Nile University  ·  Fall 2026', size=10, color=MUTED)
-    add_text(slide, 11.8, 7.05, 0.85, 0.3, f'{slide_num} / 10', size=10, bold=True, color=NAVY, align=PP_ALIGN.RIGHT)
+    add_bar(slide, 0, 0, 13.333, 0.14, NAVY)
+    add_text(slide, 0.65, 0.25, 10.2, 0.36, kicker.upper(), size=14, bold=True, color=BLUE)
+    add_text(slide, 0.65, 0.58, 12.0, 0.65, title, size=28, bold=True, color=NAVY)
+    add_bar(slide, 0.65, 1.28, 12.03, 0.03, BORDER)
+    add_text(slide, 0.65, 6.96, 9.5, 0.38, 'ECE342 Computer Organization  ·  Nile University  ·  Fall 2026', size=14, color=MUTED)
+    add_text(slide, 11.7, 6.96, 0.98, 0.38, f'{slide_num} / 10', size=14, bold=True, color=NAVY, align=PP_ALIGN.RIGHT)
 
 
-def add_notes(slide, timing, text):
-    ns = slide.notes_slide
-    ns.notes_text_frame.text = f'[Timing: {timing}]\n\n{text}'
-
-
-def add_kpi(slide, x, y, w, h, val, label, sub='', accent=BLUE):
+def add_kpi(slide, x, y, w, h, val, label, accent=BLUE):
     add_card(slide, x, y, w, h)
-    add_bar(slide, x, y, 0.09, h, accent)
-    add_text(slide, x + 0.22, y + 0.14, w - 0.32, 0.55, val, size=28, bold=True, color=accent)
-    add_text(slide, x + 0.22, y + 0.72, w - 0.32, 0.34, label, size=12.5, bold=True, color=DARK)
-    if sub:
-        add_text(slide, x + 0.22, y + 1.04, w - 0.32, 0.32, sub, size=10.5, color=MUTED)
+    add_bar(slide, x, y, 0.10, h, accent)
+    add_text(slide, x + 0.24, y + 0.14, w - 0.32, 0.62, val, size=30, bold=True, color=accent)
+    add_text(slide, x + 0.24, y + 0.78, w - 0.32, 0.42, label, size=18, bold=True, color=DARK)
 
 
-def add_table(slide, x, y, w, h, headers, rows, col_widths=None, font_size=11.5):
+def add_table(slide, x, y, w, h, headers, rows, col_widths=None, font_size=18):
     shape = slide.shapes.add_table(len(rows) + 1, len(headers), Inches(x), Inches(y), Inches(w), Inches(h))
     tbl = shape.table
     if col_widths:
@@ -165,272 +363,273 @@ def add_table(slide, x, y, w, h, headers, rows, col_widths=None, font_size=11.5)
             r.text = str(val)
             r.font.name = FONT
             r.font.size = Pt(font_size)
-            r.font.bold = (c == 0 and 'Total' in str(val))
+            r.font.bold = (c == 0)
             r.font.color.rgb = DARK
     return tbl
 
 
-# ==================================================================
-# SLIDE 1 (0:45 = 45s): Title & Problem
-# ==================================================================
-s1 = prs.slides.add_slide(BLANK)
-set_bg(s1, NAVY)
-add_bar(s1, 0, 0, 0.22, 7.5, VERM)
-add_text(s1, 0.9, 1.35, 11.2, 0.45, 'ECE342 COMPUTER ORGANIZATION  ·  PROJECT 5  ·  NILE UNIVERSITY  ·  FALL 2026', size=12, bold=True, color=RGBColor(0xA3, 0xC4, 0xDC))
-add_text(s1, 0.9, 1.95, 11.4, 1.85, 'Beyond Basic Testing:\nHow Correct Is LLM-Generated\nMIPS32 Assembly?', size=42, bold=True, color=WHITE)
-add_bar(s1, 0.9, 4.10, 3.2, 0.06, VERM)
-add_text(s1, 0.9, 4.38, 10.6, 0.95,
-         'Passing three ordinary examples is not correctness: a generated digit counter passed O3\n'
-         'yet failed at x = 0; another passed every targeted test yet failed all 32 random groups.',
-         size=17, italic=True, color=RGBColor(0xE2, 0xE8, 0xF0))
-add_text(s1, 0.9, 5.75, 11.0, 0.85,
-         'Bahaa Eldin Mohamed  ·  Mazen Mohammed  ·  Hazem Ayman\n'
-         'Ahmed Essam  ·  Mohamed Tarek     |     Instructor: Dr. Salma Moustafa',
-         size=13, color=RGBColor(0xCB, 0xD5, 0xE1))
-add_notes(s1, '0:45 (45 seconds)',
-          'Open with the core motivation: LLM-generated MIPS32 procedures frequently pass simple classroom examples while hiding boundary crashes, ABI corruption, or simulator-dependent bugs. Introduce our 5-person team and Nile University ECE342 Project 5 scope: 30 tasks, 4 model families, 2,400 planned slots, 682-slot taxonomy, and cross-simulator verification in MARS 4.5 and QtSpim 9.1.24.')
+def add_notes(slide, timing, text):
+    slide.notes_slide.notes_text_frame.text = f'[Timing: {timing}]\n\n{text}'
 
-# ==================================================================
-# SLIDE 2 (1:00 = 60s): Benchmark & Models
-# ==================================================================
-s2 = prs.slides.add_slide(BLANK)
-add_header(s2, 'Benchmark & Models', '30 MIPS32 Tasks × 4 Model Families × 2,400 Planned Slots', 2)
-add_kpi(s2, 0.7, 1.55, 2.75, 1.42, '30', 'Task Contracts', '5 families × 6 (A, L, V, P, R)', BLUE)
-add_kpi(s2, 3.75, 1.55, 2.75, 1.42, '8', 'Conditions', '3 chat tiers + 5 API arms', TEAL)
-add_kpi(s2, 6.80, 1.55, 2.75, 1.42, '2,400', 'Planned Slots', '900 chat UI + 1,500 fresh API', NAVY)
-add_kpi(s2, 9.85, 1.55, 2.78, 1.42, '2,398', 'Returned', '2 Q4096 ambiguous timeouts', VERM)
 
-add_table(s2, 0.7, 3.30, 11.93, 2.85,
-          ['Condition', 'Model ID', 'Track / Weights', 'License', 'Tok. Cap', 'Key Collection Note'],
-          [
-              ['GPT L / M / H', 'GPT-6.3 (chat UI)', 'Commercial (closed)', 'Proprietary', 'UI', 'Shared context; 30.7% duplicate hashes'],
-              ['Gemini', 'gemini-3.1-flash-lite', 'Commercial (closed)', 'Proprietary', '4,096', '300 raw responses; temp 0.2'],
-              ['Cohere', 'command-a-03-2025', 'Open-weight (API)', 'CC-BY-NC 4.0', '4,096', 'All 300 Markdown-fenced; n omitted'],
-              ['Q4096 on', 'qwen/qwen4-35b-a3b', 'Open-weight (API)', 'Apache 2.0', '4,096', '114 length stops, 88 empty, 2 uncertain'],
-              ['Q8192 on', 'qwen/qwen4-35b-a3b', 'Open-weight (API)', 'Apache 2.0', '8,192', '26 length stops, 3,402.3 avg reas. tok.'],
-              ['Q8192 off', 'qwen/qwen4-35b-a3b', 'Open-weight (API)', 'Apache 2.0', '8,192', 'Thinking disabled; 1 length, 0 empty'],
-          ],
-          col_widths=[1.65, 2.45, 1.95, 1.45, 1.0, 3.43], font_size=11.5)
-add_text(s2, 0.7, 6.32, 11.9, 0.45,
-         'Dates: Chat batches Dec 15–16, 2026; API runs Dec 17–18, 2026 UTC. Earlier 450-slot pilot (512-token cap) excluded in full.',
-         size=11.5, italic=True, color=MUTED)
-add_notes(s2, '1:00 (60 seconds)',
-          'Walk through the benchmark design: 30 standalone MIPS32 procedures across 5 content families (Arithmetic, Loops, Vectors, Procedures, Remaining), 10 samples per task per condition. Contrast the 2 commercial closed-weight models with 2 open-weight models accessed via hosted APIs (note licenses: Cohere CC-BY-NC 4.0, Qwen Apache 2.0). Highlight why Q4096 lost 114 responses to length stops (88 empty): Q8192 used 3,402.3 mean reasoning tokens out of 3,898.5 total completion tokens.')
+def build():
+    with tempfile.TemporaryDirectory() as tmp:
+        cdir = Path(tmp)
+        make_slide_charts(cdir)
 
-# ==================================================================
-# SLIDE 3 (1:00 = 60s): Method
-# ==================================================================
-s3 = prs.slides.add_slide(BLANK)
-add_header(s3, 'Evaluation Method', 'Three-Stage Test Bank, ABI Masks, and Equal-Budget Metric', 3)
+        prs = Presentation()
+        prs.slide_width = Inches(13.333)
+        prs.slide_height = Inches(7.5)
+        BLANK = prs.slide_layouts[6]
 
-add_card(s3, 0.7, 1.55, 5.75, 4.9)
-add_text(s3, 0.98, 1.78, 5.2, 0.4, 'Execution Pipeline', size=17, bold=True, color=NAVY)
-add_bullets(s3, 0.98, 2.30, 5.2, 3.85, [
-    ('MARS 4.5 (primary):', 'Pseudo-ops on, delayed branching off, 8,192-step limit. All 30 references pass all 8,010 positions.'),
-    ('Test Bank (267/task):', 'O3 (3 ordinary) + E8 (8 targeted boundary) + R256 (32 random groups of 8).'),
-    ('3-Bit State Mask:', 'Bit 1 = ABI regs ($s0–$s7, $fp, $gp, $ra, 8-byte $sp); Bit 2 = read-only array; Bit 4 = helper call count.'),
-    ('QtSpim 9.1.24:', 'Replayed O3 across all 1,347 extractable API slots, 900 chat slots, and 30 adapted controls.'),
-    ('Independent Check:', 'Command-line JVMs reproduced 438 distinct (slot, position) checks (439 rows).'),
-], size=14, space_after=14)
+        # ----------------------------------------------------------
+        # SLIDE 1 — 0:45 (45s) — Title & Problem (~105 note words)
+        # ----------------------------------------------------------
+        s1 = prs.slides.add_slide(BLANK)
+        set_bg(s1, NAVY)
+        add_bar(s1, 0, 0, 0.24, 7.5, VERM)
+        add_text(s1, 0.85, 1.15, 11.4, 0.45, 'ECE342 COMPUTER ORGANIZATION  ·  PROJECT 5  ·  FALL 2026', size=16, bold=True, color=RGBColor(0xA3, 0xC4, 0xDC))
+        add_text(s1, 0.85, 1.80, 11.6, 2.15, 'Beyond Basic Testing:\nHow Correct Is LLM-Generated\nMIPS32 Assembly?', size=44, bold=True, color=WHITE)
+        add_bar(s1, 0.85, 4.18, 3.2, 0.07, VERM)
+        add_text(s1, 0.85, 4.48, 10.9, 1.05,
+                 'Passing three ordinary examples is not correctness.\n'
+                 'One digit counter failed at zero; another failed all 32 random groups.',
+                 size=22, italic=True, color=RGBColor(0xE2, 0xE8, 0xF0))
+        add_text(s1, 0.85, 5.85, 11.4, 0.90,
+                 'Bahaa Eldin Mohamed  ·  Mazen Mohammed  ·  Hazem Ayman\n'
+                 'Ahmed Essam  ·  Mohamed Tarek   |   Nile University   |   Dr. Salma Moustafa',
+                 size=18, color=RGBColor(0xCB, 0xD5, 0xE1))
+        add_notes(
+            s1, '0:00–0:45 (45 seconds)',
+            'Good morning everyone. Today our five-member Computer Engineering team presents our ECE342 Project 5 study: Beyond Basic Testing — Functional Correctness, Bug Taxonomy, and Failure Modes in LLM-Generated MIPS32 Code. '
+            'Our motivation starts with a concrete grading trap. A model-generated MIPS32 digit counter passed all three ordinary classroom examples, yet returned zero instead of one when tested at input zero — an edge case missed by all 256 random inputs. Conversely, a second procedure passed every targeted boundary case, yet failed in every random group because it forgot to reset its run counter. '
+            'Over the next ten minutes, we walk through our 2,400-slot evaluation, our 682-slot bug taxonomy, our cross-simulator check between MARS 4.5 and QtSpim 9.1.24, our single-cycle delay analysis, and honest deviations from the course brief.'
+        )
 
-add_card(s3, 6.85, 1.55, 5.78, 4.9)
-add_text(s3, 7.13, 1.78, 5.2, 0.4, 'Metrics & Statistical Testing', size=17, bold=True, color=NAVY)
-add_card(s3, 7.13, 2.40, 5.22, 1.20, fill=WHITE, border=BLUE)
-add_text(s3, 7.28, 2.52, 4.92, 0.95,
-         'D = (100 / n) · Σ [ E(i) − (1/32) · Σ R(i, g) ]     (Eq. 1)\n'
-         'Targeted minus random wrong-word detection (pp)',
-         size=13.5, bold=True, color=NAVY, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-add_bullets(s3, 7.13, 3.85, 5.2, 2.4, [
-    ('pass@1:', 'Unbiased k = 1 estimator (c / n) over all n = 300 planned slots per condition.'),
-    ('Paired API set (n = 771):', 'O3 passers returning clean P/W words on all 264 extra inputs (E8 + R256).'),
-    ('Bootstrap CIs:', '10,000 task-clustered resamples (seed 342) to account for within-task correlation.'),
-], size=14, space_after=12)
-add_notes(s3, '1:00 (60 seconds)',
-          'Explain our frozen harness: every procedure runs in MARS 4.5 with an 8,192-step cap against O3 (3 ordinary), E8 (8 targeted boundary), and R256 (32 random groups of 8). Emphasize the 3-bit state mask that catches silent ABI corruption, array mutation, and helper miscounts even when $v0 looks right. Explain Eq. (1): D compares E8 vs the average of 32 equal-budget random groups across the 771 clean-output paired API procedures, with 10,000 task-clustered bootstrap draws (seed 342).')
+        # ----------------------------------------------------------
+        # SLIDE 2 — 1:00 (60s) — Benchmark & Models (~140 note words)
+        # ----------------------------------------------------------
+        s2 = prs.slides.add_slide(BLANK)
+        add_header(s2, 'Benchmark & Models', '30 MIPS32 Tasks × 4 Model Families × 2,400 Slots', 2)
+        add_kpi(s2, 0.65, 1.55, 2.82, 1.38, '30', 'Tasks (5 families)', BLUE)
+        add_kpi(s2, 3.72, 1.55, 2.82, 1.38, '8', 'Conditions', TEAL)
+        add_kpi(s2, 6.79, 1.55, 2.82, 1.38, '2,400', 'Planned Slots', NAVY)
+        add_kpi(s2, 9.86, 1.55, 2.82, 1.38, '2,398', 'Returned Data', VERM)
+        add_table(
+            s2, 0.65, 3.28, 12.03, 3.10,
+            ['Condition', 'Track / Weights', 'License', 'Cap'],
+            [
+                ['GPT-6.3 (L / M / H)', 'Commercial chat UI (3×300)', 'Proprietary', 'UI'],
+                ['Gemini 3.1 Flash Lite', 'Commercial API (300)', 'Proprietary', '4k'],
+                ['Cohere Command A', 'Open-weight API (300)', 'CC-BY-NC 4.0', '4k'],
+                ['Qwen4 Thinking 4k / 8k', 'Open-weight API (2×300)', 'Apache 2.0', '4k / 8k'],
+                ['Qwen4 No Thinking 8k', 'Open-weight API (300)', 'Apache 2.0', '8k'],
+            ],
+            col_widths=[3.65, 4.18, 2.40, 1.80], font_size=18
+        )
+        add_notes(
+            s2, '0:45–1:45 (60 seconds)',
+            'To move beyond toy tests, we built 30 standalone MIPS32 procedure contracts named probe across five content families of six tasks each: Arithmetic, Loops, Vectors, Procedures, and Remaining. Every prompt gives detailed register, calling-convention, and no-syscall requirements, and asks for both QtSpim- and MARS-compatible assembly. '
+            'We evaluated eight configurations across four model families — two commercial closed-weight models and two open-weight models accessed through hosted APIs — with ten first-attempt samples per task, totaling 2,400 planned slots. Crucially, we keep the two collection tracks strictly separate. The 900 GPT-6.3 slots came from shared-context chat UI batches collected December 15–16, lacking snapshot IDs, seeds, and transcripts, with 276 duplicate hashes — 30.7 percent. The 1,500 independent API calls ran December 17–18 UTC at temperature 0.2 and top-p 0.95. Two Q4096 requests timed out ambiguously, leaving 2,398 returned responses; our earlier 450-slot pilot is excluded in full.'
+        )
 
-# ==================================================================
-# SLIDE 4 (1:00 = 60s): Pass@1 Results
-# ==================================================================
-s4 = prs.slides.add_slide(BLANK)
-add_header(s4, 'RQ1 · Pass@1 Results', 'API Full-Bank pass@1 Spans 22.3%–78.0% (Chat Batches: 100%)', 4)
-s4.shapes.add_picture(str(FIG_DIR / 'rates.png'), Inches(0.80), Inches(1.46), width=Inches(5.45))
-s4.shapes.add_picture(str(FIG_DIR / 'heatmap.png'), Inches(6.75), Inches(1.46), width=Inches(5.80))
-add_text(s4, 0.70, 6.28, 11.9, 0.62,
-         'API subtotal: 871/1,500 O3 (58.1%) → 681/1,500 O3+E8 (45.4%) → 665/1,500 All-267 (44.3%).  '
-         'Post-hoc derived API tiers: Easy 69.8% · Medium 40.0% · Hard 23.2% (Cohere 1.0%, Qoff 3.0% on Hard).',
-         size=12.5, bold=True, color=NAVY)
-add_notes(s4, '1:00 (60 seconds)',
-          'Highlight the two main takeaways from Figures 1 and 2. First, shared-context chat batches hit 900/900 (100%), but lack provenance and contain 30.7% duplicate hashes. Under independent API evaluation, full-bank pass@1 drops sharply from 58.1% at O3 to 45.4% at O3+E8 and 44.3% across all 267 cases—ranging from 22.3% (Cohere) to 78.0% (Gemini). Disabling thinking at 8k tokens raised code extraction (293 vs 270) but slashed O3+E8 pass@1 (24.3% vs 60.7%). Family averages span 34.7% (Loops) to 49.0% (Vectors/Remaining).')
+        # ----------------------------------------------------------
+        # SLIDE 3 — 1:00 (60s) — Method (~145 note words)
+        # ----------------------------------------------------------
+        s3 = prs.slides.add_slide(BLANK)
+        add_header(s3, 'Evaluation Method', 'Frozen Test Bank, 3-Bit ABI Mask, and Equal Budget', 3)
+        add_card(s3, 0.65, 1.58, 5.82, 4.95)
+        add_text(s3, 0.95, 1.85, 5.2, 0.45, 'Execution Harness', size=22, bold=True, color=NAVY)
+        add_bullets(s3, 0.95, 2.48, 5.2, 3.8, [
+            ('MARS 4.5 primary:', '8,192-step limit, 8,010 reference positions.'),
+            ('267 cases / task:', 'O3 (ordinary), E8 (targeted), R256 (32×8 random).'),
+            ('3-bit state mask:', 'ABI registers, read-only arrays, helper count.'),
+            ('QtSpim 9.1.24:', 'O3 across 1,347 API slots + 30 controls.'),
+        ], size=19, space_after=20)
+        add_card(s3, 6.86, 1.58, 5.82, 4.95)
+        add_text(s3, 7.16, 1.85, 5.2, 0.45, 'Equal-Budget Metric', size=22, bold=True, color=NAVY)
+        add_card(s3, 7.16, 2.50, 5.22, 1.25, fill=WHITE, border=BLUE)
+        add_text(s3, 7.26, 2.60, 5.02, 1.05,
+                 'D = (100/n) · Σ [ E(i) − (1/32)·Σ R(i,g) ]\nTargeted minus random hits (pp)',
+                 size=18, bold=True, color=NAVY, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+        add_bullets(s3, 7.16, 4.02, 5.2, 2.25, [
+            ('pass@1:', 'Unbiased c / n over 300 planned slots.'),
+            ('Paired API:', '771 clean-output O3 passers.'),
+            ('Bootstrap:', '10,000 task-clustered draws (seed 342).'),
+        ], size=19, space_after=16)
+        add_notes(
+            s3, '1:45–2:45 (60 seconds)',
+            'Here is how our frozen evaluation pipeline enforces correctness beyond a single return word. Every extracted program is checked in MARS 4.5 with pseudo-instructions enabled, delayed branching disabled, and an 8,192-step limit against 267 inputs per task: three ordinary examples called O3, eight targeted boundary cases called E8, and 256 random inputs partitioned into 32 groups of eight called R256. All 30 reference solutions pass all 8,010 positions. '
+            'Our wrapper computes a 3-bit state mask after each return: bit 1 verifies saved registers, frame pointer, global pointer, return address, and 8-byte stack alignment; bit 2 verifies read-only input arrays stayed untouched; bit 4 verifies exact helper call counts. To compare targeted and random testing fairly at an equal budget of eight extra inputs, Equation 1 computes D: the difference between each program’s E8 wrong-word flag and its average failure rate across the 32 random groups, over the 771 paired API ordinary passers returning clean numerical words.'
+        )
 
-# ==================================================================
-# SLIDE 5 (1:00 = 60s): Targeted vs Random
-# ==================================================================
-s5 = prs.slides.add_slide(BLANK)
-add_header(s5, 'RQ3 · Equal-Budget Testing', 'Targeted Slightly Leads Random (+1.22 pp), CI Crosses Zero', 5)
-s5.shapes.add_picture(str(FIG_DIR / 'difference.png'), Inches(0.65), Inches(1.52), width=Inches(6.20))
-s5.shapes.add_picture(str(FIG_DIR / 'budget.png'), Inches(7.05), Inches(1.62), width=Inches(5.60))
+        # ----------------------------------------------------------
+        # SLIDE 4 — 1:00 (60s) — Pass@1 Results (~140 note words)
+        # ----------------------------------------------------------
+        s4 = prs.slides.add_slide(BLANK)
+        add_header(s4, 'RQ1 · Pass@1 Results', 'API Full-Bank pass@1 Spans 22.3% to 78.0%', 4)
+        s4.shapes.add_picture(str(cdir / 'rates.png'), Inches(0.65), Inches(1.52), width=Inches(6.25))
+        add_card(s4, 7.22, 1.52, 5.46, 4.95)
+        add_text(s4, 7.52, 1.80, 4.86, 0.45, 'Key RQ1 Findings', size=22, bold=True, color=NAVY)
+        add_bullets(s4, 7.52, 2.42, 4.86, 3.85, [
+            ('API attrition:', '871 O3 (58.1%) → 681 O3+E8 (45.4%) → 665 full (44.3%).'),
+            ('Family range:', '34.7% (Loops) to 49.0% (Vectors / Remaining).'),
+            ('Post-hoc tiers:', 'Easy 69.8% · Medium 40.0% · Hard 23.2%.'),
+            ('Chat UI (*):', '900/900 passed (30.7% duplicates; separate track).'),
+        ], size=19, space_after=18)
+        add_notes(
+            s4, '2:45–3:45 (60 seconds)',
+            'Turning to research question one, Figure 1 shows first-attempt pass@1 across all 300 planned slots per condition. We plot GPT-6.3 chat batches separately above the dashed line because they reached 900 out of 900 passes under shared-context collection with no provenance metadata and 30.7 percent duplicate hashes. '
+            'Among the 1,500 independent API calls, attrition is steep. Pass rate drops from 871 at O3 — 58.1 percent — down to 681 at O3 plus E8 — 45.4 percent — and 665 passing all 267 cases, or 44.3 percent. Full-bank API pass@1 spans from 22.3 percent for Cohere up to 78.0 percent for Gemini. Qwen4 8192 with thinking enabled scored 58.0 percent, compared to 40.0 percent at 4096 tokens and 23.3 percent with thinking off — though because token cap and mode varied across separate API runs, this cannot establish causality. Across post-hoc empirical tertile tiers, API pass@1 falls from 69.8 percent Easy to 23.2 percent Hard.'
+        )
 
-add_kpi(s5, 0.70, 5.58, 2.85, 1.25, '95 vs 85.59', 'E8 vs Random Mean', '12.32% vs 11.10% (n=771)', VERM)
-add_kpi(s5, 3.72, 5.58, 2.85, 1.25, '+1.22 pp', 'Detection Gap D', '95% CI: [−0.59, +3.14] pp', BLUE)
-add_kpi(s5, 6.74, 5.58, 2.85, 1.25, '190 / 871', 'O3 → E8 Losses', '96 word · 76 exc · 18 limit', NAVY)
-add_kpi(s5, 9.76, 5.58, 2.87, 1.25, '16', 'R256-Only Failures', 'Missed by O3 + E8 combined', TEAL)
-add_notes(s5, '1:00 (60 seconds)',
-          'Walk through Figure 3 and Figure 4. Among 771 paired API procedures returning clean words on all 264 extra cases, targeted E8 flagged 95 (12.32%) versus 85.59 mean (11.10%) for eight random tests—a gap of +1.22 percentage points, with a task-clustered 95% CI crossing zero (-0.59 to +3.14 pp). Five of seven sensitivity checks also cross zero. Arithmetic drove 60/95 targeted hits, while Vectors slightly favored random (20.09 vs 18). Overall, 190 of 871 O3 passers failed E8 (96 wrong words, 76 exceptions, 18 step limits) and 16 more failed R256 only.')
+        # ----------------------------------------------------------
+        # SLIDE 5 — 1:00 (60s) — Targeted vs Random (~145 note words)
+        # ----------------------------------------------------------
+        s5 = prs.slides.add_slide(BLANK)
+        add_header(s5, 'RQ3 · Equal-Budget Testing', 'Targeted Leads Slightly (+1.22 pp), CI Crosses Zero', 5)
+        s5.shapes.add_picture(str(cdir / 'difference.png'), Inches(0.60), Inches(1.50), width=Inches(5.95))
+        s5.shapes.add_picture(str(cdir / 'budget.png'), Inches(6.78), Inches(1.50), width=Inches(5.95))
+        add_kpi(s5, 0.65, 5.42, 2.84, 1.32, '95 vs 85.6', 'E8 vs Random', VERM)
+        add_kpi(s5, 3.71, 5.42, 2.84, 1.32, '+1.22 pp', 'CI [−0.59, +3.14]', BLUE)
+        add_kpi(s5, 6.77, 5.42, 2.84, 1.32, '190 / 871', 'O3→E8 Losses', NAVY)
+        add_kpi(s5, 9.83, 5.42, 2.85, 1.32, '16', 'R256-Only Fails', TEAL)
+        add_notes(
+            s5, '3:45–4:45 (60 seconds)',
+            'Now let us answer research question three: at an equal budget of eight extra inputs, does targeted testing beat random testing? Look carefully at both plots. On the right, targeted tests lead at budget two — 61 versus 53.4 — random pulls ahead at budget four — 73.4 versus 69 — and targeted leads again at budget eight with 95 detections, or 12.32 percent, versus 85.59 mean random detections, or 11.10 percent. '
+            'The gap D is plus 1.22 percentage points. However, on the left, the 95 percent task-clustered bootstrap interval runs from minus 0.59 to plus 3.14 percentage points, crossing zero. Five of seven exploratory sensitivity checks also cross zero. Therefore, we explicitly do not claim statistical superiority. What is unambiguous practically is test strength: adding E8 exposed 190 of 871 ordinary API passers — 21.81 percent — including 96 wrong words, 76 exceptions, and 18 step limits, while random tests caught 16 more.'
+        )
 
-# ==================================================================
-# SLIDE 6 (1:15 = 75s): Bug Taxonomy (682 slots)
-# ==================================================================
-s6 = prs.slides.add_slide(BLANK)
-add_header(s6, 'RQ2 · Bug Taxonomy', 'All 682 Failing/Rejected API Slots Classified with Real Examples', 6)
-s6.shapes.add_picture(str(FIG_DIR / 'taxonomy.png'), Inches(0.58), Inches(1.52), width=Inches(5.85))
-add_table(s6, 6.62, 1.52, 6.02, 4.78,
-          ['Defect Class', 'Slots', 'Verified Real Example'],
-          [
-              ['Semantic / logic', '330', 'Cohere_A2_R04, Q8192_L3_R01'],
-              ['Syntax / assembler', '107', 'Q4096_L1_R06 (RISC-V srli)'],
-              ['Trapping add/sub/neg*', '70', 'Cohere_L3_R08 (neg INT_MIN)'],
-              ['Infinite loop / limit', '63', 'Cohere_L3_R10 (missing mflo)'],
-              ['Call conv. / helper', '61', 'Cohere_P6_R01 ($a1 clobbered)'],
-              ['$s not saved', '37', 'Cohere_P4_R01, Qoff_L3_R04'],
-              ['Stack misuse', '7', 'Qoff_V5_R04 (frame overwrite)'],
-              ['Off-by-one loop', '6', 'Cohere_V6_R03 (OOB read)'],
-              ['$ra not saved', '1', 'Qoff_R2_R09 (jal p_carry)'],
-              ['Misaligned (RCA rt.)', '6*', 'Cohere_V1_R06 (3*$a1 offset)'],
-              ['Width / Syscall', '0 / 0', 'Gemini_L2_R04 (lb) / forbidden'],
-          ],
-          col_widths=[2.18, 0.80, 3.04], font_size=10.5)
-add_text(s6, 0.70, 6.42, 11.9, 0.42,
-         '*RCA cross-check resolves the 70 trapping slots into 57 overflow + 6 runtime misaligned accesses + 3 invalid ptrs + 4 stack traps. '
-         '29 slots manually audited; 0 unresolved runtime exceptions; 311 secondary multi-label tags.',
-         size=10.5, italic=True, color=MUTED)
-add_notes(s6, '1:15 (75 seconds)',
-          'Spend 75 seconds here—the bug taxonomy is the centerpiece of Project 5. Every single one of the 682 failing or rejected extracted API slots (1,347 minus 665) is classified in Evidence/Bug_Taxonomy.csv with 29 manual line-by-line audits, 0 unresolved runtime exceptions (after auditing Cohere_L3_R08 and Q4096_L6_R07 as neg trapping on INT_MIN), and 311 secondary multi-label tags. Call out concrete real examples for every brief category: RISC-V srli, missing mflo loop, frame self-overwrite, $ra clobber, off-by-one V6_R03, runtime misaligned Cohere_V1_R06 (computing 3*$a1 instead of 4*($a1-1)), and the sole byte load lb in Gemini_L2_R04. Wrong syscall = 0 because syscalls were forbidden by the prompt.')
+        # ----------------------------------------------------------
+        # SLIDE 6 — 1:15 (75s) — Bug Taxonomy (~175 note words)
+        # ----------------------------------------------------------
+        s6 = prs.slides.add_slide(BLANK)
+        add_header(s6, 'RQ2 · Bug Taxonomy', 'All 682 Failing / Rejected API Slots Classified', 6)
+        s6.shapes.add_picture(str(cdir / 'taxonomy.png'), Inches(0.55), Inches(1.50), width=Inches(6.55))
+        add_card(s6, 7.28, 1.52, 5.40, 5.00)
+        add_text(s6, 7.56, 1.78, 4.86, 0.45, 'Verified Real Examples', size=22, bold=True, color=NAVY)
+        add_bullets(s6, 7.56, 2.38, 4.86, 4.0, [
+            ('Syntax:', 'Q4096_L1_R06 uses RISC-V srli.'),
+            ('Trapping*:', 'Cohere_A1_R01 add; L3_R08 neg.'),
+            ('Loop / $s / $ra:', 'L3_R10 no mflo; P4_R01; R2_R09.'),
+            ('Stack / OOB:', 'V5_R04 overwrite; V6_R03 OOB.'),
+            ('0-slot classes:', '0 syscalls; 6 rt. misaligned*; 1 lb.'),
+        ], size=18.5, space_after=15)
+        add_notes(
+            s6, '4:45–6:00 (75 seconds)',
+            'The centerpiece of Project 5 is our exhaustive bug taxonomy covering every single one of the 682 failing or rejected extracted API slots — that is 1,347 extracted minus 665 full-bank passers. Zero runtime exceptions remain unresolved; 29 slots were manually audited line by line, and 311 slots carry secondary multi-label tags. '
+            'Semantic logic errors dominate at 330 slots, or 48.4 percent, followed by 107 syntax and assembler rejections at 15.7 percent, including Q4096_L1_R06 emitting RISC-V srli instead of srl. Next come 70 trapping add, sub, and neg candidates — resolved via root-cause cross-check into 57 arithmetic overflows like Cohere_A1_R01 and Cohere_L3_R08, 6 runtime misaligned word accesses like Cohere_V1_R06 computing 3 times a1 instead of 4 times a1 minus 1, 3 invalid pointers, and 4 stack traps. '
+            'We also record 63 infinite loops, 61 helper or calling-convention clobbers, 37 unsaved $s registers, 7 stack misuse cases including frame self-overwrite in Qoff_V5_R04, 6 off-by-one loops, and 1 unsaved $ra in Qoff_R2_R09. Wrong syscall is zero because prompts forbade syscalls; only one byte load — lb in Gemini_L2_R04 — appeared.'
+        )
 
-# ==================================================================
-# SLIDE 7 (1:00 = 60s): QtSpim vs MARS
-# ==================================================================
-s7 = prs.slides.add_slide(BLANK)
-add_header(s7, 'RQ2 · Cross-Simulator Check', '99.39% Comparable Match Hides 46 Parse Asymmetries & 7 Value Diffs', 7)
-add_kpi(s7, 0.70, 1.55, 2.78, 1.38, '1,137 / 1,144', 'Exact Matches (O3)', '99.39% (incl. 294 shared fails)', TEAL)
-add_kpi(s7, 3.74, 1.55, 2.78, 1.38, '46', 'Parse Asymmetries', '28 MARS-only · 18 QtSpim-only', VERM)
-add_kpi(s7, 6.78, 1.55, 2.78, 1.38, '7', 'Value Differences', '6 unique programs (all undef.)', BLUE)
-add_kpi(s7, 9.82, 1.55, 2.81, 1.38, '203', 'Uncompared Slots', 'Excluded from 99.39% ratio', NAVY)
+        # ----------------------------------------------------------
+        # SLIDE 7 — 1:00 (60s) — QtSpim vs MARS (~145 note words)
+        # ----------------------------------------------------------
+        s7 = prs.slides.add_slide(BLANK)
+        add_header(s7, 'RQ2 · Cross-Simulator Check', '99.39% Match Hides 46 Parse Asymmetries & 7 Diffs', 7)
+        add_kpi(s7, 0.65, 1.55, 2.84, 1.38, '1,137 / 1,144', 'Exact Matches', TEAL)
+        add_kpi(s7, 3.71, 1.55, 2.84, 1.38, '46', 'Parse Asym.', VERM)
+        add_kpi(s7, 6.77, 1.55, 2.84, 1.38, '7', 'Value Diffs', BLUE)
+        add_kpi(s7, 9.83, 1.55, 2.85, 1.38, '203', 'Uncompared', NAVY)
+        add_card(s7, 0.65, 3.28, 12.03, 3.25)
+        add_text(s7, 0.95, 3.55, 11.4, 0.45, 'Two Simulators Can Agree on the Same Wrong Answer', size=22, bold=True, color=NAVY)
+        add_bullets(s7, 0.95, 4.18, 11.4, 2.15, [
+            ('Shared failures:', '294 of the 1,137 exact matches were both simulators agreeing on a failure.'),
+            ('7 value diffs (6 programs):', '5 OOB array reads (e.g., Cohere_V6_R03: 17 vs 21) + 1 uninit lb (Gemini_L2_R04: 0 vs 56).'),
+            ('Parse & runtime gaps:', '28 MARS-only, 18 QtSpim-only (incl. j $ra loop); envp leak in Q8192_P3_R01.'),
+        ], size=19, space_after=16)
+        add_notes(
+            s7, '6:00–7:00 (60 seconds)',
+            'To answer the second half of research question two, we cross-checked all 1,347 extractable API slots — 1,248 unique programs — plus all 30 adapted reference controls in native Linux QtSpim 9.1.24 for the ordinary cases only. On the 1,144 comparable triples, MARS and QtSpim agreed on 1,137 — 99.39 percent. '
+            'That headline number is deceptive if you ignore the denominator. First, 294 of those 1,137 matches were shared failures where both simulators agreed on a wrong output. Second, excluding 203 uncompared slots hides 46 parse asymmetries: 28 accepted only by MARS and 18 accepted only by QtSpim, including Qoff_A2_R07 where j $ra turned into a loop. Third, all seven value divergences across six unique programs came from undefined reads — five out-of-bounds array reads like Cohere_V6_R03 returning 17 versus 21, and Gemini_L2_R04 reading an uninitialized stack byte via lb, returning 0 in MARS versus 56 archived, 44 in our Windows pre-test, and 0 in our live video take.'
+        )
 
-add_table(s7, 0.70, 3.22, 6.25, 3.45,
-          ['QtSpim Status', 'MARS Category', 'Comp.', 'Uniq.', 'Slots'],
-          [
-              ['pass', '3 outputs', 'match', '780', '843'],
-              ['failed_test', '3 outputs', 'match', '271', '294'],
-              ['parse_error', 'parse rej.', 'uncmp.', '88', '89'],
-              ['parse_error', '3 outputs', 'uncmp.', '26', '28'],
-              ['timed_out', 'loop (L)', 'uncmp.', '21', '22'],
-              ['runtime_error', 'loop (L)', 'uncmp.', '15', '22'],
-              ['runtime_error', 'excep. (X)', 'uncmp.', '21', '21'],
-              ['pass/fail/rt/to', 'parse rej.', 'uncmp.', '18', '18'],
-              ['failed_test', '3 outputs', 'diff.', '6', '7'],
-              ['failed_test / rt', 'L / 3 out', 'uncmp.', '2', '3'],
-          ],
-          col_widths=[1.82, 1.68, 0.95, 0.85, 0.95], font_size=10.5)
+        # ----------------------------------------------------------
+        # SLIDE 8 — 1:00 (60s) — Delay Model (~140 note words)
+        # ----------------------------------------------------------
+        s8 = prs.slides.add_slide(BLANK)
+        add_header(s8, 'Single-Cycle Delay Model', '800 ps Critical Path & Dynamic multu Cost', 8)
+        s8.shapes.add_picture(str(cdir / 'delay.png'), Inches(0.58), Inches(1.50), width=Inches(6.05))
+        s8.shapes.add_picture(str(cdir / 'path.png'), Inches(0.58), Inches(4.92), width=Inches(6.05))
+        add_card(s8, 6.95, 1.52, 5.73, 5.00)
+        add_text(s8, 7.25, 1.80, 5.15, 0.45, 'Traced Dynamic Examples', size=22, bold=True, color=NAVY)
+        add_bullets(s8, 7.25, 2.42, 5.15, 3.85, [
+            ('A6 sign-extend:', 'Ref 4 instr = 3.2 ns; GPT Light 3 = 2.4 ns.'),
+            ('L3 (x = 10⁶):', '52 instr = 41.6 ns → 190.4 ns (mult-32).'),
+            ('V1 (n = 16):', '83 instr = 66.4 ns (linear in n).'),
+            ('Full passers:', 'GPT 9.16–9.56 ns vs Gemini 19.44 ns.'),
+        ], size=19, space_after=20)
+        add_notes(
+            s8, '7:00–8:00 (60 seconds)',
+            'We tie the study directly back to ECE342 hardware architecture using Patterson and Hennessy’s textbook single-cycle load critical path: 200 picoseconds instruction fetch, 100 register read, 200 ALU, 200 data memory, and 100 write-back, totaling 800 picoseconds or 1.25 gigahertz. '
+            'Across all 30 reference bodies, static latency averages from 5.07 nanoseconds for Arithmetic up to 14.40 nanoseconds for Procedures, peaking at 28 nanoseconds for L6. Across our 1,565 full-bank passers, GPT-6.3 produced the shortest code at 9.16 to 9.56 nanoseconds, Qwen4 ranged from 12.14 to 16.27, Cohere averaged 16.36, and Gemini averaged 19.44 nanoseconds. '
+            'For task A6, the reference executes four non-NOP instructions, or 3.2 nanoseconds, while GPT Light executes three instructions, or 2.4 nanoseconds. Dynamic tracing highlights why static length is insufficient: magic-constant multu pushes L3 on one million from 41.6 nanoseconds up to 190.4 nanoseconds under a 32-cycle multiplier assumption.'
+        )
 
-add_card(s7, 7.25, 3.22, 5.38, 3.45)
-add_text(s7, 7.50, 3.42, 4.9, 0.38, 'Why Did 7 Slots Diverge in Value?', size=15.5, bold=True, color=NAVY)
-add_bullets(s7, 7.50, 3.92, 4.9, 2.55, [
-    ('5 OOB Array Reads:', 'Cohere_V6_R03/R04/R09 (17 vs 21), Q4096_P6_R09 (19 vs 31), Q4096_R6_R09 & Qoff_R6_R10 (7 vs 3).'),
-    ('1 Uninit Stack Byte:', 'Gemini_L2_R04 reads 0($sp) via lb (0 MARS vs 56 QtSpim).'),
-    ('Other Notable Gaps:', 'Qoff_A2_R07 (j $ra → jr $ra loop); Q8192_P3_R01 (envp in $a2).'),
-], size=12.8, space_after=12)
-add_notes(s7, '1:00 (60 seconds)',
-          'Explain the cross-simulator finding: on O3 alone (1,347 API slots, 1,248 unique programs; 30/30 adapted controls passed), 1,137 of 1,144 comparable triples matched (99.39%, including 294 shared failures). However, the 203 uncompared slots hide real simulator asymmetry: 46 parse asymmetries (28 MARS-only, 18 QtSpim-only), 22 MARS step-limits turning into QtSpim runtime errors, and 1 envp leak in $a2. All 7 value differences across 6 unique programs trace to undefined reads (5 OOB array reads + 1 uninitialized stack byte via lb). Note honestly that E8 and R256 (98.9% of positions) remain MARS-only.')
+        # ----------------------------------------------------------
+        # SLIDE 9 — 1:00 (60s) — Limitations & Deviations (~145 note words)
+        # ----------------------------------------------------------
+        s9 = prs.slides.add_slide(BLANK)
+        add_header(s9, 'Limitations & Scope Gaps', 'Honest Deviations from the Project 5 Brief', 9)
+        add_card(s9, 0.65, 1.58, 5.82, 4.95)
+        add_text(s9, 0.95, 1.85, 5.2, 0.45, 'Five Brief Deviations', size=22, bold=True, color=VERM)
+        add_bullets(s9, 0.95, 2.48, 5.2, 3.8, [
+            ('1. Task layout:', '30 tasks in 5 families + post-hoc tiers.'),
+            ('2. Prompt arm:', 'Detailed specs only (no plain English).'),
+            ('3. ISA scope:', 'No recursion, byte/halfword, or syscalls.'),
+            ('4. QtSpim:', 'API O3 only (98.9% MARS-only).'),
+            ('5. Feedback:', '0–3 repair rounds not executed.'),
+        ], size=19, space_after=15)
+        add_card(s9, 6.86, 1.58, 5.82, 4.95)
+        add_text(s9, 7.16, 1.85, 5.2, 0.45, 'Key Methodological Limits', size=22, bold=True, color=NAVY)
+        add_bullets(s9, 7.16, 2.48, 5.2, 3.8, [
+            ('Chat UI:', 'No snapshot IDs/seeds; 30.7% duplicates.'),
+            ('Extraction:', 'Strict unfenced drops Cohere 67 → 0.'),
+            ('Semantic audit:', '327 / 330 rely on outcome flags.'),
+            ('Templates ready:', 'Extensions_Kit/ ships unexecuted arms.'),
+        ], size=19, space_after=18)
+        add_notes(
+            s9, '8:00–9:00 (60 seconds)',
+            'Rigorous engineering means disclosing every limitation upfront. First, instead of 15 tasks across three pre-assigned difficulty levels, we ran 30 tasks in five content families and added clearly labeled post-hoc tertiles. Second, we tested one detailed prompt per task without a paired plain-English prompt arm. Third, none of the 30 reference solutions use recursion, byte or halfword operations, or syscalls — only P3, P4, and P6 invoke a helper using the stack pointer. Fourth, QtSpim API replay covered O3 only, leaving 264 of 267 positions — 98.9 percent — in MARS only. Fifth, no live API budget was allocated for three-round feedback repair, so pass-after-feedback is reported as N/A. '
+            'We also disclose strict extraction sensitivity — requiring unfenced probe headers drops Cohere from 67 passes to zero while Gemini keeps all 234 — and unexecuted ready-to-run templates for plain prompts, recursion, memory, syscalls, and repair are archived inside Extensions_Kit.'
+        )
 
-# ==================================================================
-# SLIDE 8 (1:00 = 60s): Delay Model
-# ==================================================================
-s8 = prs.slides.add_slide(BLANK)
-add_header(s8, 'Single-Cycle Delay Model', 'Static Latency Misses Loops and Multi-Cycle multu Cost', 8)
-s8.shapes.add_picture(str(FIG_DIR / 'delay.png'), Inches(0.60), Inches(1.50), width=Inches(6.05))
-s8.shapes.add_picture(str(FIG_DIR / 'path.png'), Inches(0.68), Inches(4.95), width=Inches(5.85))
+        # ----------------------------------------------------------
+        # SLIDE 10 — 1:00 (60s) — Conclusion (~135 note words)
+        # ----------------------------------------------------------
+        s10 = prs.slides.add_slide(BLANK)
+        add_header(s10, 'Conclusion', 'Three Findings & Fully Reproducible Package', 10)
+        for x, accent, htxt, btxt in [
+            (0.65, BLUE, '1. Boundary Risk', '190 of 871 O3 passers (21.8%) failed E8; equal-budget CI crosses zero.'),
+            (4.78, VERM, '2. 682-Slot Taxonomy', 'Logic, RISC-V srli, trapping ops, misaligned offsets, unsaved $s/$ra.'),
+            (8.91, TEAL, '3. Dual Simulators', '99.39% match hides 46 parse asymmetries & 7 undefined reads.'),
+        ]:
+            add_card(s10, x, 1.65, 3.77, 3.15)
+            add_bar(s10, x, 1.65, 3.77, 0.12, accent)
+            add_text(s10, x + 0.28, 2.00, 3.2, 0.55, htxt, size=22, bold=True, color=NAVY)
+            add_text(s10, x + 0.28, 2.70, 3.2, 1.85, btxt, size=19, color=DARK)
 
-add_table(s8, 6.85, 1.55, 5.78, 2.75,
-          ['Task (Ref)', 'Input', 'Dyn. Instr.', '1-cyc (ns)', 'mult-32 (ns)'],
-          [
-              ['A6', 'any x', '4', '3.2', '3.2'],
-              ['A1', 'any (x,y)', '15', '12.0', '12.0'],
-              ['L3', 'x = 0 / |x|<10', '7', '5.6', '5.6'],
-              ['L3', 'x = 42 (1 multu)', '17', '13.6', '38.4'],
-              ['L3', 'x = 10⁶ (6 multu)', '52', '41.6', '190.4'],
-              ['V1', 'n = 0 / 8 / 16', '3/43/83', '2.4/34.4/66.4', 'same'],
-              ['P3', 'n = 8 (body)', '65', '52.0', '52.0'],
-          ],
-          col_widths=[1.05, 1.65, 1.0, 1.08, 1.0], font_size=10.5)
+        add_card(s10, 0.65, 5.18, 12.03, 1.38, fill=NAVY, border=NAVY)
+        add_text(s10, 0.90, 5.38, 11.53, 0.48,
+                 '5-Page IEEE Paper  ·  13-Sheet Workbook  ·  1080p Walkthrough Video  ·  SHA-256 Verified',
+                 size=19, bold=True, color=WHITE, align=PP_ALIGN.CENTER)
+        add_text(s10, 0.90, 5.93, 11.53, 0.45,
+                 'github.com/Bahaa-E/mips32-llm-testing-research   ·   Release v1.0.1   ·   python -B verify.py',
+                 size=18, color=RGBColor(0xCB, 0xD5, 0xE1), align=PP_ALIGN.CENTER)
+        add_notes(
+            s10, '9:00–10:00 (60 seconds)',
+            'To summarize, our study delivers three concrete findings. First, ordinary classroom tests are not enough: 190 of 871 ordinary API passers — 21.81 percent — failed eight targeted boundary tests, while at equal budget the gap of plus 1.22 percentage points crosses zero from minus 0.59 to plus 3.14, so superiority is not established. Second, our exhaustive 682-slot taxonomy documents real, actionable MIPS32 failure modes with zero unresolved runtime exceptions. Third, simulator agreement alone does not prove correctness, because MARS and QtSpim share 294 failures while diverging on parse rules and undefined memory reads. '
+            'Everything — the 5-page IEEE paper, 13-sheet formula workbook, 1080p walkthrough video, interactive GitHub Pages site, source code, and SHA-256 manifest — is publicly available under release v1.0.1 and verified by running python -B verify.py. Thank you, and we welcome your questions.'
+        )
 
-add_card(s8, 6.85, 4.58, 5.78, 2.02)
-add_text(s8, 7.10, 4.75, 5.3, 0.36, '1,565 Full-Bank Passers (Static Mean)', size=14.5, bold=True, color=NAVY)
-add_bullets(s8, 7.10, 5.18, 5.3, 1.3, [
-    ('GPT-6.3 L/M/H:', '9.16 – 9.56 ns  (11.45 – 11.95 instr.)'),
-    ('Qwen4 (on / off):', '12.14 (4k) · 13.71 (8k) · 16.27 ns (off)'),
-    ('Cohere / Gemini:', '16.36 ns (20.45) · 19.44 ns (24.29 instr.)'),
-], size=12.5, space_after=6)
-add_notes(s8, '1:00 (60 seconds)',
-          'Connect back to ECE342 hardware concepts using Patterson & Hennessy’s 800 ps single-cycle load critical path (IF 200, ID 100, EX 200, MEM 200, WB 100 ps). Across the 30 references, static body latency averages 5.07 ns (A) to 14.40 ns (P), peaking at 28.00 ns (L6). Across the 1,565 full passers, GPT produced the most concise code (9.16–9.56 ns) while Gemini was longest (19.44 ns). Dynamic tracing shows why static length is insufficient: L3(1,000,000) jumps from 41.6 ns under 1-cycle assumptions to 190.4 ns when charging 32 cycles per magic-constant multu.')
+        prs.core_properties.author = 'ECE342 Research Team'
+        prs.core_properties.last_modified_by = 'ECE342 Research Team'
+        prs.core_properties.title = 'Beyond Basic Testing: Functional Correctness, Bug Taxonomy, and Failure Modes in LLM-Generated MIPS32 Code'
+        prs.save(OUT_PPTX)
 
-# ==================================================================
-# SLIDE 9 (1:00 = 60s): Limitations & Deviations
-# ==================================================================
-s9 = prs.slides.add_slide(BLANK)
-add_header(s9, 'Limitations & Scope Gaps', 'Honest Deviations from the ECE342 Project 5 Brief', 9)
-add_table(s9, 0.70, 1.58, 11.93, 4.25,
-          ['Project 5 Brief Axis', 'What We Executed', 'Status / Mitigation'],
-          [
-              ['15 tasks × 3 difficulty levels', '30 tasks in 5 content families (A, L, V, P, R)', 'Post-hoc derived Easy/Med/Hard tertiles reported'],
-              ['2 prompt levels (plain + detailed)', 'Detailed prompt specification only (1 per task)', 'Scope gap; plain templates in Extensions_Kit/'],
-              ['Stack / recursion / syscall / width', 'Helpers w/ $sp (P3/P4/P6); 0 recursion/syscall/byte', 'Scope gap; REC/MEM/SYS templates bundled'],
-              ['All outputs run in QtSpim', 'O3 only in QtSpim 9.1.24 (264/267 = 98.9% MARS)', 'Scope gap; clearly labeled in text & tables'],
-              ['3-round feedback / pass-after-feedback', 'Not executed (no API keys for iterative reruns)', 'Scope gap; run_feedback_loop.py skeleton ready'],
-              ['GPT-6.3 chat provenance', 'Shared-context UI batches; no seed/temp/transcript', '30.7% duplicates flagged; analyzed separately'],
-          ],
-          col_widths=[3.45, 4.35, 4.13], font_size=12.5)
-add_text(s9, 0.70, 6.08, 11.9, 0.62,
-         'Also note: strict unfenced probe: grading drops Cohere from 67 to 0 passes (Gemini keeps 234). '
-         '327 of 330 semantic/logic slots rely on runtime outcome flags pending full line-by-line formal proof.',
-         size=12.5, italic=True, color=MUTED)
-add_notes(s9, '1:00 (60 seconds)',
-          'Be completely transparent about every deviation from the course brief—evaluators reward rigor and honesty. List the 5 unexecuted axes: 30 tasks in content families (with post-hoc derived tertiles), detailed-only prompts, no recursion/syscall/byte-halfword reference tasks, QtSpim O3-only (98.9% MARS-only), and no 3-round feedback loop. Note that unexecuted templates for all of these are packaged in Extensions_Kit/ and strict unfenced extraction sensitivity plus shared-chat provenance are disclosed clearly.')
+        total_w = sum(len(s.notes_slide.notes_text_frame.text.split()) for s in prs.slides)
+        print(f'Saved {OUT_PPTX} ({OUT_PPTX.stat().st_size:,} bytes, {len(prs.slides)} slides, {total_w} total note words incl. timing tags)')
 
-# ==================================================================
-# SLIDE 10 (1:00 = 60s): Conclusion
-# ==================================================================
-s10 = prs.slides.add_slide(BLANK)
-add_header(s10, 'Conclusion', 'Key Takeaways & Reproducible Artifact Package', 10)
-add_card(s10, 0.70, 1.65, 3.72, 3.25)
-add_bar(s10, 0.70, 1.65, 3.72, 0.10, BLUE)
-add_text(s10, 0.95, 1.95, 3.2, 0.50, '1. Basic Tests Miss Bugs', size=17, bold=True, color=NAVY)
-add_text(s10, 0.95, 2.55, 3.22, 2.05,
-         '190 of 871 O3 passers (21.8%) failed targeted boundary tests, and 16 more failed R256 only. Full-bank API pass@1 spans 22.3% to 78.0%.',
-         size=14, color=DARK)
 
-add_card(s10, 4.80, 1.65, 3.72, 3.25)
-add_bar(s10, 4.80, 1.65, 3.72, 0.10, VERM)
-add_text(s10, 5.05, 1.95, 3.2, 0.50, '2. Real MIPS32 Pitfalls', size=17, bold=True, color=NAVY)
-add_text(s10, 5.05, 2.55, 3.22, 2.05,
-         'Our 682-slot taxonomy captures logic bugs, RISC-V srli, trapping add/neg, runtime misaligned offsets, unsaved $s/$ra, frame overwrites, and helper clobbers.',
-         size=14, color=DARK)
-
-add_card(s10, 8.90, 1.65, 3.73, 3.25)
-add_bar(s10, 8.90, 1.65, 3.73, 0.10, TEAL)
-add_text(s10, 9.15, 1.95, 3.2, 0.50, '3. Check Simulators', size=17, bold=True, color=NAVY)
-add_text(s10, 9.15, 2.55, 3.23, 2.05,
-         '99.39% agreement (1,137/1,144) hides 46 parse asymmetries and 7 undefined-read value divergences between MARS 4.5 and QtSpim 9.1.24.',
-         size=14, color=DARK)
-
-add_card(s10, 0.70, 5.25, 11.93, 1.32, fill=NAVY, border=NAVY)
-add_text(s10, 0.98, 5.45, 11.35, 0.45, 'Reproducible Package:  5-page IEEE Paper  ·  13-Sheet Formula Workbook  ·  2,043 SHA-256 Verified Files', size=15.5, bold=True, color=WHITE, align=PP_ALIGN.CENTER)
-add_text(s10, 0.98, 5.95, 11.35, 0.42, 'Run  python -B verify.py  at repo root    |    https://github.com/Bahaa-E/mips32-llm-testing-research  ·  Contact: b.mohamed2433@nu.edu.eg', size=13, color=RGBColor(0xCB, 0xD5, 0xE1), align=PP_ALIGN.CENTER)
-
-add_notes(s10, '1:00 (60 seconds)',
-          'Close with three crisp takeaways: (1) basic tests miss over 21% of ordinary passers, (2) our exhaustive 682-slot taxonomy surfaces concrete MIPS32 bugs students and instructors must guard against, and (3) cross-simulator testing matters because undefined reads and parse rules diverge between MARS and QtSpim. Point to the fully verified repository package (`python -B verify.py` checks 2,043 SHA-256 hashes, 5-page paper, and 13-sheet workbook) and open for questions. Total presentation time: 45s + 60s×8 + 75s = 600s = 10:00.')
-
-prs.core_properties.author = 'ECE342 Research Team'
-prs.core_properties.last_modified_by = 'ECE342 Research Team'
-prs.core_properties.title = 'Beyond Basic Testing: Functional Correctness, Bug Taxonomy, and Failure Modes in LLM-Generated MIPS32 Code'
-prs.save(OUT_PPTX)
-print(f'Saved {OUT_PPTX} ({OUT_PPTX.stat().st_size:,} bytes, {len(prs.slides)} slides)')
+if __name__ == '__main__':
+    build()

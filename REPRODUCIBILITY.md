@@ -9,7 +9,7 @@
 - **Python:** 3.10+ (core analysis scripts `build.py`, `analyze.py`, `evidence.py`, `robustness.py`, `taxonomy.py`, `qtcheck.py` use the Python standard library only).
 - **Optional Third-Party Python Packages** (`requirements.txt`): `matplotlib`, `numpy`, `openpyxl`, `pillow`, `pypdf`, `python-pptx`, `reportlab`, `pypdfium2` (used for figure generation, workbook creation, slide building, and PDF verification).
 - **External Simulators (for optional live replay only; binaries not redistributed here):**
-  - **Java (JRE/JDK 17 or 21):** https://adoptium.net/temurin/releases/
+  - **Java (JDK 17 or 21 for `replay.py`; JRE suffices for `independent.py`):** https://adoptium.net/temurin/releases/ (`replay.py` compiles `Replay.java` with `javac`)
   - **MARS 4.5 (`Mars4_5.jar`):** https://github.com/dpetersanderson/MARS/releases/tag/MARS%2Bv.4.5 (expected SHA-256: `ac340b676ba2b62246b9df77e62f81ad4447bcfd329ab539716bcd09950b7096`)
   - **QtSpim 9.1.24:** https://sourceforge.net/projects/spimsimulator/files/
 - **LaTeX (for recompiling `Paper_Source/main.tex`):** TeX Live or MiKTeX (`pdflatex`, `IEEEtran` v1.8b bundled in `Paper_Source/`).

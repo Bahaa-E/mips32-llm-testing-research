@@ -6,7 +6,7 @@
   - Cohere `command-a-03-2025`: **CC-BY-NC 4.0** (non-commercial research and educational use only).
   - Qwen `qwen/qwen4-35b-a3b`: **Apache 2.0**.
   - Because outputs were obtained via hosted APIs, local weight checksums are not pinned.
-- **Simulators (referenced externally, not bundled as modified binaries in `final/repo/`):**
+- **Simulators (referenced externally, not bundled as modified binaries in this repository):**
   - **MARS 4.5** (Vollmar & Sanderson, 2006): distributed under the MARS academic license (`Mars4_5.jar`).
   - **QtSpim 9.1.24 / SPIM** (Larus): distributed under the BSD license.
 - **IEEE LaTeX class:** `Paper_Source/IEEEtran.cls` (v1.8b) is included under LPPL as published by IEEE/CTAN.

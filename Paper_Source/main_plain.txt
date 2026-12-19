@@ -1,4 +1,4 @@
---- PAGE 1 ---
+=== PAGE 1 ===
 Beyond Basic Testing: Functional Correctness,
 Bug Taxonomy, and Failure Modes in
 LLM-Generated MIPS32 Code
@@ -10,26 +10,26 @@ Repo: https://github.com/Bahaa-E/mips32-llm-testing-research
 Contact:b.mohamed2433@nu.edu.eg
 Abstract—A MIPS32 procedure can return the expected word
 while corrupting a saved register or crashing on a boundary
-input. We evaluate first attempts across 30 MIPS32 tasks, four
-model families (two commercial, two open-weight), and 2,400
-planned slots (900 shared-context chat batches; 1,500 indepen-
-dent API calls). Under API evaluation in MARS 4.5, 871 of 1,500
-calls passed three ordinary examples (O3;pass@1= 58.1%), 681
-passed eight targeted tests (O3+E8; 45.4%), and 665 passed all
-267 cases (44.3%). We classify all 682 failing or rejected API
-slots (29 manually audited; 0 unresolved runtime exceptions; 311
-secondary tags): semantic/logic (330, 48.4%), syntax/assembler
-(107, 15.7%), trappingadd/sub/negexceptions (70, 10.3%),
-infinite loops (63, 9.2%), calling-convention/helper clobbers (61,
-8.9%), unsaved$s(37, 5.4%), stack misuse (7, 1.0%), off-by-one
-loops (6, 0.9%), and unsaved$ra(1, 0.1%). Among 771 paired
-API procedures, targeted tests flagged 12.32% versus 11.10%
-for eight random tests (D= +1.22pp; 95% CI:[−0.59,+3.14]
-pp). In QtSpim 9.1.24 ordinary checks, 1,137/1,144 comparable
-triples matched MARS, with 46 parse asymmetries and 7 value
-divergences. All 900 chat files passed. We also report static
-and traced dynamic single-cycle delay estimates and document
-deviations from the course brief.
+input. We evaluate first attempts across 30 MIPS32 tasks,
+four model families (two commercial, two open-weight), and
+2,400 planned slots (900 shared-context chat batches; 1,500
+independent application programming interface [API] calls).
+Under MARS 4.5 API evaluation, 871 of 1,500 calls passed three
+ordinary cases (O3;pass@1= 58.1%), 681 passed eight targeted
+tests (O3+E8; 45.4%), and 665 passed all 267 cases (44.3%).
+We classify all 682 failing or rejected API slots (29 audited; 0
+unresolved exceptions; 311 secondary tags): semantic/logic (330,
+48.4%), syntax/assembler (107, 15.7%), trappingadd/sub/neg
+(70, 10.3%), infinite loops (63, 9.2%), calling-convention/helper
+clobbers (61, 8.9%), unsaved$s(37, 5.4%), stack misuse (7,
+1.0%), off-by-one loops (6, 0.9%), and unsaved$ra(1, 0.1%).
+Among 771 paired API procedures, targeted tests flagged 12.32%
+versus 11.10% for eight random tests (D= +1.22percentage
+points [pp]; 95% confidence interval [CI]:[−0.59,+3.14]pp).
+In QtSpim 9.1.24 O3 checks, 1,137/1,144 comparable triples
+matched MARS, with 46 parse asymmetries and 7 value diver-
+gences. All 900 chat files passed. We also report single-cycle delay
+estimates and brief deviations.
 Index Terms—MIPS32, computer organization, LLM code
 generation, pass@1, bug taxonomy, boundary testing, calling
 conventions, cross-simulator verification.
@@ -61,18 +61,20 @@ Recent 2025–2026 benchmarks target low-level architec-
 ture, assembly, and feedback repair. QuArch evaluates com-
 puter architecture reasoning including MIPS alignment [9].
 REBENCH benchmarks stripped-binary reverse engineering
-across x86, ARM, and 32-bit MIPS, finding disproportion-
-ately weak MIPS performance [10]. VecIntrinBench studies
-migration to RISC-V Vector [11]. SuperCoder optimizes as-
-sembly via reinforcement learning [12], and TestCase-Eval
-evaluates fault exposure of generated tests [13]. FeedbackEval
-[14] and InspectCoder [15] study iterative feedback-driven
-repair and debugger interaction in high-level languages. A
-search log (2023–2026 queries, Dec. 19, 2026) is archived in
-Source_Code/results/literature_search_log.
-csv; no prior benchmark combines MIPS32 ABI masks,
-an exhaustive 682-slot taxonomy, equal-budget testing, and
-QtSpim/MARS asymmetry.
+across x86, x64, ARM, and 32-bit MIPS, showing steep
+performance drop-offs on low-level stripped binaries [10].
+VecIntrinBench studies migration to RISC-V Vector [11].
+SuperCoder optimizes assembly via reinforcement learn-
+ing [12], and TestCase-Eval evaluates fault exposure of
+generated tests [13]. FeedbackEval [14] and InspectCoder
+[15] study iterative feedback-driven repair and debugger
+interaction in high-level languages. Because direct Google
+Scholar and IEEE Xplore queries returned HTTP 429/418
+rate limits, we archived OpenAlex/arXiv/web-index searches
+(2023–2026, Dec. 19, 2026) inSource_Code/results/
+literature_search_log.csv. No prior benchmark
+combines MIPS32 ABI masks, an exhaustive 682-slot taxon-
+omy, equal-budget testing, and QtSpim/MARS asymmetry.
 III. BENCHMARK, MODELS,ANDPROTOCOL
 A. Task Contracts
 We evaluate 30 task cards across five content families of
@@ -83,10 +85,7 @@ use recursion, byte/halfword ops,$s0--$s7, or syscalls, and
 only P3, P4, and P6 invoke an external helper using$sp.
 Each card uses one detailed prompt requesting a standalone
 QtSpim- and MARS-compatible MIPS32 procedure named
-probe, with arguments in$a0--$a2, return word in$v0,
-explicitnopafter control transfers, privatep_labels, no I/O
-
---- PAGE 2 ---
+=== PAGE 2 ===
 TABLE I
 EVALUATED CONDITIONS(300PLANNED SLOTS EACH; DEC. 15–18,
 2026).
@@ -97,36 +96,39 @@ Coherecommand-a-03-2025Open (CC-BY-NC 4.0) 4k
 Q4096 onqwen/qwen4-35b-a3bOpen (Apache 2.0) 4k
 Q8192 onqwen/qwen4-35b-a3bOpen (Apache 2.0) 8k
 Q8192 offqwen/qwen4-35b-a3bOpen (Apache 2.0) 8k
-or syscalls, and preservation of$s0--$s7,$fp,$gp,$ra,
-and an 8-byte-aligned$sp. The archived harness compares
-words modulo2 32 and sets a 3-bit mask (1 = ABI post-
-return, 2 = read-only arrays0. . . n−1, 4 = helper call
-count). An upgraded template (harness_v2_strict.py)
-adds helper-site alignment checks, helper-argument checks,
-and0xDEADBEEFguard canaries for future reruns.
+probe, with arguments in$a0--$a2and return word in
+$v0. Prompts also require explicitnopafter control transfers,
+privatep_labels, no I/O or syscalls, and preservation of
+$s0--$s7,$fp,$gp,$ra, and an 8-byte-aligned$sp. The
+archived harness compares words modulo2 32 and sets a 3-bit
+mask (1 = ABI post-return, 2 = read-only arrays0. . . n−1,
+4 = helper call count). An upgraded template (harness_
+v2_strict.py) adds helper-site alignment checks, helper-
+argument checks, and0xDEADBEEFguard canaries for future
+reruns.
 B. Model Families, Licensing, and Collection
 Table I summarizes eight conditions across four model
 families—two commercial closed-weight and two open-weight
 families via hosted APIs (no local weight checksums pinned).
 An earlier 450-slot pilot (512-token cap) is excluded in full.
 Chat batches (Dec. 15–16) requested all 30 tasks per shared
-context (10 batches/tier), lack snapshot IDs, seeds, tempera-
-tures, token counts, finish reasons, and transcripts, and yielded
-276/900 (30.7%) duplicate hashes (624 unique; 31 shared L/M,
-8 M/H). API runs (Dec. 17–18 UTC) issued 10 fresh calls/task
-(temp 0.2, top-p0.95, no seed; Cohere omittedn=1after
-HTTP 422). All 300 Cohere outputs were Markdown-fenced;
-all 300 Gemini outputs were raw.
+context (10 batches/tier). They lack snapshot IDs, seeds,
+temperatures, token counts, finish reasons, and transcripts,
+yielding 276/900 (30.7%) duplicate hashes (624 unique; 31
+shared L/M, 8 M/H). API runs (Dec. 17–18 UTC) issued
+10 fresh calls/task (temp 0.2, top-p0.95, no seed; Cohere
+omittedn=1after HTTP 422). All 300 Cohere outputs were
+Markdown-fenced; all 300 Gemini outputs were raw.
 C. Collection Accounting and Truncation
-Of 2,400 planned slots, 2,398 returned data; two
-Q4096 calls (A1 R04, P6 R05) timed out ambiguously.
-Length stops totaled 141 (114 Q4096, 26 Q8192, 1
-Qoff), including 110 empty responses (88 Q4096, 22
-Q8192). TheMIPS_Router_900.zipmanifest omits
-reasoning_tokensfor Q4096, whereas Q8192 averaged
-3,402.3 of 3,898.5 completion tokens—strongly indicating
-reasoning exhausted Q4096’s budget (leaving 130/300 paired).
-Six ambiguous and four invalid fences were also rejected.
+Of 2,400 planned slots, 2,398 returned data; two Q4096 calls
+(A1 R04, P6 R05) timed out ambiguously. Length stops totaled
+141 (114 Q4096, 26 Q8192, 1 Qoff [Q8192 off]), including
+110 empty responses (88 Q4096, 22 Q8192). TheMIPS_
+Router_900.zipmanifest omitsreasoning_tokens
+for Q4096. By contrast, Q8192 averaged 3,402.3 of 3,898.5
+completion tokens, strongly indicating reasoning exhausted
+Q4096’s budget (leaving 130/300 paired). Six ambiguous and
+four invalid fences were also rejected.
 IV. EXECUTION ANDANALYSISMETHODS
 We ran MARS 4.5 [16] (pseudo-instructions on, delayed
 branching off, 8,192-step limit) against frozen fixtures: O3
@@ -135,10 +137,7 @@ random; 8,010 positions total). All 30 references passed 8,010
 MARS positions and 330 O3+E8 QtSpim positions via an
 adapted wrapper (unmodified data syntax failed 30/30 in Qt-
 Spim). Command-line JVMs reproduced 438 distinct(slot,
-position)checks (439 rows).
-Pass@1is the unbiasedk= 1estimatorc/nover all
-nplanned slots; prompt-level comparison and pass-after-
-feedback are N/A (not run). Among 771 API ordinary passers
+position)checks (439 rows; 1 duplicate check).
 GPT Light
 GPT Medium
 GPT High
@@ -162,19 +161,9 @@ Independent API calls (n = 300/condition)
 O3 (3) O3+E8 (11) All 267
 Fig. 1. First-attemptpass@1per 300 planned slots across stages. Chat batches
 (top) and independent API calls (bottom) are plotted separately.
-TABLE II
-FROM PLANNED SLOTS TO TESTABLE PROCEDURES(300PLANNED EACH).
-Condition Code Asm. O3 O3+E8 Paired All 267
-GPT Light 300 300 300 300 300 300
-GPT Medium 300 300 300 300 300 300
-GPT High 300 300 300 300 300 300
-Gemini 300 296 258 234 248 234
-Cohere 300 265 124 67 90 67
-Q4096 on 184 176 139 125 130 120
-Q8192 on 270 250 208 182 194 174
-Q8192 off 293 253 142 73 109 70
-API subtot. 1,347 1,240 871 681 771 665
-All slots 2,247 2,140 1,771 1,581 1,671 1,565
+Pass@1is the unbiasedk= 1estimatorc/nover all
+nplanned slots; prompt-level comparison and pass-after-
+feedback are N/A (not run). Among 771 API ordinary passers
 returning clean words on all 264 extra cases, letE i ∈ {0,1}
 flag any E8 mismatch andR ig ∈ {0,1}flag random groupg:
 D= 100n
@@ -202,9 +191,32 @@ ily averages range from 34.7% (Loops) to 49.0% (Vec-
 tors/Remaining), dropping to 10.0% (Qoff Arithmetic), 13.3%
 (Qoff Loops), and 16.7% (Cohere A/L). Disabling thinking at
 8,192 tokens raised code extraction (293 vs. 270) but coincided
-with much lower O3+E8pass@1(24.3% vs. 60.7%).
-
---- PAGE 3 ---
+with much lower O3+E8pass@1(24.3% vs. 60.7%). Because
+token cap and thinking mode varied across separate API runs,
+this comparison cannot establish causality.
+Table III maps the 30 tasks into threepost-hocderived
+difficulty tiers (tertiles of empirical API full-bankpass@1,
+10 tasks each; not pre-registered). Hard-tier tasks have shorter
+mean reference bodies than Medium, yet concentrate overflow,
+boundary, and helper-clobber defects. Cohere drops to 1.0%
+and Qoff to 3.0% on Hard, whereas Gemini holds 60.0%.
+B. Targeted vs. Random Detection at Equal Budget
+Among 771 paired API responses, E8 flagged 95 (12.32%)
+vs. 85.59 random mean (11.10%;D= +1.22pp, 95% CI
+=== PAGE 3 ===
+TABLE II
+FROM PLANNED SLOTS TO TESTABLE PROCEDURES(300PLANNED EACH).
+Condition Code Asm. O3 O3+E8 Paired All 267
+GPT Light 300 300 300 300 300 300
+GPT Medium 300 300 300 300 300 300
+GPT High 300 300 300 300 300 300
+Gemini 300 296 258 234 248 234
+Cohere 300 265 124 67 90 67
+Q4096 on 184 176 139 125 130 120
+Q8192 on 270 250 208 182 194 174
+Q8192 off 293 253 142 73 109 70
+API subtot. 1,347 1,240 871 681 771 665
+All slots 2,247 2,140 1,771 1,581 1,671 1,565
 TABLE III
 FULL-BANK(267-CASE)pass@1(%)BYpost-hocDERIVED DIFFICULTY
 TIER(EMPIRICALAPITERTILES; 100SLOTS/MODEL/TIER;NOT
@@ -213,6 +225,39 @@ Tier (Mean Ref.) GPT Gem. Coh. Q4k Q8k Qoff API
 Easy (8.6 instr.) 100.0 97.0 49.0 78.0 82.0 43.0 69.8
 Medium (20.4 instr.) 100.0 77.0 17.0 28.0 54.0 24.0 40.0
 Hard (14.0 instr.) 100.0 60.0 1.0 14.0 38.0 3.0 23.2
+[−0.59,+3.14]pp; Fig. 3 and Table IV). Arithmetic drove
+60/95 targeted hits; Vectors slightly favored random (20.09
+vs. 18). Procedures showed 0 numerical hits among 138
+eligible responses due to survivorship: P3 alone lost 18/44
+assembled attempts to mask violations, 8 to step limits, and 6
+to exceptions (only 3/50 paired).
+Of 1,500 API slots, 190 of 871 O3 passers (21.81%) failed
+E8 (96 wrong words only, 76 exceptions, 18 step limits); 16
+more failed R256 only (665 full passes). At smaller prefixes
+(Fig. 4), targeted led at 2 inputs (61 vs. 53.38), random led at
+4 (73.44 vs. 69), and targeted led at 8 (95 vs. 85.59). Leave-
+one-task-out mixed selection scored 93.30 vs. 95.00 for E8
+alone.
+VI. CROSS-SIMULATORVERIFICATION(QTSPIM VS.
+MARS)
+We replayed O3 only (264/267 = 98.9% of positions remain
+MARS-only) in native Linux QtSpim 9.1.24 [17]. All 30
+controls passed. Across 1,347 extractable API slots (1,248
+unique), 1,137 of 1,144 comparable triples matched (99.39%),
+including 294 shared failures. However, excluding 203 un-
+compared slots obscures substantial asymmetry (Table V):46
+slots had parse asymmetry(28 MARS-only, 18 QtSpim-
+only incl. 8 passes andQoff_A2_R07wherej $rabe-
+camejr $raand looped), 22 hit MARSLvs. QtSpim
+exceptions, 2 (P6_cca9110fdd9c) hitLvs.641 4, and
+1 (Q8192_P3_R01) readenvp=0x7fffe570in$a2.
+Allsix value-difference programs (7 slots)reflect unde-
+fined reads: five OOB array reads—Cohere_V6_R03/R04
+(17 vs. 21),Cohere_V6_R09(17 vs. 21),Q4096_P6_R09
+(19 vs. 31),Q4096_R6_R09(7 vs. 3),Qoff_R6_R10(7
+vs. 3)—plusGemini_L2_R04reading an uninitialized stack
+byte vialb(0 vs. 56). One UI hang (P2_7f5b7daab164)
+resolved withShowUserStackSeg=false.
 Arith.
 (A)
 Loops
@@ -249,36 +294,6 @@ API Mean
 100
 Full-bank pass@1 (%)
 Fig. 2. Full-bank (267-case)pass@1by condition and family (60 slots/cell).
-Table III maps the 30 tasks into threepost-hocderived
-difficulty tiers (tertiles of empirical API full-bankpass@1,
-10 tasks each; not pre-registered). On the Hard tier—where
-overflow, boundary, and helper-clobber defects cluster despite
-shorter mean reference bodies than Medium—Cohere drops to
-1.0% and Qoff to 3.0%, whereas Gemini holds 60.0%.
-B. Targeted vs. Random Detection at Equal Budget
-Among 771 paired API responses, E8 flagged 95 (12.32%)
-vs. 85.59 random mean (11.10%;D= +1.22pp, 95% CI
-[−0.59,+3.14]pp; Fig. 3 and Table IV). Arithmetic drove
-60/95 targeted hits; Vectors slightly favored random (20.09
-vs. 18). Procedures showed 0 numerical hits among 138
-eligible responses due to survivorship: P3 alone lost 18/44
-assembled attempts to mask violations, 8 to step limits, and 6
-to exceptions (only 3/50 paired).
-Of 1,500 API slots, 190 of 871 O3 passers (21.81%) failed
-E8 (96 wrong words only, 76 exceptions, 18 step limits); 16
-more failed R256 only (665 full passes). At smaller prefixes
-(Fig. 4), targeted led at 2 inputs (61 vs. 53.38), random led at
-4 (73.44 vs. 69), and targeted led at 8 (95 vs. 85.59). Leave-
-one-task-out mixed selection scored 93.30 vs. 95.00 for E8
-alone.
-VI. CROSS-SIMULATORVERIFICATION(QTSPIM VS.
-MARS)
-We replayed O3 only (264/267 = 98.9% of positions remain
-MARS-only) in native Linux QtSpim 9.1.24 [17]. All 30
-controls passed. Across 1,347 extractable API slots (1,248
-unique), 1,137 of 1,144 comparable triples matched (99.39%),
-including 294 shared failures. However, excluding 203 un-
-compared slots obscures substantial asymmetry (Table V):46
 −2 0 2 4 6 8
 T argeted minus random detection gap (pp, 95% CI)
 API primary (n=771)
@@ -299,6 +314,34 @@ Any failure (n=871)
 +3.42
 Fig. 3. Equal-budget wrong-word detection gap (targeted minus random, pp,
 with 95% task-clustered bootstrap CIs).
+VII. BUGTAXONOMY ANDDELAYMODEL
+A. Taxonomy Across All 682 Failing/Rejected API Slots
+Source_Code/taxonomy.pyclassifies all 682 fail-
+ing/rejected API slots (1,347−665) intoEvidence/Bug_
+Taxonomy.csvwith primary classes, multi-label secondary
+tags (311 slots carry co-occurring defects), and provenance
+(29 manually audited;0 unresolved runtime exceptions;
+Fig. 5 and Table VI). Two slots left unresolved in an earlier
+draft (v2: 68 trapping, 2 unresolved)—Cohere_L3_R08and
+Q4096_L6_R07—execute pseudo-opneg(sub $zero,
+rs) and trap onE7 = -2147483648(INT_MIN), yield-
+ing the canonical 70/0 split. MARS’s 107 rejections equal
+106 unique(task, hash)pairs (P5e21ff83851b6...
+repeated twice).
+Cross-checking those 70 exception slots against the causal
+audit (MIPS_Root_Cause_Audit.zip) yields 57 arith-
+metic overflows,6 runtime misaligned word accesses,
+3 other invalid pointers (Qoff_V2_R01/R09,Q8192_
+R3_R06), and 4 stack exceptions (Cohere_V6_R08,
+Qoff_P5_R02/R03/R10). The 6 misaligned accesses are
+Cohere_V1_R06(3a 1 instead of4(a 1 −1)at+9/+
+15),Qoff_R3_R01andQoff_V3_R05/R07(omitting
+×4scaling), andQoff_A6_R07/R10(dereferencing scalar
+$a0). Scanning all 1,347 extracted API files confirms 0
+syscallinstructions, 0 odd literallw/swoffsets, and 1
+byte-width load (lbinGemini_L2_R04). Other audited
+defects include RISC-Vsrli(Q4096_L1_R06), dupli-
+=== PAGE 4 ===
 TABLE IV
 EQUAL-BUDGETAPIDETECTIONS(TOP)AND EXPLORATORY
 SENSITIVITY CHECKS(BOTTOM;UNADJUSTED FOR MULTIPLICITY).
@@ -317,32 +360,6 @@ Equal API condition 771 2.04[0.11,4.79]
 Disjoint random grp. 771 1.33[−0.53,3.28]
 Unique task+setting 714 0.94[−1.10,2.96]
 Any extra failure 871 3.42[0.45,6.88]
-slots had parse asymmetry(28 MARS-only, 18 QtSpim-
-only incl. 8 passes andQoff_A2_R07wherej $rabe-
-camejr $raand looped), 22 hit MARSLvs. QtSpim
-exceptions, 2 (P6_cca9110fdd9c) hitLvs.641 4, and
-1 (Q8192_P3_R01) readenvp=0x7fffe570in$a2.
-Allsix value-difference programs (7 slots)reflect unde-
-fined reads: five OOB array reads—Cohere_V6_R03/R04
-(17 vs. 21),Cohere_V6_R09(17 vs. 21),Q4096_P6_R09
-(19 vs. 31),Q4096_R6_R09(7 vs. 3),Qoff_R6_R10(7
-vs. 3)—plusGemini_L2_R04reading an uninitialized stack
-byte vialb(0 vs. 56). One UI hang (P2_7f5b7daab164)
-resolved withShowUserStackSeg=false.
-VII. BUGTAXONOMY ANDDELAYMODEL
-A. Taxonomy Across All 682 Failing/Rejected API Slots
-Source_Code/taxonomy.pyclassifies all
-682 failing/rejected API slots (1,347−665) into
-Evidence/Bug_Taxonomy.csvwith primary classes,
-multi-label secondary tags (311 slots carry co-occurring
-defects), and provenance (29 manually audited;0 unresolved
-runtime exceptions; Fig. 5 and Table VI). Two slots left
-unresolved in an earlier draft (v2: 68 trapping, 2 unresolved)—
-Cohere_L3_R08andQ4096_L6_R07—were audited and
-execute pseudo-opneg(sub $zero, rs), trapping on
-E7 = -2147483648(INT_MIN), yielding the canonical
-
---- PAGE 4 ---
 1 2 3 4 5 6 7 8
 Ordered input budget (number of extra tests)
 40
@@ -360,6 +377,26 @@ T argeted (E8)
 Random mean (32×8)
 Fig. 4. Cumulative detection across ordered prefixes (771 paired API
 responses).
+catep_loop(Qoff_L6_R09), missingprobe:(Q8192_
+V3_R03), frame self-overwrite (Qoff_V5_R04),$fpre-
+stored before$ra(Qoff_P2_R04/R06/R10), clobbered
+$ra(Qoff_R2_R09), and$a1clobbered bylowmul
+(Cohere_P6_R01).
+B. Static and Traced Dynamic Single-Cycle Delay Model
+We use Patterson and Hennessy’s 800 ps single-cycle path
+[18] (IF 200, ID 100, ALU 200, MEM 200, WB 100 ps;
+Fig. 6). Across all 30 references, static body latency averages
+5.07 ns (A, max 12.00 ns), 13.33 ns (L, max 28.00 ns), 13.73
+ns (V , max 20.00 ns), 14.40 ns (P, max 22.40 ns), and 10.80
+ns (R, max 17.60 ns; Fig. 7). Across 1,565 full passers, GPT
+averages 9.16–9.56 ns (11.45–11.95 instr.) vs. Gemini 19.44
+ns, Cohere 16.36 ns, Qoff 16.27 ns, Q8192 13.71 ns, and
+Q4096 12.14 ns.
+Because static length misses loops and multi-cycle
+mult/div, Table VII traces exact dynamic counts on
+representative references (DelayedBranches=false). In
+L3.s, magic-constantmultuliftsL3(10 6)from 41.6 ns to
+190.4 ns under a 32-cycle multiplier assumption.
 TABLE V
 QTSPIM VS. MARSCROSS-TABULATION(1,347 APISLOTS; O3ONLY).
 QtSpim Status MARS Category Comp. Uniq. Slots
@@ -374,33 +411,6 @@ pass/fail/rt/toparse rej. uncmp. 18 18
 failed_test3 outputsdiff.6 7
 failed_testloop (L) uncmp. 1 2
 runtime_error3 outputs uncmp. 1 1
-70/0 split. MARS’s 107 rejections equal 106 unique(task,
-hash)pairs (P5 e21ff83851b6...repeated twice).
-Cross-checking those 70 exception slots against the line-
-by-line causal audit (MIPS_Root_Cause_Audit.zip)
-resolves them into 57 arithmetic overflows,6 runtime
-misaligned word accesses(Cohere_V1_R06computing
-3a1 instead of4(a 1 −1)forlwat+9/+ 15;Qoff_R3_R01
-andQoff_V3_R05/R07omitting×4scaling;
-Qoff_A6_R07/R10dereferencing scalar$a0), 3 other
-invalid pointers (Qoff_V2_R01/R09,Q8192_R3_R06),
-and 4 stack exceptions (Cohere_V6_R08,
-Qoff_P5_R02/R03/R10). Scanning all 1,347 extracted
-API files confirms 0syscallinstructions, 0 odd
-literallw/swoffsets, and 1 byte-width instruction (lb
-inGemini_L2_R04). Other audited defects include
-RISC-Vsrli(Q4096_L1_R06), duplicatep_loop
-(Qoff_L6_R09), missingprobe:(Q8192_V3_R03),
-frame self-overwrite (Qoff_V5_R04),$fprestored
-before$ra(Qoff_P2_R04/R06/R10), clobbered
-$ra(Qoff_R2_R09), and$a1clobbered bylowmul
-(Cohere_P6_R01).
-B. Static and Traced Dynamic Single-Cycle Delay Model
-Using Patterson and Hennessy’s 800 ps single-cycle path
-[18] (IF 200, ID 100, ALU 200, MEM 200, WB 100 ps;
-Fig. 6), static body latency across all 30 references averages
-5.07 ns (A, max 12.00 ns), 13.33 ns (L, max 28.00 ns), 13.73
-ns (V , max 20.00 ns), 14.40 ns (P, max 22.40 ns), and 10.80
 0 50 100 150 200 250 300 350 400
 Failing or rejected API slots (total n = 682)
 Semantic / logic
@@ -423,32 +433,6 @@ $ra not saved
 1 (0.1%)
 *70 = 57 overflow + 6 misaligned + 3 invalid ptr + 4 stack (RCA cross-check).
 Fig. 5. Primary defect classes across all 682 failing/rejected API slots.
-TABLE VI
-BUG TAXONOMY FOR682FAILING/REJECTEDAPISLOTS(GPT: 0
-FAILURES).
-Bug Class Slots (%) Example(s)
-Semantic / logic 330 (48.4%)A2_R04,L3_R01,R3_R08
-Syntax / assem. 107 (15.7%)A1_R05,L1_R06(srli)
-Trapadd/sub/neg † 70 (10.3%)A1_R01,L3_R08,L6_R07
-Infinite loop 63 (9.2%)L3_R10(mflomissing)
-Call conv./helper 61 (8.9%)P4_R02,P6_R01,P3_R01
-$snot saved 37 (5.4%)P4_R01,Qoff_L3_R04
-Stack misuse 7 (1.0%)V5_R04,L2_R04,P2_R04
-Off-by-one loop 6 (0.9%)V6_R03,P6/R6_R09
-$ranot saved 1 (0.1%)Qoff_R2_R09(A2_R07 ∗)
-Misaligned / width ‡ 0 (0.0%)V1_R06(rt.),L2_R04(lb)
-Wrong syscall 0 (0.0%) N/A (forbidden; 0 in 1,347)
-†57 ovf., 6 misaligned rt., 3 ptr., 4 stack (RCA cross-check). ∗Alsoj $ra.
-‡0 static oddlw/sw; 6 runtime misaligned in †; 1lb(Gemini_L2_R04).
-ns (R, max 17.60 ns; Fig. 7). Across 1,565 full passers, GPT
-averages 9.16–9.56 ns (11.45–11.95 instr.) vs. Gemini 19.44
-ns, Cohere 16.36 ns, Qoff 16.27 ns, Q8192 13.71 ns, and
-Q4096 12.14 ns.
-Because static length misses loops and multi-cycle
-mult/div, Table VII traces exact dynamic counts on
-representative references (DelayedBranches=false). In
-L3.s, magic-constantmultuliftsL3(10 6)from 41.6 ns to
-190.4 ns under a 32-cycle multiplier assumption.
 VIII. LIMITATIONS ANDDEVIATIONS FROM THEPROJECT
 BRIEF
 Strict unfencedprobe:grading drops Cohere from 67
@@ -467,8 +451,36 @@ Second, we evaluated one detailed prompt specification per
 task without a paired plain-English prompt arm. Third, none
 of the 30 reference solutions use recursion, byte/halfword
 memory operations, or syscalls (syscalls were forbidden by the
-
---- PAGE 5 ---
+prompt, yielding zero wrong-syscall errors); only P3, P4, and
+P6 invoke an external helper using$sp. Fourth, QtSpim 9.1.24
+replay covered O3 only, leaving 264/267 positions (98.9%)
+MARS-only. Fifth, multi-round feedback repair (pass-after-
+feedback) was not executed because no live API keys were
+allocated for iterative reruns. Unexecuted templates for plain
+prompts, recursive/memory/syscall tasks, and three-round re-
+pair are bundled inExtensions_Kit/.
+IX. CONCLUSION
+Independent APIpass@1ranged from 22.3% to 78.0%
+full-bank (34.7%–49.0% across families; 69.8% to 23.2%
+across derived Easy–Hard tiers), with 190/871 ordinary passers
+=== PAGE 5 ===
+TABLE VI
+BUG TAXONOMY FOR682FAILING/REJECTEDAPISLOTS(GPT: 0
+FAILURES).
+Bug Class Slots (%) Example(s)
+Semantic / logic 330 (48.4%)A2_R04,L3_R01,R3_R08
+Syntax / assem. 107 (15.7%)A1_R05,L1_R06(srli)
+Trapadd/sub/neg † 70 (10.3%)A1_R01,L3_R08,L6_R07
+Infinite loop 63 (9.2%)L3_R10(mflomissing)
+Call conv./helper 61 (8.9%)P4_R02,P6_R01,P3_R01
+$snot saved 37 (5.4%)P4_R01,Qoff_L3_R04
+Stack misuse 7 (1.0%)V5_R04,L2_R04,P2_R04
+Off-by-one loop 6 (0.9%)V6_R03,P6/R6_R09
+$ranot saved 1 (0.1%)Qoff_R2_R09(A2_R07 ∗)
+Misaligned / width ‡ 0 (0.0%)V1_R06(rt.),L2_R04(lb)
+Wrong syscall 0 (0.0%) N/A (forbidden; 0 in 1,347)
+†57 ovf., 6 misaligned rt., 3 ptr., 4 stack (RCA cross-check). ∗Alsoj $ra.
+‡0 static oddlw/sw; 6 runtime misaligned in †; 1lb(Gemini_L2_R04).
 TABLE VII
 EXACT TRACED DYNAMIC COUNTS(800PS SINGLE-CYCLE+ 32-CYC
 M U L TSENSITIVITY).
@@ -480,6 +492,35 @@ L3x= 42(1multu) 17 13.6 38.4
 L3x= 10 6 (6multu) 52 41.6 190.4
 V1n= 0/8/163 / 43 / 83 2.4 / 34.4 / 66.4 same
 P3n= 8(body only) 65 52.0 52.0
+failing targeted boundary tests. At equal budget (n= 771), E8
+flagged 12.32% versus 11.10% for R256 (D= +1.22pp; 95%
+CI[−0.59,+3.14]pp), so superiority is not established. Our
+682-slot taxonomy (0 unresolved exceptions, 311 secondary
+tags) exposes real MIPS32 pitfalls—boundary logic, RISC-
+Vsrli, trappingadd/neg, runtime misaligned indexing,
+frame self-overwrite, unsaved$s/$ra, and helper clobbers—
+while QtSpim exposed 46 parse asymmetries and 7 value
+divergences beyond the 99.39% matching subset. Section VIII
+details scope limits and brief deviations.
+REPRODUCIBILITY ANDREPOSITORY
+Runpython -B verify.pyat the repository root to
+verify all SHA-256 hashes, raw CSV invariants, and
+workbook structure. Offline figures and tables regenerate
+deterministically fromSource_Code/. Repository:
+https://github.com/Bahaa-E/mips32-llm-testing-research.
+Contact:b.mohamed2433@nu.edu.eg. BibTeX:
+Paper_Source/references.bib.
+REFERENCES
+[1] M. Chen et al., “Evaluating large language models trained on code,”
+arXiv:2107.03374, 2021.
+[2] J. Austin et al., “Program synthesis with large language models,”
+arXiv:2108.07732, 2021.
+[3] J. Liu, C. S. Xia, Y . Wang, and L. Zhang, “Is your code generated by
+ChatGPT really correct? Rigorous evaluation of large language models
+for code generation,” inAdv. Neural Inf. Process. Syst., vol. 36, 2023.
+[4] F. Cassano et al., “MultiPL-E: A scalable and polyglot approach to
+benchmarking neural code generation,”IEEE Trans. Softw. Eng., vol.
+49, no. 7, pp. 3675–3691, 2023, doi: 10.1109/TSE.2023.3267446.
 IF
 200 ps
 Instr.
@@ -502,39 +543,6 @@ Reg.
 Write
 Critical path = 800 ps (1.25 GHz single-cycle; P&H Fig. 4.26)
 Fig. 6. Textbook single-cycle load critical path (800 ps; P&H [18]).
-prompt, yielding zero wrong-syscall errors); only P3, P4, and
-P6 invoke an external helper using$sp. Fourth, QtSpim 9.1.24
-replay covered O3 only, leaving 264/267 positions (98.9%)
-MARS-only. Fifth, multi-round feedback repair (pass-after-
-feedback) was not executed because no live API keys were
-allocated for iterative reruns. Unexecuted templates for plain
-prompts, recursive/memory/syscall tasks, and three-round re-
-pair are bundled inExtensions_Kit/.
-IX. CONCLUSION
-Independent APIpass@1ranged from 22.3% to 78.0%
-full-bank (34.7%–49.0% across families; 69.8% to 23.2%
-across derived Easy–Hard tiers), with 190/871 ordinary passers
-failing targeted boundary tests. Our 682-slot taxonomy (0 un-
-resolved exceptions, 311 secondary tags) exposes real MIPS32
-pitfalls—boundary logic, RISC-Vsrli, trappingadd/neg,
-runtime misaligned indexing, frame self-overwrite, unsaved
-$s/$ra, and helper clobbers—while QtSpim exposed 46 parse
-asymmetries and 7 value divergences beyond the 99.39%
-matching subset. Section VIII details scope limits and brief
-deviations.
-REPRODUCIBILITY ANDREPOSITORY
-Runpython -B verify.pyat the repository root to
-verify all SHA-256 hashes, raw CSV invariants, and
-workbook structure. Offline figures and tables regenerate
-deterministically fromSource_Code/. Repository:
-https://github.com/Bahaa-E/mips32-llm-testing-research.
-Contact:b.mohamed2433@nu.edu.eg. BibTeX:
-Paper_Source/references.bib.
-REFERENCES
-[1] M. Chen et al., “Evaluating large language models trained on code,”
-arXiv:2107.03374, 2021.
-[2] J. Austin et al., “Program synthesis with large language models,”
-arXiv:2108.07732, 2021.
 0 5 10 15 20 25 30 35 40
 Static single-cycle body latency (ns; 800 ps/instr.)
 Arith. (A)
@@ -550,12 +558,6 @@ Remain. (R)
 T ask ref. Family mean
 Fig. 7. Static single-cycle body latency range and mean across all 30
 references.
-[3] J. Liu, C. S. Xia, Y . Wang, and L. Zhang, “Is your code generated by
-ChatGPT really correct? Rigorous evaluation of large language models
-for code generation,” inAdv. Neural Inf. Process. Syst., vol. 36, 2023.
-[4] F. Cassano et al., “MultiPL-E: A scalable and polyglot approach to
-benchmarking neural code generation,”IEEE Trans. Softw. Eng., vol.
-49, no. 7, pp. 3675–3691, 2023, doi: 10.1109/TSE.2023.3267446.
 [5] Y . Lai et al., “DS-1000: A natural and reliable benchmark for data
 science code generation,” inProc. 40th Int. Conf. Mach. Learn., vol.
 202, 2023, pp. 18319–18345.
@@ -590,7 +592,7 @@ through interactive LLM-debugger collaboration,” arXiv:2510.18327,
 assembly language simulator,” inProc. 37th SIGCSE Tech. Symp.
 Comput. Sci. Educ., 2006, pp. 239–243.
 [17] J. R. Larus, “SPIM: A MIPS32 simulator,” [Online]. Available: https:
-//spimsimulator.sourceforge.net/
+//spimsimulator.sourceforge.net/ [Accessed: Dec. 19, 2026].
 [18] D. A. Patterson and J. L. Hennessy,Computer Organization and Design:
 The Hardware/Software Interface, 5th ed. Morgan Kaufmann, 2014, pp.
 274–275, Fig. 4.26.

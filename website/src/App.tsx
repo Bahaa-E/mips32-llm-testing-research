@@ -111,14 +111,14 @@ export default function App() {
             <button
               onClick={() => setDark((d) => !d)}
               aria-label="Toggle light/dark theme"
-              className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-[#38BDF8] transition"
+              className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-[#38BDF8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] transition"
             >
               {dark ? <Sun size={16} /> : <Moon size={16} />}
             </button>
             <button
               onClick={() => setMenuOpen((m) => !m)}
               aria-label="Toggle navigation menu"
-              className="xl:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700"
+              className="xl:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
             >
               {menuOpen ? <X size={16} /> : <Menu size={16} />}
             </button>
@@ -219,7 +219,7 @@ export default function App() {
       <Section id="models" kicker="Model Explorer" title="Eight Configurations Across Two Collection Tracks" subtitle="Shared-context GPT-6.3 chat batches (30.7% duplicate hashes; no snapshot IDs/seeds) are separated from fresh independent API calls.">
         <div className="flex flex-wrap gap-2 mb-5">
           {([['all', 'All (8)'], ['api', 'Independent API (5)'], ['chat', 'Shared Chat UI (3)']] as const).map(([k, lbl]) => (
-            <button key={k} onClick={() => setTrackFilter(k)} className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition ${trackFilter === k ? 'bg-[#38BDF8] text-[#070B14] border-[#38BDF8]' : 'bg-white dark:bg-[#0D1424] border-slate-300 dark:border-slate-700'}`}>
+            <button key={k} onClick={() => setTrackFilter(k)} className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] transition ${trackFilter === k ? 'bg-[#38BDF8] text-[#070B14] border-[#38BDF8]' : 'bg-white dark:bg-[#0D1424] border-slate-300 dark:border-slate-700'}`}>
               {lbl}
             </button>
           ))}
@@ -392,17 +392,19 @@ export default function App() {
       </Section>
 
       {/* Paper & Downloads */}
-      <Section id="paper" kicker="Publications & Artifacts" title="Paper, Workbook, Slides, and Reproducibility Package" subtitle="All downloads point directly to verified public GitHub repository files and release v1.0.0 assets.">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+      <Section id="paper" kicker="Publications & Artifacts" title="Paper, Workbook, Slides, Video, and Reproducibility Package" subtitle="All downloads point directly to verified public GitHub repository files and release v1.0.1 assets.">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
           {[
             ['IEEE Paper (PDF, 5 pages)', studyData.meta.paperUrl, 'Final compiled double-column manuscript'],
             ['Results Workbook (.xlsx)', studyData.meta.workbookUrl, '13 sheets, 394 live formulas, 0 errors'],
             ['Presentation (PDF, 10 slides)', studyData.meta.slidesPdfUrl, '10-minute course talk deck'],
             ['Presentation (PPTX)', studyData.meta.slidesPptxUrl, 'Editable deck with 600s speaker notes'],
-            ['Reproducibility Archive (.zip)', studyData.meta.reproZipUrl, 'Complete v1.0.0 verified snapshot'],
-            ['Release v1.0.0', studyData.meta.releaseUrl, 'Asset hashes & release notes'],
+            ['Walkthrough Video (MP4)', studyData.meta.videoUrl, '4:32 1080p live MARS & QtSpim run'],
+            ['Video Captions (SRT)', studyData.meta.captionsUrl, '49 timed cues matching narration'],
+            ['Reproducibility Archive (.zip)', studyData.meta.reproZipUrl, 'Complete v1.0.1 verified snapshot'],
+            ['Release v1.0.1', studyData.meta.releaseUrl, 'All 8 asset hashes & release notes'],
           ].map(([label, url, desc]) => (
-            <a key={label} href={url} target="_blank" rel="noreferrer" className="group rounded-xl p-4 border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1424] hover:border-[#38BDF8] transition flex flex-col justify-between gap-2">
+            <a key={label} href={url} target="_blank" rel="noreferrer" className="group rounded-xl p-4 border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1424] hover:border-[#38BDF8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] transition flex flex-col justify-between gap-2">
               <div className="flex items-center justify-between gap-2 font-semibold text-sm group-hover:text-[#0284C7] dark:group-hover:text-[#38BDF8]">
                 <span>{label}</span>
                 <Download size={15} />
@@ -415,7 +417,7 @@ export default function App() {
         <div className="rounded-xl p-5 border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1424]">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-mono font-bold text-[#38BDF8]">BIBTEX CITATION (NO INVENTED DOI)</span>
-            <button onClick={handleCopyBib} className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-[#38BDF8]">
+            <button onClick={handleCopyBib} className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-[#38BDF8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]">
               {copied ? <Check size={13} /> : <Copy size={13} />} {copied ? 'Copied' : 'Copy'}
             </button>
           </div>

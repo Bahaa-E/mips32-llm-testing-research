@@ -10,7 +10,7 @@
 **Authors:** Bahaa Eldin Mohamed · Mazen Mohammed · Hazem Ayman · Ahmed Essam · Mohamed Tarek  
 **Contact:** `b.mohamed2433@nu.edu.eg` · **Repository:** https://github.com/Bahaa-E/mips32-llm-testing-research
 
-[Interactive Website](https://bahaa-e.github.io/mips32-llm-testing-research/) · [Paper (PDF)](MIPS_IEEE_Paper.pdf) · [Video Walkthrough (MP4)](docs/video/MIPS_Experiment_Walkthrough.mp4) · [Captions (SRT)](docs/video/captions.srt) · [Results Workbook](MIPS_Results.xlsx) · [Presentation (PPTX)](MIPS_Presentation.pptx) · [Presentation (PDF)](MIPS_Presentation.pdf) · [Offline Demo](MIPS_Demo.html) · [Source Code](Source_Code/) · [Benchmark](benchmark/) · [QtSpim Verification](docs/simulator-validation.md) · [Verification Guide](docs/verification.md) · [Releases](https://github.com/Bahaa-E/mips32-llm-testing-research/releases)
+[Interactive Website](https://bahaa-e.github.io/mips32-llm-testing-research/) · [Paper (PDF)](MIPS_IEEE_Paper.pdf) · [Video Walkthrough (MP4)](docs/video/MIPS_Experiment_Walkthrough.mp4) · [Captions (SRT)](docs/video/captions.srt) · [Results Workbook](MIPS_Results.xlsx) · [Presentation (PPTX)](MIPS_Presentation.pptx) · [Presentation (PDF)](MIPS_Presentation.pdf) · [Offline Demo](MIPS_Demo.html) · [Source Code](Source_Code/) · [Benchmark](benchmark/) · [QtSpim Verification](docs/simulator-validation.md) · [Verification Guide](docs/verification.md) · [Release v1.0.1](https://github.com/Bahaa-E/mips32-llm-testing-research/releases/tag/v1.0.1)
 
 ---
 
@@ -123,7 +123,7 @@ Total = `1,347` extractable API slots − `665` full-bank passers = **682** (**2
 
 ### 3. QtSpim 9.1.24 vs. MARS 4.5 Cross-Simulator Verification (O3 Only)
 
-> **Scope note:** QtSpim verification covers the **3 ordinary cases (`O3`) only**. The remaining **264 / 267 (98.9%)** test positions ran in **MARS 4.5 only**.
+> **Scope note:** QtSpim verification for API responses covers the **3 ordinary cases (`O3`) only** (the 30 reference controls passed `O3+E8` = 330 positions). The remaining **264 / 267 (98.9%)** API test positions ran in **MARS 4.5 only**.
 
 - Reference controls: **30 / 30** passed (adapted wrapper syntax)
 - API slots evaluated: **1,347** (**1,248** unique programs; **0** pending)
@@ -131,6 +131,14 @@ Total = `1,347` extractable API slots − `665` full-bank passers = **682** (**2
 - Direct comparison: **1,144** comparable triples → **1,137 exact matches (99.39%)** (**843** shared passes + **294** shared failures), **7 value differences** (6 unique programs — all undefined OOB or uninitialized reads), **203 uncompared** (incl. **46 parse asymmetries**: 28 MARS-only, 18 QtSpim-only).
 
 ![QtSpim vs MARS Cross-Verification](docs/figures/08_mars_vs_qtspim.png)
+
+---
+
+## Walkthrough Video
+
+- **Video (MP4, 4:32, 1080p, 14.58 MB):** [docs/video/MIPS_Experiment_Walkthrough.mp4](docs/video/MIPS_Experiment_Walkthrough.mp4) (also attached to [Release v1.0.1](https://github.com/Bahaa-E/mips32-llm-testing-research/releases/tag/v1.0.1))
+- **Captions (SRT, 49 cues):** [docs/video/captions.srt](docs/video/captions.srt)
+- **Errata:** In Scene 9, the recorded narration and captions state `2,103` SHA-256 hashes (reflecting commit `a887e9a` when the video was recorded). The current `main` branch lists `2,105` SHA-256 hashes because later files (including the video assets) were added. The video was not re-recorded.
 
 ---
 

@@ -246,19 +246,20 @@ def make_taxonomy():
     colors = [C_BLUE, C_ORANGE, C_VERM, C_PURPLE, C_TEAL, C_SKY, C_NAVY, '#8C564B', '#7F7F7F'][:len(counts)]
 
     y = np.arange(len(labels))[::-1]
-    fig, ax = plt.subplots(figsize=(3.55, 2.35))
+    fig, ax = plt.subplots(figsize=(3.55, 2.48))
     ax.barh(y, counts, color=colors, height=0.68, edgecolor='white', linewidth=0.3)
     for yi, c, p in zip(y, counts, pcts):
-        ax.text(c + 5, yi, f'{c} ({p:.1f}%)', va='center', fontsize=6.4, color='#222222', fontweight='bold' if c >= 60 else 'normal')
+        ax.text(c + 5, yi, f'{c} ({p:.1f}%)', va='center', fontsize=6.8, color='#222222', fontweight='bold' if c >= 60 else 'normal')
 
     ax.set_yticks(y)
-    ax.set_yticklabels(labels, fontsize=6.8)
-    ax.set_xlim(0, 415)
-    ax.set_xlabel('Failing or rejected API slots (total n = 682)')
+    ax.set_yticklabels(labels, fontsize=7.2)
+    ax.set_xlim(0, 422)
+    ax.set_xlabel('Failing or rejected API slots (total n = 682)', fontsize=7.4)
     ax.grid(axis='x', linestyle=':', linewidth=0.5, alpha=0.6)
     ax.set_axisbelow(True)
-    ax.text(0.0, -0.24, '*70 = 57 overflow + 6 misaligned + 3 invalid ptr + 4 stack (RCA cross-check).',
-            transform=ax.transAxes, fontsize=5.6, color='#555555')
+    ax.text(-0.18, -0.29, '*70 = 57 overflow + 6 misaligned + 3 invalid ptr + 4 stack (RCA cross-check).',
+            transform=ax.transAxes, fontsize=6.6, color='#444444')
+    fig.subplots_adjust(bottom=0.25)
     save(fig, 'taxonomy')
 
 # ------------------------------------------------------------------
@@ -314,11 +315,11 @@ def make_delay():
         ax.plot([mn, mx], [yi, yi], color='#B0BEC5', linewidth=3.2, solid_capstyle='round', zorder=1)
         ax.scatter(vals, [yi] * len(vals), color=C_SKY, edgecolor=C_NAVY, linewidth=0.5, s=22, zorder=2, label='Task ref.' if yi == y[0] else '')
         ax.plot(avg, yi, 'D', color=C_VERM, markersize=5.2, zorder=3, label='Family mean' if yi == y[0] else '')
-        ax.text(mx + 0.65, yi, f'μ={avg:.2f}, max={mx:.1f}', va='center', fontsize=6.0, color='#333333')
+        ax.text(mx + 1.5, yi, f'μ={avg:.2f}, max={mx:.1f}', va='center', fontsize=6.4, color='#333333')
 
     ax.set_yticks(y)
-    ax.set_yticklabels([l for _, l in fams], fontsize=6.9)
-    ax.set_xlim(0, 41.0)
+    ax.set_yticklabels([l for _, l in fams], fontsize=7.0)
+    ax.set_xlim(0, 44.5)
     ax.set_xlabel('Static single-cycle body latency (ns; 800 ps/instr.)')
     ax.legend(frameon=False, loc='upper center', bbox_to_anchor=(0.48, 1.18), ncol=2, fontsize=6.3)
     ax.grid(axis='x', linestyle=':', linewidth=0.5, alpha=0.6)

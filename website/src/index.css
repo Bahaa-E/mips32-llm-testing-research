@@ -6,6 +6,13 @@ html {
   scroll-behavior: smooth;
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #38BDF8;
+  outline-offset: 2px;
+}
+
 @keyframes dashFlow {
   from { stroke-dashoffset: 60; }
   to { stroke-dashoffset: 0; }

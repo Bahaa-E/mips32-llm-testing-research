@@ -18,7 +18,7 @@ authors:
   - family-names: "Tarek"
     given-names: "Mohamed"
     email: "m.tarek2472@nu.edu.eg"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-19"
 repository-code: "https://github.com/Bahaa-E/mips32-llm-testing-research"
 url: "https://github.com/Bahaa-E/mips32-llm-testing-research"

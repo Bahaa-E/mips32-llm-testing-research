@@ -1,0 +1,9 @@
+# Third-party Python packages only (core build/analyze/qtcheck/taxonomy use stdlib)
+matplotlib>=3.8
+numpy>=1.25
+openpyxl>=3.1
+pillow>=9.0
+pypdf>=4.0
+pypdfium2>=4.0
+python-pptx>=1.0
+reportlab>=4.0

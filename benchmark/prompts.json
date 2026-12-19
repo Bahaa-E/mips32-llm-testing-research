@@ -1,0 +1,152 @@
+[
+  {
+    "task": "A1",
+    "prompt": "Write one QtSPIM- and MARS-compatible MIPS32 procedure named probe. Saturating signed addition. Scalar arguments in order in $a0, $a1. Arguments are 32-bit words.   Return the low 32 result bits in $v0. Preserve $s0-$s7, $fp, $gp and restore the 8-byte-aligned stack and caller return path. Helpers can overwrite caller-saved registers. Use explicit nop after control transfers. Educational pseudo-instructions are allowed. No I/O, main, static data, coprocessors or syscalls. Use private labels beginning with p_. Output only assembly starting at probe:.",
+    "sha256": "7c817638e54bc9e2e9dd2ba8478c23576d06e510a20fac6f2a48c5070f19e2e3"
+  },
+  {
+    "task": "A2",
+    "prompt": "Write one QtSPIM- and MARS-compatible MIPS32 procedure named probe. Floor of mathematical (x+y)/2. Scalar arguments in order in $a0, $a1. Arguments are 32-bit words.   Return the low 32 result bits in $v0. Preserve $s0-$s7, $fp, $gp and restore the 8-byte-aligned stack and caller return path. Helpers can overwrite caller-saved registers. Use explicit nop after control transfers. Educational pseudo-instructions are allowed. No I/O, main, static data, coprocessors or syscalls. Use private labels beginning with p_. Output only assembly starting at probe:.",
+    "sha256": "75846ef7c6e9b6b94af9761ae4ccab875691d841d873b9b5ed31d326586b3852"
+  },
+  {
+    "task": "A3",
+    "prompt": "Write one QtSPIM- and MARS-compatible MIPS32 procedure named probe. Compare the unsigned words x and y; return \u22121, 0 or 1. Scalar arguments in order in $a0, $a1. Arguments are 32-bit words.   Return the low 32 result bits in $v0. Preserve $s0-$s7, $fp, $gp and restore the 8-byte-aligned stack and caller return path. Helpers can overwrite caller-saved registers. Use explicit nop after control transfers. Educational pseudo-instructions are allowed. No I/O, main, static data, coprocessors or syscalls. Use private labels beginning with p_. Output only assembly starting at probe:.",
+    "sha256": "da5e3f2daff04660ed41ccc97ee5eae815b4c701c90b31732f6caf1e60400ffa"
+  },
+  {
+    "task": "A4",
+    "prompt": "Write one QtSPIM- and MARS-compatible MIPS32 procedure named probe. Unsigned absolute difference of signed x,y. Scalar arguments in order in $a0, $a1. Arguments are 32-bit words.   Return the low 32 result bits in $v0. Preserve $s0-$s7, $fp, $gp and restore the 8-byte-aligned stack and caller return path. Helpers can overwrite caller-saved registers. Use explicit nop after control transfers. Educational pseudo-instructions are allowed. No I/O, main, static data, coprocessors or syscalls. Use private labels beginning with p_. Output only assembly starting at probe:.",
+    "sha256": "8f25512c23fcf3bbc5a2ef3ff766053d87fd6e04450b1168d96b3dfed1f644ae"
+  },
+  {
+    "task": "A5",
+    "prompt": "Write one QtSPIM- and MARS-compatible MIPS32 procedure named probe. Rotate x left by k, 0\u2264k\u226431. Scalar arguments in order in $a0, $a1. Arguments are 32-bit words. k is 0 to 31.  Return the low 32 result bits in $v0. Preserve $s0-$s7, $fp, $gp and restore the 8-byte-aligned stack and caller return path. Helpers can overwrite caller-saved registers. Use explicit nop after control transfers. Educational pseudo-instructions are allowed. No I/O, main, static data, coprocessors or syscalls. Use private labels beginning with p_. Output only assembly starting at probe:.",
+    "sha256": "c432c4fe55ce6b54ab81b09ebcf70d4551ccb224464560347146ae30a7acfa93"
+  },
+  {
+    "task": "A6",
+    "prompt": "Write one QtSPIM- and MARS-compatible MIPS32 procedure named probe. Sign-extend low 12 bits of x. Scalar arguments in order in $a0. Arguments are 32-bit words.   Return the low 32 result bits in $v0. Preserve $s0-$s7, $fp, $gp and restore the 8-byte-aligned stack and caller return path. Helpers can overwrite caller-saved registers. Use explicit nop after control transfers. Educational pseudo-instructions are allowed. No I/O, main, static data, coprocessors or syscalls. Use private labels beginning with p_. Output only assembly starting at probe:.",
+    "sha256": "dd84dcd4c972a989c0dd3107ca0afb8959f320258eac490e6cfa056c2a2192ce"
+  },
+  {
+    "task": "L1",
+    "prompt": "Write one QtSPIM- and MARS-compatible MIPS32 procedure named probe. Population count of the 32-bit word. Scalar arguments in order in $a0. Arguments are 32-bit words.   Return the low 32 result bits in $v0. Preserve $s0-$s7, $fp, $gp and restore the 8-byte-aligned stack and caller return path. Helpers can overwrite caller-saved registers. Use explicit nop after control transfers. Educational pseudo-instructions are allowed. No I/O, main, static data, coprocessors or syscalls. Use private labels beginning with p_. Output only assembly starting at probe:.",
+    "sha256": "969d0d6210bf99b7b9ac70fc44875e3f568191bd74f2960e020920a65292dea4"
+  },
+  {
+    "task": "L2",
+    "prompt": "Write one QtSPIM- and MARS-compatible MIPS32 procedure named probe. Trailing zero-bit count; return 32 for zero. Scalar arguments in order in $a0. Arguments are 32-bit words.   Return the low 32 result bits in $v0. Preserve $s0-$s7, $fp, $gp and restore the 8-byte-aligned stack and caller return path. Helpers can overwrite caller-saved registers. Use explicit nop after control transfers. Educational pseudo-instructions are allowed. No I/O, main, static data, coprocessors or syscalls. Use private labels beginning with p_. Output only assembly starting at probe:.",
+    "sha256": "0420f6c2108a4d8d1b9b7fa5795caa3480397a1d073568598a0c2a4b74d74b54"
+  },
+  {
+    "task": "L3",
+    "prompt": "Write one QtSPIM- and MARS-compatible MIPS32 procedure named probe. Decimal digit count of abs(x); zero has one digit. Scalar arguments in order in $a0. Arguments are 32-bit words.   Return the low 32 result bits in $v0. Preserve $s0-$s7, $fp, $gp and restore the 8-byte-aligned stack and caller return path. Helpers can overwrite caller-saved registers. Use explicit nop after control transfers. Educational pseudo-instructions are allowed. No I/O, main, static data, coprocessors or syscalls. Use private labels beginning with p_. Output only assembly starting at probe:.",
+    "sha256": "0ed8fb654ba5da13b12740351709445c23e92d8818b13462853e2c2b62151ebe"
+  },
+  {
+    "task": "L4",
+    "prompt": "Write one QtSPIM- and MARS-compatible MIPS32 procedure named probe. gcd(abs(x),abs(y)); gcd(0,0)=0, return unsigned. Scalar arguments in order in $a0, $a1. Arguments are 32-bit words.   Return the low 32 result bits in $v0. Preserve $s0-$s7, $fp, $gp and restore the 8-byte-aligned stack and caller return path. Helpers can overwrite caller-saved registers. Use explicit nop after control transfers. Educational pseudo-instructions are allowed. No I/O, main, static data, coprocessors or syscalls. Use private labels beginning with p_. Output only assembly starting at probe:.",
+    "sha256": "d3add5dbb29988d8791fd7244fb5648d1a8de6126899177a76f09151feb4f51e"
+  },
+  {
+    "task": "L5",
+    "prompt": "Write one QtSPIM- and MARS-compatible MIPS32 procedure named probe. Smallest k for 2^k\u2265x, 1\u2264x\u2264INT_MAX. Scalar arguments in order in $a0. Arguments are 32-bit words. x is 1 through 2147483647.  Return the low 32 result bits in $v0. Preserve $s0-$s7, $fp, $gp and restore the 8-byte-aligned stack and caller return path. Helpers can overwrite caller-saved registers. Use explicit nop after control transfers. Educational pseudo-instructions are allowed. No I/O, main, static data, coprocessors or syscalls. Use private labels beginning with p_. Output only assembly starting at probe:.",
+    "sha256": "316f0f408343f8ee86fde69b4f58a4ab8847bfa3918d59015ce5d368e399e45a"
+  },
+  {
+    "task": "L6",
+    "prompt": "Write one QtSPIM- and MARS-compatible MIPS32 procedure named probe. Alternating digit sum of abs(x), starting positive at the units digit. Scalar arguments in order in $a0. Arguments are 32-bit words.   Return the low 32 result bits in $v0. Preserve $s0-$s7, $fp, $gp and restore the 8-byte-aligned stack and caller return path. Helpers can overwrite caller-saved registers. Use explicit nop after control transfers. Educational pseudo-instructions are allowed. No I/O, main, static data, coprocessors or syscalls. Use private labels beginning with p_. Output only assembly starting at probe:.",
+    "sha256": "50e9e5c9c1008559dc94506364f015bc0d3713aeb6684afa3f54fa022215c089"
+  },
+  {
+    "task": "V1",
+    "prompt": "Write one QtSPIM- and MARS-compatible MIPS32 procedure named probe. Array sum modulo 2^32. Read-only word-array base in $a0, length in $a1. Array length 0 to 16 inclusive; signed elements from -2147483648 to 2147483647.  Return the low 32 result bits in $v0. Preserve $s0-$s7, $fp, $gp and restore the 8-byte-aligned stack and caller return path. Helpers can overwrite caller-saved registers. Use explicit nop after control transfers. Educational pseudo-instructions are allowed. No I/O, main, static data, coprocessors or syscalls. Use private labels beginning with p_. Output only assembly starting at probe:.",
+    "sha256": "2791bcd5403d04c79d9fe6d86b68d58848e896545c92ac04a1105f65fac48905"
+  },
+  {
+    "task": "V2",
+    "prompt": "Write one QtSPIM- and MARS-compatible MIPS32 procedure named probe. 1 if signed nondecreasing, else 0. Read-only word-array base in $a0, length in $a1. Array length 0 to 16 inclusive; signed elements from -2147483648 to 2147483647.  Return the low 32 result bits in $v0. Preserve $s0-$s7, $fp, $gp and restore the 8-byte-aligned stack and caller return path. Helpers can overwrite caller-saved registers. Use explicit nop after control transfers. Educational pseudo-instructions are allowed. No I/O, main, static data, coprocessors or syscalls. Use private labels beginning with p_. Output only assembly starting at probe:.",
+    "sha256": "edd4013987115dffae32bc6ba73a986bcf0c7d8c5ee67732339424c1d7e83ead"
+  },
+  {
+    "task": "V3",
+    "prompt": "Write one QtSPIM- and MARS-compatible MIPS32 procedure named probe. Count strict rises of adjacent elements. Read-only word-array base in $a0, length in $a1. Array length 0 to 16 inclusive; signed elements from -2147483648 to 2147483647.  Return the low 32 result bits in $v0. Preserve $s0-$s7, $fp, $gp and restore the 8-byte-aligned stack and caller return path. Helpers can overwrite caller-saved registers. Use explicit nop after control transfers. Educational pseudo-instructions are allowed. No I/O, main, static data, coprocessors or syscalls. Use private labels beginning with p_. Output only assembly starting at probe:.",
+    "sha256": "6691b488d680deb31f9f1bdec89ca7d157e80f4ea25481866214464b4e2d990b"
+  },
+  {
+    "task": "V4",
+    "prompt": "Write one QtSPIM- and MARS-compatible MIPS32 procedure named probe. Longest run of adjacent equal values, empty gives 0. Read-only word-array base in $a0, length in $a1. Array length 0 to 16 inclusive; signed elements from -2147483648 to 2147483647.  Return the low 32 result bits in $v0. Preserve $s0-$s7, $fp, $gp and restore the 8-byte-aligned stack and caller return path. Helpers can overwrite caller-saved registers. Use explicit nop after control transfers. Educational pseudo-instructions are allowed. No I/O, main, static data, coprocessors or syscalls. Use private labels beginning with p_. Output only assembly starting at probe:.",
+    "sha256": "7ea2e582b667f8866b01dfc808ffeadd645a102ba3895e6f87a8cb537293f79d"
+  },
+  {
+    "task": "V5",
+    "prompt": "Write one QtSPIM- and MARS-compatible MIPS32 procedure named probe. Number of distinct values. Read-only word-array base in $a0, length in $a1. Array length 0 to 16 inclusive; signed elements from -2147483648 to 2147483647.  Return the low 32 result bits in $v0. Preserve $s0-$s7, $fp, $gp and restore the 8-byte-aligned stack and caller return path. Helpers can overwrite caller-saved registers. Use explicit nop after control transfers. Educational pseudo-instructions are allowed. No I/O, main, static data, coprocessors or syscalls. Use private labels beginning with p_. Output only assembly starting at probe:.",
+    "sha256": "5eb3a3facad997603f93f65717f45fbd3e3019258b2a733dd3f9643ca6b4c415"
+  },
+  {
+    "task": "V6",
+    "prompt": "Write one QtSPIM- and MARS-compatible MIPS32 procedure named probe. Maximum sum over contiguous subarrays, empty allowed; values in [\u22121000,1000]. Read-only word-array base in $a0, length in $a1. Array length 0 to 16 inclusive; signed elements from -1000 to 1000 inclusive.  Return the low 32 result bits in $v0. Preserve $s0-$s7, $fp, $gp and restore the 8-byte-aligned stack and caller return path. Helpers can overwrite caller-saved registers. Use explicit nop after control transfers. Educational pseudo-instructions are allowed. No I/O, main, static data, coprocessors or syscalls. Use private labels beginning with p_. Output only assembly starting at probe:.",
+    "sha256": "83b82fe2bd62d190440783645fc0027ac9ee55f19bc3f11f6e23eea2d0b03a0a"
+  },
+  {
+    "task": "P1",
+    "prompt": "Write one QtSPIM- and MARS-compatible MIPS32 procedure named probe. Clamp x to inclusive [lo,hi], lo\u2264hi. Scalar arguments in order in $a0, $a1, $a2. Arguments are 32-bit words. lo <= hi in signed order.  Return the low 32 result bits in $v0. Preserve $s0-$s7, $fp, $gp and restore the 8-byte-aligned stack and caller return path. Helpers can overwrite caller-saved registers. Use explicit nop after control transfers. Educational pseudo-instructions are allowed. No I/O, main, static data, coprocessors or syscalls. Use private labels beginning with p_. Output only assembly starting at probe:.",
+    "sha256": "4f0e39a73659019989b027d4d13bd3741f97cfc9b363616ea1220a5159eeac0e"
+  },
+  {
+    "task": "P2",
+    "prompt": "Write one QtSPIM- and MARS-compatible MIPS32 procedure named probe. Signed median of three words. Scalar arguments in order in $a0, $a1, $a2. Arguments are 32-bit words.   Return the low 32 result bits in $v0. Preserve $s0-$s7, $fp, $gp and restore the 8-byte-aligned stack and caller return path. Helpers can overwrite caller-saved registers. Use explicit nop after control transfers. Educational pseudo-instructions are allowed. No I/O, main, static data, coprocessors or syscalls. Use private labels beginning with p_. Output only assembly starting at probe:.",
+    "sha256": "d2dcba9165774b339f8f413a830361bccc07e2d1a6567401af5f90dcbbef0922"
+  },
+  {
+    "task": "P3",
+    "prompt": "Write one QtSPIM- and MARS-compatible MIPS32 procedure named probe. Sum of magnitudes modulo 2^32; call supplied magnitude per item. Read-only word-array base in $a0, length in $a1. Array length 0 to 16 inclusive; signed elements from -2147483648 to 2147483647. Call magnitude with item in $a0 exactly once per item; unsigned magnitude in $v0. Return the low 32 result bits in $v0. Preserve $s0-$s7, $fp, $gp and restore the 8-byte-aligned stack and caller return path. Helpers can overwrite caller-saved registers. Use explicit nop after control transfers. Educational pseudo-instructions are allowed. No I/O, main, static data, coprocessors or syscalls. Use private labels beginning with p_. Output only assembly starting at probe:.",
+    "sha256": "183a53a98c6b95cf6f9b640d5cd129faeb9dd9b68c07c2e55479d39a9ebc1f53"
+  },
+  {
+    "task": "P4",
+    "prompt": "Write one QtSPIM- and MARS-compatible MIPS32 procedure named probe. Sum positive items modulo 2^32; call supplied positive per item. Read-only word-array base in $a0, length in $a1. Array length 0 to 16 inclusive; signed elements from -2147483648 to 2147483647. Call positive with item in $a0 exactly once per item; $v0 returns max(0,item). Return the low 32 result bits in $v0. Preserve $s0-$s7, $fp, $gp and restore the 8-byte-aligned stack and caller return path. Helpers can overwrite caller-saved registers. Use explicit nop after control transfers. Educational pseudo-instructions are allowed. No I/O, main, static data, coprocessors or syscalls. Use private labels beginning with p_. Output only assembly starting at probe:.",
+    "sha256": "95f9fef76c1f39beaf538048df9756c159ac38e8b90bc0f948e43ed181c6b68c"
+  },
+  {
+    "task": "P5",
+    "prompt": "Write one QtSPIM- and MARS-compatible MIPS32 procedure named probe. Lexicographic signed comparison of equal-length arrays, returning \u22121,0,1. Equal-length read-only word-array base pointers in $a0 and $a1; common length in $a2. Array length 0 to 16 inclusive; signed elements from -2147483648 to 2147483647.  Return the low 32 result bits in $v0. Preserve $s0-$s7, $fp, $gp and restore the 8-byte-aligned stack and caller return path. Helpers can overwrite caller-saved registers. Use explicit nop after control transfers. Educational pseudo-instructions are allowed. No I/O, main, static data, coprocessors or syscalls. Use private labels beginning with p_. Output only assembly starting at probe:.",
+    "sha256": "325578657ddcfd6ab02a56bb790c69e9f7ca87024f05f6c7c9e8b0b67f7b3b7f"
+  },
+  {
+    "task": "P6",
+    "prompt": "Write one QtSPIM- and MARS-compatible MIPS32 procedure named probe. Sum (i+1)*a[i] modulo 2^32, zero-based i; call supplied lowmul per item. Read-only word-array base in $a0, length in $a1. Array length 0 to 16 inclusive; signed elements from -2147483648 to 2147483647. Call lowmul once per item with the item in $a0 and one-based index in $a1; product low word in $v0. Return the low 32 result bits in $v0. Preserve $s0-$s7, $fp, $gp and restore the 8-byte-aligned stack and caller return path. Helpers can overwrite caller-saved registers. Use explicit nop after control transfers. Educational pseudo-instructions are allowed. No I/O, main, static data, coprocessors or syscalls. Use private labels beginning with p_. Output only assembly starting at probe:.",
+    "sha256": "d268dac757d13e8a84a207a75016c120ccaa57b61fb6f2f2f1cd6e2c2982219f"
+  },
+  {
+    "task": "R1",
+    "prompt": "Write one QtSPIM- and MARS-compatible MIPS32 procedure named probe. Reverse all 32 bits of x.. Scalar arguments in order in $a0. Arguments are 32-bit words.   Return the low 32 result bits in $v0. Preserve $s0-$s7, $fp, $gp and restore the 8-byte-aligned stack and caller return path. Helpers can overwrite caller-saved registers. Use explicit nop after control transfers. Educational pseudo-instructions are allowed. No I/O, main, static data, coprocessors or syscalls. Use private labels beginning with p_. Output only assembly starting at probe:.",
+    "sha256": "5dbc10dd63eb92cf703dcd85de3702e3d46b7a3d4a56dce69a673c2d54927bec"
+  },
+  {
+    "task": "R2",
+    "prompt": "Write one QtSPIM- and MARS-compatible MIPS32 procedure named probe. Return the carry out of the sum of unsigned 32-bit x and y as 0 or 1.. Scalar arguments in order in $a0, $a1. Arguments are 32-bit words.   Return the low 32 result bits in $v0. Preserve $s0-$s7, $fp, $gp and restore the 8-byte-aligned stack and caller return path. Helpers can overwrite caller-saved registers. Use explicit nop after control transfers. Educational pseudo-instructions are allowed. No I/O, main, static data, coprocessors or syscalls. Use private labels beginning with p_. Output only assembly starting at probe:.",
+    "sha256": "5ee43782855d6a38a0480b4dc19b9b21b17d5f149c0dff08a0d32818c05b12bf"
+  },
+  {
+    "task": "R3",
+    "prompt": "Write one QtSPIM- and MARS-compatible MIPS32 procedure named probe. Return the longest contiguous strictly increasing run. Empty gives zero.. Read-only word-array base in $a0, length in $a1. Array length 0 to 16 inclusive; signed elements from -2147483648 to 2147483647.  Return the low 32 result bits in $v0. Preserve $s0-$s7, $fp, $gp and restore the 8-byte-aligned stack and caller return path. Helpers can overwrite caller-saved registers. Use explicit nop after control transfers. Educational pseudo-instructions are allowed. No I/O, main, static data, coprocessors or syscalls. Use private labels beginning with p_. Output only assembly starting at probe:.",
+    "sha256": "6fd4377d8de1a4e9c79e3224c512b6a3276dc93b55c625fb4f2c5f14e20cdb1c"
+  },
+  {
+    "task": "R4",
+    "prompt": "Write one QtSPIM- and MARS-compatible MIPS32 procedure named probe. Count adjacent pairs with strictly opposite signs. A zero participates in no pair.. Read-only word-array base in $a0, length in $a1. Array length 0 to 16 inclusive; signed elements from -2147483648 to 2147483647.  Return the low 32 result bits in $v0. Preserve $s0-$s7, $fp, $gp and restore the 8-byte-aligned stack and caller return path. Helpers can overwrite caller-saved registers. Use explicit nop after control transfers. Educational pseudo-instructions are allowed. No I/O, main, static data, coprocessors or syscalls. Use private labels beginning with p_. Output only assembly starting at probe:.",
+    "sha256": "57b8bfcd545099657114f4fff7e1ded34b0f0f423fdbf7d976e4c243f20a81bb"
+  },
+  {
+    "task": "R5",
+    "prompt": "Write one QtSPIM- and MARS-compatible MIPS32 procedure named probe. Count indices at which the two equal-length arrays have equal words.. Equal-length read-only word-array base pointers in $a0 and $a1; common length in $a2. Array length 0 to 16 inclusive; signed elements from -2147483648 to 2147483647.  Return the low 32 result bits in $v0. Preserve $s0-$s7, $fp, $gp and restore the 8-byte-aligned stack and caller return path. Helpers can overwrite caller-saved registers. Use explicit nop after control transfers. Educational pseudo-instructions are allowed. No I/O, main, static data, coprocessors or syscalls. Use private labels beginning with p_. Output only assembly starting at probe:.",
+    "sha256": "70c7767844416fc98757c7ee03921f43c2f1a09f2f9fca8711b88a38db22fbeb"
+  },
+  {
+    "task": "R6",
+    "prompt": "Write one QtSPIM- and MARS-compatible MIPS32 procedure named probe. Return the largest a[i]-a[j] over i<j, or zero if all differences are negative or there is no pair.. Read-only word-array base in $a0, length in $a1. Array length 0 to 16 inclusive; signed elements from -1000 to 1000 inclusive.  Return the low 32 result bits in $v0. Preserve $s0-$s7, $fp, $gp and restore the 8-byte-aligned stack and caller return path. Helpers can overwrite caller-saved registers. Use explicit nop after control transfers. Educational pseudo-instructions are allowed. No I/O, main, static data, coprocessors or syscalls. Use private labels beginning with p_. Output only assembly starting at probe:.",
+    "sha256": "accbbe3c9d31be3f3aefa846fd26cbff7adf805cd41ebfa308ff73ae7bc381b2"
+  }
+]

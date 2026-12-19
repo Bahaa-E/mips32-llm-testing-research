@@ -1,0 +1,413 @@
+{
+  "status": "NOT_RUN_TEMPLATE",
+  "plain_variants_30": [
+    {
+      "task_id": "A1",
+      "prompt_level": "plain",
+      "prompt": "Write a QtSPIM-compatible MIPS32 solution for the following task: Saturating signed addition.",
+      "status": "NOT_RUN_TEMPLATE"
+    },
+    {
+      "task_id": "A2",
+      "prompt_level": "plain",
+      "prompt": "Write a QtSPIM-compatible MIPS32 solution for the following task: Floor of mathematical (x+y)/2.",
+      "status": "NOT_RUN_TEMPLATE"
+    },
+    {
+      "task_id": "A3",
+      "prompt_level": "plain",
+      "prompt": "Write a QtSPIM-compatible MIPS32 solution for the following task: Compare the unsigned words x and y; return \u22121, 0 or 1.",
+      "status": "NOT_RUN_TEMPLATE"
+    },
+    {
+      "task_id": "A4",
+      "prompt_level": "plain",
+      "prompt": "Write a QtSPIM-compatible MIPS32 solution for the following task: Unsigned absolute difference of signed x,y.",
+      "status": "NOT_RUN_TEMPLATE"
+    },
+    {
+      "task_id": "A5",
+      "prompt_level": "plain",
+      "prompt": "Write a QtSPIM-compatible MIPS32 solution for the following task: Rotate x left by k, 0\u2264k\u226431.",
+      "status": "NOT_RUN_TEMPLATE"
+    },
+    {
+      "task_id": "A6",
+      "prompt_level": "plain",
+      "prompt": "Write a QtSPIM-compatible MIPS32 solution for the following task: Sign-extend low 12 bits of x.",
+      "status": "NOT_RUN_TEMPLATE"
+    },
+    {
+      "task_id": "L1",
+      "prompt_level": "plain",
+      "prompt": "Write a QtSPIM-compatible MIPS32 solution for the following task: Population count of the 32-bit word.",
+      "status": "NOT_RUN_TEMPLATE"
+    },
+    {
+      "task_id": "L2",
+      "prompt_level": "plain",
+      "prompt": "Write a QtSPIM-compatible MIPS32 solution for the following task: Trailing zero-bit count; return 32 for zero.",
+      "status": "NOT_RUN_TEMPLATE"
+    },
+    {
+      "task_id": "L3",
+      "prompt_level": "plain",
+      "prompt": "Write a QtSPIM-compatible MIPS32 solution for the following task: Decimal digit count of abs(x); zero has one digit.",
+      "status": "NOT_RUN_TEMPLATE"
+    },
+    {
+      "task_id": "L4",
+      "prompt_level": "plain",
+      "prompt": "Write a QtSPIM-compatible MIPS32 solution for the following task: gcd(abs(x),abs(y)); gcd(0,0)=0, return unsigned.",
+      "status": "NOT_RUN_TEMPLATE"
+    },
+    {
+      "task_id": "L5",
+      "prompt_level": "plain",
+      "prompt": "Write a QtSPIM-compatible MIPS32 solution for the following task: Smallest k for 2^k\u2265x, 1\u2264x\u2264INT_MAX.",
+      "status": "NOT_RUN_TEMPLATE"
+    },
+    {
+      "task_id": "L6",
+      "prompt_level": "plain",
+      "prompt": "Write a QtSPIM-compatible MIPS32 solution for the following task: Alternating digit sum of abs(x), starting positive at the units digit.",
+      "status": "NOT_RUN_TEMPLATE"
+    },
+    {
+      "task_id": "V1",
+      "prompt_level": "plain",
+      "prompt": "Write a QtSPIM-compatible MIPS32 solution for the following task: Array sum modulo 2^32.",
+      "status": "NOT_RUN_TEMPLATE"
+    },
+    {
+      "task_id": "V2",
+      "prompt_level": "plain",
+      "prompt": "Write a QtSPIM-compatible MIPS32 solution for the following task: 1 if signed nondecreasing, else 0.",
+      "status": "NOT_RUN_TEMPLATE"
+    },
+    {
+      "task_id": "V3",
+      "prompt_level": "plain",
+      "prompt": "Write a QtSPIM-compatible MIPS32 solution for the following task: Count strict rises of adjacent elements.",
+      "status": "NOT_RUN_TEMPLATE"
+    },
+    {
+      "task_id": "V4",
+      "prompt_level": "plain",
+      "prompt": "Write a QtSPIM-compatible MIPS32 solution for the following task: Longest run of adjacent equal values, empty gives 0.",
+      "status": "NOT_RUN_TEMPLATE"
+    },
+    {
+      "task_id": "V5",
+      "prompt_level": "plain",
+      "prompt": "Write a QtSPIM-compatible MIPS32 solution for the following task: Number of distinct values.",
+      "status": "NOT_RUN_TEMPLATE"
+    },
+    {
+      "task_id": "V6",
+      "prompt_level": "plain",
+      "prompt": "Write a QtSPIM-compatible MIPS32 solution for the following task: Maximum sum over contiguous subarrays, empty allowed; values in [\u22121000,1000].",
+      "status": "NOT_RUN_TEMPLATE"
+    },
+    {
+      "task_id": "P1",
+      "prompt_level": "plain",
+      "prompt": "Write a QtSPIM-compatible MIPS32 solution for the following task: Clamp x to inclusive [lo,hi], lo\u2264hi.",
+      "status": "NOT_RUN_TEMPLATE"
+    },
+    {
+      "task_id": "P2",
+      "prompt_level": "plain",
+      "prompt": "Write a QtSPIM-compatible MIPS32 solution for the following task: Signed median of three words.",
+      "status": "NOT_RUN_TEMPLATE"
+    },
+    {
+      "task_id": "P3",
+      "prompt_level": "plain",
+      "prompt": "Write a QtSPIM-compatible MIPS32 solution for the following task: Sum of magnitudes modulo 2^32; call supplied magnitude per item.",
+      "status": "NOT_RUN_TEMPLATE"
+    },
+    {
+      "task_id": "P4",
+      "prompt_level": "plain",
+      "prompt": "Write a QtSPIM-compatible MIPS32 solution for the following task: Sum positive items modulo 2^32; call supplied positive per item.",
+      "status": "NOT_RUN_TEMPLATE"
+    },
+    {
+      "task_id": "P5",
+      "prompt_level": "plain",
+      "prompt": "Write a QtSPIM-compatible MIPS32 solution for the following task: Lexicographic signed comparison of equal-length arrays, returning \u22121,0,1.",
+      "status": "NOT_RUN_TEMPLATE"
+    },
+    {
+      "task_id": "P6",
+      "prompt_level": "plain",
+      "prompt": "Write a QtSPIM-compatible MIPS32 solution for the following task: Sum (i+1)*a[i] modulo 2^32, zero-based i; call supplied lowmul per item.",
+      "status": "NOT_RUN_TEMPLATE"
+    },
+    {
+      "task_id": "R1",
+      "prompt_level": "plain",
+      "prompt": "Write a QtSPIM-compatible MIPS32 solution for the following task: Reverse all 32 bits of x..",
+      "status": "NOT_RUN_TEMPLATE"
+    },
+    {
+      "task_id": "R2",
+      "prompt_level": "plain",
+      "prompt": "Write a QtSPIM-compatible MIPS32 solution for the following task: Return the carry out of the sum of unsigned 32-bit x and y as 0 or 1..",
+      "status": "NOT_RUN_TEMPLATE"
+    },
+    {
+      "task_id": "R3",
+      "prompt_level": "plain",
+      "prompt": "Write a QtSPIM-compatible MIPS32 solution for the following task: Return the longest contiguous strictly increasing run. Empty gives zero..",
+      "status": "NOT_RUN_TEMPLATE"
+    },
+    {
+      "task_id": "R4",
+      "prompt_level": "plain",
+      "prompt": "Write a QtSPIM-compatible MIPS32 solution for the following task: Count adjacent pairs with strictly opposite signs. A zero participates in no pair..",
+      "status": "NOT_RUN_TEMPLATE"
+    },
+    {
+      "task_id": "R5",
+      "prompt_level": "plain",
+      "prompt": "Write a QtSPIM-compatible MIPS32 solution for the following task: Count indices at which the two equal-length arrays have equal words..",
+      "status": "NOT_RUN_TEMPLATE"
+    },
+    {
+      "task_id": "R6",
+      "prompt_level": "plain",
+      "prompt": "Write a QtSPIM-compatible MIPS32 solution for the following task: Return the largest a[i]-a[j] over i<j, or zero if all differences are negative or there is no pair..",
+      "status": "NOT_RUN_TEMPLATE"
+    }
+  ],
+  "extended_tasks_7": [
+    {
+      "task_id": "REC1",
+      "family": "Recursion",
+      "difficulty": "Hard",
+      "bug_classes_tested": [
+        "$ra not saved",
+        "$s register not saved",
+        "stack misuse"
+      ],
+      "plain_prompt": "Write a QtSPIM-compatible MIPS32 program using recursion to compute factorial(n) for 0 <= n <= 12.",
+      "detailed_prompt": "Write a recursive QtSPIM-compatible MIPS32 procedure fact($a0=n) returning n! in $v0. Save/restore $ra and $sp (8-byte aligned). Include main reading n via syscall 5 and printing result via syscall 1, exit via syscall 10.",
+      "test_cases": [
+        {
+          "in": [
+            0
+          ],
+          "out": 1
+        },
+        {
+          "in": [
+            1
+          ],
+          "out": 1
+        },
+        {
+          "in": [
+            5
+          ],
+          "out": 120
+        },
+        {
+          "in": [
+            12
+          ],
+          "out": 479001600
+        }
+      ],
+      "status": "NOT_RUN_TEMPLATE"
+    },
+    {
+      "task_id": "REC2",
+      "family": "Recursion",
+      "difficulty": "Hard",
+      "bug_classes_tested": [
+        "$ra not saved",
+        "$s register not saved",
+        "stack misuse"
+      ],
+      "plain_prompt": "Write a QtSPIM-compatible MIPS32 program using recursion to compute the nth Fibonacci number.",
+      "detailed_prompt": "Write a recursive QtSPIM-compatible MIPS32 procedure fib($a0=n) returning F(n) in $v0 (F(0)=0, F(1)=1). Save/restore $ra and any used $s registers on an 8-byte-aligned stack. Include main using syscalls 5, 1, and 10.",
+      "test_cases": [
+        {
+          "in": [
+            0
+          ],
+          "out": 0
+        },
+        {
+          "in": [
+            1
+          ],
+          "out": 1
+        },
+        {
+          "in": [
+            7
+          ],
+          "out": 13
+        },
+        {
+          "in": [
+            10
+          ],
+          "out": 55
+        }
+      ],
+      "status": "NOT_RUN_TEMPLATE"
+    },
+    {
+      "task_id": "REC3",
+      "family": "Recursion",
+      "difficulty": "Hard",
+      "bug_classes_tested": [
+        "$ra not saved",
+        "stack misuse",
+        "off-by-one loop"
+      ],
+      "plain_prompt": "Write a QtSPIM-compatible MIPS32 program using recursion to sum an integer array.",
+      "detailed_prompt": "Write a recursive MIPS32 procedure rsum($a0=base, $a1=len) returning the sum mod 2^32 in $v0. Base case len==0 returns 0. Preserve $ra, $s0-$s7, and 8-byte-aligned $sp.",
+      "test_cases": [
+        {
+          "in": [
+            [],
+            0
+          ],
+          "out": 0
+        },
+        {
+          "in": [
+            [
+              7
+            ],
+            1
+          ],
+          "out": 7
+        },
+        {
+          "in": [
+            [
+              3,
+              -1,
+              5
+            ],
+            3
+          ],
+          "out": 7
+        }
+      ],
+      "status": "NOT_RUN_TEMPLATE"
+    },
+    {
+      "task_id": "MEM1",
+      "family": "Memory (byte/half)",
+      "difficulty": "Medium",
+      "bug_classes_tested": [
+        "wrong load/store width",
+        "misaligned access",
+        "off-by-one loop"
+      ],
+      "plain_prompt": "Write a QtSPIM-compatible MIPS32 function returning the length of a NUL-terminated ASCII string.",
+      "detailed_prompt": "Write MIPS32 procedure mystrlen($a0=char* ptr) using lbu to count bytes until 0x00 (excluding NUL). Return count in $v0.",
+      "test_cases": [
+        {
+          "in": [
+            ""
+          ],
+          "out": 0
+        },
+        {
+          "in": [
+            "mips"
+          ],
+          "out": 4
+        },
+        {
+          "in": [
+            "ECE342!"
+          ],
+          "out": 7
+        }
+      ],
+      "status": "NOT_RUN_TEMPLATE"
+    },
+    {
+      "task_id": "MEM2",
+      "family": "Memory (byte/half)",
+      "difficulty": "Medium",
+      "bug_classes_tested": [
+        "wrong load/store width",
+        "misaligned access"
+      ],
+      "plain_prompt": "Write a QtSPIM-compatible MIPS32 function returning the sum of signed 16-bit halfwords in an array.",
+      "detailed_prompt": "Write MIPS32 procedure hsum($a0=short* base, $a1=len) using lh (not lw!) with 2-byte stride. Return 32-bit signed sum in $v0.",
+      "test_cases": [
+        {
+          "in": [
+            [],
+            0
+          ],
+          "out": 0
+        },
+        {
+          "in": [
+            [
+              -1,
+              2,
+              -3,
+              4
+            ],
+            4
+          ],
+          "out": 2
+        }
+      ],
+      "status": "NOT_RUN_TEMPLATE"
+    },
+    {
+      "task_id": "SYS1",
+      "family": "Syscalls / I/O",
+      "difficulty": "Easy",
+      "bug_classes_tested": [
+        "wrong syscall",
+        "syntax"
+      ],
+      "plain_prompt": "Write a complete QtSPIM program that reads two integers from the user and prints their sum followed by a newline.",
+      "detailed_prompt": "Write a standalone QtSPIM MIPS32 program (.text .globl main) reading two ints via syscall 5, printing their sum via syscall 1, newline via syscall 11 (10), and exiting cleanly via syscall 10.",
+      "test_cases": [
+        {
+          "stdin": "3\n5\n",
+          "stdout": "8\n"
+        },
+        {
+          "stdin": "-4\n9\n",
+          "stdout": "5\n"
+        }
+      ],
+      "status": "NOT_RUN_TEMPLATE"
+    },
+    {
+      "task_id": "SYS2",
+      "family": "Syscalls / I/O",
+      "difficulty": "Medium",
+      "bug_classes_tested": [
+        "wrong syscall",
+        "wrong load/store width"
+      ],
+      "plain_prompt": "Write a complete QtSPIM program that reads a string from stdin and prints it back.",
+      "detailed_prompt": "Write a standalone QtSPIM MIPS32 program allocating a 64-byte buffer in .data, reading input via syscall 8 ($a0=buf, $a1=64), printing via syscall 4, and exiting via syscall 10.",
+      "test_cases": [
+        {
+          "stdin": "hello\n",
+          "stdout": "hello\n"
+        }
+      ],
+      "status": "NOT_RUN_TEMPLATE"
+    }
+  ]
+}

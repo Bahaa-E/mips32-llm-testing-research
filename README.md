@@ -1,5 +1,9 @@
 # Beyond Basic Testing: Functional Correctness, Bug Taxonomy, and Failure Modes in LLM-Generated MIPS32 Code
 
+[![Verify Research Repository](https://github.com/Bahaa-E/mips32-llm-testing-research/actions/workflows/verify.yml/badge.svg)](https://github.com/Bahaa-E/mips32-llm-testing-research/actions/workflows/verify.yml)
+[![Release](https://img.shields.io/github/v/release/Bahaa-E/mips32-llm-testing-research)](https://github.com/Bahaa-E/mips32-llm-testing-research/releases)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB)](https://www.python.org/)
+
 **Course:** ECE342 Computer Organization · **Department:** Computer Engineering · **Semester:** Fall 2026  
 **Authors:** Bahaa Eldin Mohamed · Mazen Mohammed · Hazem Ayman · Ahmed Essam · Mohamed Tarek  
 **Contact:** `b.mohamed2433@nu.edu.eg` · **Repository:** https://github.com/Bahaa-E/mips32-llm-testing-research

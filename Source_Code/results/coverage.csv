@@ -1,0 +1,9 @@
+config,full_pass,target_any,random_any
+GPT_Light,300,0,0.0
+GPT_Medium,300,0,0.0
+GPT_High,300,0,0.0
+Gemini,234,24,19.03125
+Cohere,67,57,43.71875
+Q4096,120,14,13.6875
+Q8192,174,26,24.375
+Qoff,70,69,59.40625

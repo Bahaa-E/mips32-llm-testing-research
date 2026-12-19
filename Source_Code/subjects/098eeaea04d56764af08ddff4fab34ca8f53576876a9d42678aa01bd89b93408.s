@@ -1,0 +1,14 @@
+probe:
+    sra $t0, $a0, 31
+    xor $t1, $a0, $t0
+    subu $t1, $t1, $t0
+    addiu $t2, $zero, 10
+    move $v0, $zero
+p_digit:
+    divu $t1, $t2
+    addiu $v0, $v0, 1
+    mflo $t1
+    bne $t1, $zero, p_digit
+    nop
+    jr $ra
+    nop

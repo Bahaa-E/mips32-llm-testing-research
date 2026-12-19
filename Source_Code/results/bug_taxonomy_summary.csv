@@ -1,0 +1,14 @@
+bug_class,project5_category,count,pct_of_682,example_slot,note
+Syntax / assembler error,Syntax,107,15.69,Cohere_A1_R05 / Q4096_L1_R06,Counted from 682 failing/rejected API slots
+Semantic / logic error (wrong word),Other (wrong output word),330,48.39,Cohere_A2_R04 / Q8192_L3_R01 / Q8192_R3_R08,Counted from 682 failing/rejected API slots
+Exception (trapping add/sub/neg),Other (overflow trap),70,10.26,Cohere_A1_R01 / L3_R08 / Q4096_L6_R07,Counted from 682 failing/rejected API slots
+Infinite loop / step limit,Infinite loop,63,9.24,Cohere_L3_R10,Counted from 682 failing/rejected API slots
+$s register not saved,$s register not saved,37,5.43,Cohere_P4_R01 / Qoff_L3_R04,Counted from 682 failing/rejected API slots
+Calling-convention / helper-clobber,Other (calling conv./helper),61,8.94,Cohere_P4_R02 / Cohere_P6_R01 / Q8192_P3_R01,Counted from 682 failing/rejected API slots
+$ra not saved,$ra register not saved,1,0.15,Qoff_R2_R09 (and Qoff_A2_R07*),Counted from 682 failing/rejected API slots
+Stack misuse,Stack misuse,7,1.03,Qoff_V5_R04 / Gemini_L2_R04,Counted from 682 failing/rejected API slots
+Off-by-one loop,Off-by-one loop,6,0.88,Cohere_V6_R03 / Q4096_P6_R09 / Q4096_R6_R09,Counted from 682 failing/rejected API slots
+Runtime exception (unresolved cause),Other (unresolved exception),0,0.0,None (0 remaining after INT_MIN audit),Not logged as separate MARS exception code
+Wrong syscall,Wrong syscall,0,0.0,N/A (syscalls forbidden by prompt; 0 occurrences),N/A in task contract
+Wrong load/store width,Wrong load/store width,0,0.0,N/A (word-only tasks; 1 lb in Gemini_L2_R04),N/A in task contract
+Misaligned access,Misaligned access,0,0.0,Not separately isolated in MARS (see QtSpim),Not logged as separate MARS exception code

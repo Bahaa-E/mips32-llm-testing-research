@@ -1,0 +1,11 @@
+outcome,count,example
+ordinary pass,1771,Cohere_A1_R01
+assembly,107,Cohere_A1_R05
+wrong word,229,Cohere_A2_R04
+limit,46,Cohere_L3_R10
+state mask,73,Cohere_P4_R01
+exception,21,Cohere_P4_R02
+truncated,141,Q4096_A1_R02
+uncertain,2,Q4096_A1_R04
+invalid_fences,4,Q8192_A2_R03
+ambiguous_fences,6,Qoff_A2_R02

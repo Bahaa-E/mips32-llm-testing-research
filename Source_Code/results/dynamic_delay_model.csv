@@ -1,0 +1,10 @@
+task,family,input_case,dynamic_instr,loop_iters,mul_div_exec,single_cycle_ns_800ps,multicycle_div32_ns,notes
+A6,A,any x (ref A6.s),4,0,0,3.2,3.2,"Ref: andi, andi, subu, jr $ra (GPT Light A6 R01 = 3 instr / 2.4 ns)"
+A1,A,"any (x, y) branchless",15,0,0,12.0,12.0,Branchless saturating add using movz/movn (excl. nop)
+L3,L,x=0 (or |x|<10),7,0,0,5.6,5.6,Fast-path return 1; 0 multu executed
+L3,L,x=42 (2 digits),17,1,1,13.6,38.4,Magic-const multu (1 iter); 32-cyc mult sensitivity = 38.4 ns
+L3,L,x=1000000 (7 digits),52,6,6,41.6,190.4,Magic-const multu (6 iters); 32-cyc mult sensitivity = 190.4 ns
+V1,V,n=0 (empty),3,0,0,2.4,2.4,Early exit returning 0
+V1,V,n=8,43,8,0,34.4,34.4,2 preamble + 8x5 loop + jr $ra (no mult/div)
+V1,V,n=16 (max),83,16,0,66.4,66.4,Linear scaling with array length n
+P3,P,n=8 (probe body only),65,8,0,52.0,52.0,Body only; +176 instr for 8x harness magnitude stub = 241 (192.8 ns)

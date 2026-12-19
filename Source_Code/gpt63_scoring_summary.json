@@ -1,0 +1,99 @@
+{
+  "dataset": "gpt63",
+  "stage": "all",
+  "total_slots": 900,
+  "received": 900,
+  "contract_ok": 900,
+  "assembled": 900,
+  "ordinary_pass_numeric": 900,
+  "ordinary_pass_abi": 900,
+  "o_plus_e_pass_numeric": 900,
+  "o_plus_e_pass_abi": 900,
+  "all_suite_pass_numeric": 900,
+  "all_suite_pass_abi": 900,
+  "unknown_ordinary": 0,
+  "unknown_extensions": 0,
+  "per_input_rows": 240300,
+  "score_py_crosschecks": [
+    {
+      "task": "L1",
+      "code_sha": "8713d2fb7c61",
+      "runtime": "returned",
+      "numeric_pass": true,
+      "abi_mask": 0,
+      "match": true
+    },
+    {
+      "task": "R6",
+      "code_sha": "4781f2b52f61",
+      "runtime": "returned",
+      "numeric_pass": true,
+      "abi_mask": 0,
+      "match": true
+    },
+    {
+      "task": "P1",
+      "code_sha": "49c55dc1f867",
+      "runtime": "returned",
+      "numeric_pass": true,
+      "abi_mask": 0,
+      "match": true
+    },
+    {
+      "task": "V4",
+      "code_sha": "bec2290b3a7c",
+      "runtime": "returned",
+      "numeric_pass": true,
+      "abi_mask": 0,
+      "match": true
+    },
+    {
+      "task": "V3",
+      "code_sha": "fe3aca300525",
+      "runtime": "returned",
+      "numeric_pass": true,
+      "abi_mask": 0,
+      "match": true
+    },
+    {
+      "task": "V2",
+      "code_sha": "d50904d23b41",
+      "runtime": "returned",
+      "numeric_pass": true,
+      "abi_mask": 0,
+      "match": true
+    },
+    {
+      "task": "V2",
+      "code_sha": "2cc18173618a",
+      "runtime": "returned",
+      "numeric_pass": true,
+      "abi_mask": 0,
+      "match": true
+    },
+    {
+      "task": "L5",
+      "code_sha": "304680158549",
+      "runtime": "returned",
+      "numeric_pass": true,
+      "abi_mask": 0,
+      "match": true
+    },
+    {
+      "task": "P3",
+      "code_sha": "e0e53a4656ff",
+      "runtime": "returned",
+      "numeric_pass": true,
+      "abi_mask": 0,
+      "match": true
+    },
+    {
+      "task": "A6",
+      "code_sha": "85a5144d51ee",
+      "runtime": "returned",
+      "numeric_pass": true,
+      "abi_mask": 0,
+      "match": true
+    }
+  ]
+}

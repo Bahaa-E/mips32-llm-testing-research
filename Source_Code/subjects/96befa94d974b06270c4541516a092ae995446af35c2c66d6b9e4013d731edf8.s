@@ -1,0 +1,25 @@
+probe:
+    # Save caller-saved registers if needed (not required here as per problem statement)
+    
+    # Compare x ($a0) and y ($a1)
+    slt $t0, $a0, $a1          # $t0 = 1 if x < y, else 0
+    sltu $t1, $a1, $a0         # $t1 = 1 if y < x, else 0
+
+    # Determine result based on comparison
+    beq $t0, $zero, p_not_less  # If x < y, result is -1
+    nop
+    li $v0, -1                 # Load -1 into $v0
+    jr $ra                     # Return
+    nop
+
+p_not_less:
+    beq $t1, $zero, p_equal    # If not (y < x), check if equal
+    nop
+    li $v0, 1                  # Load 1 into $v0 (x > y)
+    jr $ra                     # Return
+    nop
+
+p_equal:
+    li $v0, 0                  # Load 0 into $v0 (x == y)
+    jr $ra                     # Return
+    nop

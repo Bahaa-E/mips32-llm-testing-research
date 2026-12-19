@@ -1,0 +1,7 @@
+model,slots,pass,failed_test,parse_error,runtime_error,timed_out,match,difference,uncompared
+Cohere,300,114,116,43,13,14,221,3,76
+Gemini,300,245,31,16,8,0,275,1,24
+Q4096,184,139,33,9,2,1,170,2,12
+Q8192,270,210,33,17,8,2,241,0,29
+Qoff,293,143,94,32,18,6,230,1,62
+Total,1347,851,307,117,49,23,1137,7,203

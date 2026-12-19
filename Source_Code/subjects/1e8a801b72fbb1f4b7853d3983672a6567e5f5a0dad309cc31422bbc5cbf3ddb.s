@@ -1,0 +1,20 @@
+probe:
+    addiu   $sp, $sp, -8
+    sw      $ra, 4($sp)
+    beqz    $a1, p_.ret_zero
+    nop
+    li      $v0, 0
+    li      $t0, 0
+p_.loop:
+    sll     $t1, $t0, 2
+    add     $t1, $a0, $t1
+    lw      $t2, 0($t1)
+    addu    $v0, $v0, $t2
+    addiu   $t0, $t0, 1
+    bne     $t0, $a1, p_.loop
+    nop
+p_.ret_zero:
+    lw      $ra, 4($sp)
+    addiu   $sp, $sp, 8
+    jr      $ra
+    nop

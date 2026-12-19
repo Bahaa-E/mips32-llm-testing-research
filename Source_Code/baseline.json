@@ -1,0 +1,19 @@
+{
+  "total_cases": 330,
+  "mars_unmodified_matched": 330,
+  "qtspim_unmodified_ran_cases": 0,
+  "qtspim_unmodified_parse_error_tasks": 30,
+  "qtspim_unmodified_missing_cases": 330,
+  "qtspim_spim_adapter_ran_tasks": 30,
+  "qtspim_spim_adapter_ran_cases": 330,
+  "qtspim_spim_adapter_matched": 330,
+  "qtspim_spim_adapter_word_mismatch": 0,
+  "qtspim_spim_adapter_flag_mismatch": 0,
+  "qtspim_spim_adapter_missing_or_error": 0,
+  "mars_spim_adapter_matched": 330,
+  "engines_agree_unmodified": 0,
+  "engines_disagree_unmodified": 330,
+  "engines_agree_spim_adapter": 330,
+  "engines_disagree_spim_adapter": 0,
+  "discrepancy_tasks_spim_adapter": []
+}

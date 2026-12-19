@@ -1,0 +1,8 @@
+slot,file,status,comparison,QtSpim,MARS,expected,hash
+Cohere_V6_R03,V6_9caebc486ad3,failed_test,difference,"[[9, 0], [21, 0], [23, 0]]","['9 0', '17 0', '23 0']","[9, 17, 23]",9caebc486ad34bce6340318b498efb51d2546664e9a0b1052ebd6aece27f08eb
+Cohere_V6_R04,V6_9caebc486ad3,failed_test,difference,"[[9, 0], [21, 0], [23, 0]]","['9 0', '17 0', '23 0']","[9, 17, 23]",9caebc486ad34bce6340318b498efb51d2546664e9a0b1052ebd6aece27f08eb
+Cohere_V6_R09,V6_b637fd3f0482,failed_test,difference,"[[9, 0], [21, 0], [23, 0]]","['9 0', '17 0', '23 0']","[9, 17, 23]",b637fd3f0482cf4297d2345e8ebff89ef9ab193bf6f53c05b57f2f789e652ed9
+Gemini_L2_R04,L2_7acb3d9391dc,failed_test,difference,"[[56, 0], [56, 0], [56, 0]]","['0 0', '0 0', '0 0']","[0, 0, 0]",7acb3d9391dce6a9031b19133b55d503fe7ddbad1f565167bb5551264b6ca3a0
+Q4096_P6_R09,P6_ba5db6b3bb8a,failed_test,difference,"[[19, 0], [31, 0], [33, 0]]","['19 0', '19 0', '33 0']","[27, 36, 56]",ba5db6b3bb8ad056a2bb2fe81a29d993161c577a2a59cb2a665d513a82a8ef80
+Q4096_R6_R09,R6_455b0833c39e,failed_test,difference,"[[5, 0], [3, 0], [8, 0]]","['5 0', '7 0', '8 0']","[5, 0, 8]",455b0833c39e4bac886ba86f4aad7fe52b90f6c26ee4f5ecdef9c00c033a3931
+Qoff_R6_R10,R6_ee6b3064ce71,failed_test,difference,"[[5, 0], [3, 0], [8, 0]]","['5 0', '7 0', '8 0']","[5, 0, 8]",ee6b3064ce714016ea576b0bb7a1d556a5d14766af07961d8856c8e4bea23d6b

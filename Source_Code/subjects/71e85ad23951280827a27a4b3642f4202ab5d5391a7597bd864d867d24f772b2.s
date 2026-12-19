@@ -1,0 +1,9 @@
+probe:
+subu $v0,$a0,$a1
+slt $t0,$a0,$a1
+beq $t0,$zero,p_ret
+nop
+subu $v0,$a1,$a0
+p_ret:
+jr $ra
+nop

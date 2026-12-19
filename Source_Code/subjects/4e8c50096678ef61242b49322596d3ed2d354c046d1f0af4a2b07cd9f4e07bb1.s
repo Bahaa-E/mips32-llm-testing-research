@@ -1,0 +1,20 @@
+probe:
+    move $v0,$zero
+p_loop:
+    beq $a2,$zero,p_done
+    nop
+    lw $t0,0($a0)
+    lw $t1,0($a1)
+    addiu $a2,$a2,-1
+    slt $t2,$t0,$t1
+    slt $t3,$t1,$t0
+    subu $v0,$t3,$t2
+    bne $v0,$zero,p_done
+    nop
+    addiu $a0,$a0,4
+    addiu $a1,$a1,4
+    b p_loop
+    nop
+p_done:
+    jr $ra
+    nop

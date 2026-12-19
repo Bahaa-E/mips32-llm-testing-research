@@ -1,0 +1,15 @@
+qtspim_status,mars_category,comparison,unique_programs,api_slots,interpretation
+pass,mars_3_outputs,match,780,843,Exact 3-case agreement (passing)
+failed_test,mars_3_outputs,match,271,294,Exact 3-case agreement (shared failure)
+parse_error,mars_parse_rejected,uncompared,88,89,
+parse_error,mars_3_outputs,uncompared,26,28,"MARS accepted; QtSpim rejected ($at, neg imm, syntax)"
+timed_out,mars_loop_L,uncompared,21,22,
+runtime_error,mars_loop_L,uncompared,15,22,"MARS hit 8,192-step limit; QtSpim raised exception"
+runtime_error,mars_exception_X,uncompared,21,21,
+pass,mars_parse_rejected,uncompared,8,8,"MARS rejected; QtSpim parsed (incl. j $ra, 32-bit imm, reg-shift)"
+failed_test,mars_3_outputs,difference,6,7,Both returned 3 outputs; values diverged (OOB/uninit)
+runtime_error,mars_parse_rejected,uncompared,5,5,"MARS rejected; QtSpim parsed (incl. j $ra, 32-bit imm, reg-shift)"
+failed_test,mars_parse_rejected,uncompared,4,4,"MARS rejected; QtSpim parsed (incl. j $ra, 32-bit imm, reg-shift)"
+failed_test,mars_loop_L,uncompared,1,2,P6_cca9110fdd9c (MARS limit vs QtSpim 641 4)
+runtime_error,mars_3_outputs,uncompared,1,1,P3_dceece60f2ba ($a2=0 in MARS vs envp in QtSpim)
+timed_out,mars_parse_rejected,uncompared,1,1,"MARS rejected; QtSpim parsed (incl. j $ra, 32-bit imm, reg-shift)"

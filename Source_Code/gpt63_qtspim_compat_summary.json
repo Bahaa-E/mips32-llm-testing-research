@@ -1,0 +1,27 @@
+{
+  "dataset": "gpt63",
+  "qtspim_registry_settings": {
+    "BareMachine": "false",
+    "AcceptPseudoInsts": "true",
+    "DelayedBranches": "false",
+    "DelayedLoads": "false",
+    "MappedIO": "false",
+    "LoadExceptionHandler": "true"
+  },
+  "unique_subjects_tested": 624,
+  "probe_byte_identity_checks_passed": 654,
+  "counts": {
+    "total_slots": 900,
+    "qtspim_parsed_ok": 900,
+    "qtspim_returned_3_lines": 900,
+    "qtspim_ordinary_pass_numeric": 900,
+    "qtspim_ordinary_pass_abi": 900,
+    "concordant_first_pass": 900
+  },
+  "first_pass_discrepant_subjects": 0,
+  "isolated_replay_records": 0,
+  "isolated_replay_all_agreed": true,
+  "positive_sample_slots": 30,
+  "positive_sample_cases_total": 330,
+  "positive_sample_cases_agreed": 330
+}

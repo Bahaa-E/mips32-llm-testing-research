@@ -1,12 +1,5 @@
-# Preserve exact byte sequences of all archived evidence, sources, and binaries
-Source_Code/inputs/** -text
-Source_Code/subjects/** -text
-Source_Code/results/** -text
-Source_Code/*.xz binary
-Source_Code/*.zip binary
-Source_Code/*.csv -text
-Evidence/** -text
-benchmark/** -text
+# Preserve exact byte sequences of ALL repository files across Windows, macOS, and Linux.
+* -text
 *.zip binary
 *.xz binary
 *.pdf binary
@@ -14,11 +7,3 @@ benchmark/** -text
 *.xlsx binary
 *.pptx binary
 *.docx binary
-SHA256SUMS.txt text eol=lf
-*.md text eol=lf
-*.yml text eol=lf
-*.yaml text eol=lf
-*.cff text eol=lf
-*.py text eol=lf
-*.tex text eol=lf
-*.bib text eol=lf

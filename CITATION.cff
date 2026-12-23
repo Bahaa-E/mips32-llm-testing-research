@@ -18,11 +18,11 @@ authors:
   - family-names: "Tarek"
     given-names: "Mohamed"
     email: "m.tarek2472@nu.edu.eg"
-version: "1.0.1"
-date-released: "2026-12-19"
+version: "1.0.3"
+date-released: "2026-12-23"
 repository-code: "https://github.com/Bahaa-E/mips32-llm-testing-research"
 url: "https://github.com/Bahaa-E/mips32-llm-testing-research"
-abstract: "Computer Organization course research project evaluating targeted edge-case testing versus random testing for AI-generated MIPS32 assembly across 2,400 planned response slots, 30 programming tasks, and 8 model configurations using MARS 4.5 and QtSpim 9.1.24."
+abstract: "Computer Organization course research project evaluating targeted edge-case testing versus random testing for AI-generated MIPS32 assembly across 2,400 planned response slots, 30 programming tasks, and 8 model configurations (4 model families) using MARS 4.5 and QtSpim 9.1.24, including extended E8+R256 cross-simulator verification (204,128/205,920 selected positions; 814 observed disagreements, 781 proposed explanations, 33 verified)."
 keywords:
   - mips32
   - assembly

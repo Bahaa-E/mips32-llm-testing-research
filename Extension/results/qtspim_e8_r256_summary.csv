@@ -1,0 +1,10 @@
+scope,planned_positions,executed_positions,coverage_pct,exact_match,both_exception_X,both_timeout_L,value_difference,state_mask_difference,qtspim_exc_or_parse,qtspim_timeout,infra_or_uncompared,not_run,comparable_word_denom,word_agreement_pct
+Unique_API_Total (780 progs),205920,204128,99.13,197784,5518,12,734,0,74,0,0,1792,198518,99.6303
+Unique_API_E8 (780 progs),6240,6240,100.0,6103,115,12,1,0,9,0,0,0,6104,99.9836
+Unique_API_R256 (780 progs),199680,197888,99.1,191681,5403,0,733,0,65,0,0,1792,192414,99.6191
+Slot_Gemini (245 slots),64680,62888,97.23,62879,2,7,0,0,0,0,0,1792,62879,100.0
+Slot_Cohere (109 slots),28776,28776,100.0,26924,1507,0,345,0,0,0,0,0,27269,98.7348
+Slot_Q4096 (139 slots),36696,36696,100.0,36422,140,0,76,0,53,0,0,0,36498,99.7918
+Slot_Q8192 (208 slots),54912,54912,100.0,53885,868,0,140,0,19,0,0,0,54025,99.7409
+Slot_Qoff (142 slots),37488,37232,99.32,32970,4080,6,173,0,2,0,0,256,33143,99.478
+Slot_Total (843 slots),222552,220504,99.08,213080,6597,13,734,0,74,0,0,2048,213814,99.6567

@@ -1,0 +1,4 @@
+level,label,task_count,tasks,mean_ref_instr,api_planned,api_extracted,api_assembled,api_o3_pass,api_o3_pct,api_o3_ci_lo,api_o3_ci_hi,api_o3e8_pass,api_o3e8_pct,api_o3e8_ci_lo,api_o3e8_ci_hi,api_full267_pass,api_full267_pct,api_full267_ci_lo,api_full267_ci_hi
+L1,Level 1: Scalar arithmetic & loops,16,A1 A2 A3 A4 A5 A6 L1 L2 L3 L4 L5 L6 P1 P2 R1 R2,10.44,800,712,646,473,59.12,50.75,67.88,339,42.38,32.62,52.38,339,42.38,32.88,52.5
+L2,Level 2: Array or memory access,11,V1 V2 V3 V4 V5 V6 P5 R3 R4 R5 R6,17.0,550,500,460,338,61.45,48.0,74.73,298,54.18,41.64,67.45,287,52.18,40.0,65.82
+L3,Level 3: Helper calls or stack,3,P3 P4 P6,25.33,150,135,134,60,40.0,24.0,48.0,44,29.33,6.0,46.0,39,26.0,6.0,36.0

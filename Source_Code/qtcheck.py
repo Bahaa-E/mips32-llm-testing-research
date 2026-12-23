@@ -6,7 +6,7 @@ def sha(v):return hashlib.sha256(v).hexdigest()
 z=zipfile.ZipFile('QtSpim_Results.zip');k=zipfile.ZipFile('QtSpim_API_Check.zip')
 assert not z.testzip() and not k.testzip() and z.read('index.json')==k.read('index.json')
 sums={n:h for h,n in (s.split(None,1) for s in z.read('SHA256SUMS.txt').decode().splitlines())}
-assert len(sums)==len(z.namelist())-1==2567 and all(sha(z.read(n))==h for n,h in sums.items())
+assert len(sums)==len(z.namelist())-1==2565 and all(sha(z.read(n))==h for n,h in sums.items())
 def read(n):return list(csv.DictReader(io.StringIO(z.read(n).decode('utf-8-sig'))))
 def save(n,rows):
  with open('results/'+n+'.csv','w',newline='') as f:

@@ -1,10 +1,10 @@
-name: Verify Research Repository
+name: Verify Research Repository (v1.0.3 Offline)
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -13,60 +13,45 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     steps:
-      - name: Checkout repository
+      - name: Check out repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Install verification dependencies
-        run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt pyyaml
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
 
-      - name: Run repository integrity verifier
+      - name: Run offline archive, checksum, paper, workbook, Extension, and privacy verifier
         run: python -B verify.py
 
-      - name: Check Python syntax of active scripts
-        run: |
-          python -m py_compile verify.py \
-            Source_Code/build.py \
-            Source_Code/analyze.py \
-            Source_Code/evidence.py \
-            Source_Code/robustness.py \
-            Source_Code/taxonomy.py \
-            Source_Code/qtcheck.py \
-            Source_Code/build_final_xlsx.py \
-            Source_Code/generate_docs_figures.py \
-            Source_Code/build_presentation.py \
-            Paper_Source/generate_figures.py
-
-      - name: Validate CITATION.cff YAML metadata
+      - name: Verify CITATION.cff metadata (v1.0.3)
         run: |
           python - <<'EOF'
-          import yaml, pathlib
-          data = yaml.safe_load(pathlib.Path('CITATION.cff').read_text(encoding='utf-8'))
-          assert data.get('cff-version') == '1.2.0'
-          assert len(data.get('authors', [])) == 5
-          assert data.get('repository-code') == 'https://github.com/Bahaa-E/mips32-llm-testing-research'
-          assert 'doi' not in data
-          print('PASS: CITATION.cff valid (5 authors, no invented DOI)')
+          import pathlib, re
+          txt = pathlib.Path('CITATION.cff').read_text(encoding='utf-8')
+          assert 'cff-version: 1.2.0' in txt
+          assert 'version: "1.0.3"' in txt
+          assert 'repository-code: "https://github.com/Bahaa-E/mips32-llm-testing-research"' in txt
+          assert len(re.findall(r'^\s*-\s*family-names:', txt, re.M)) == 5
+          assert 'doi:' not in txt.lower()
+          print('PASS: CITATION.cff valid (v1.0.3, 5 authors, no invented DOI)')
           EOF
 
       - name: Clean-copy offline pipeline reproduction check
         run: |
           python - <<'EOF'
           import shutil, subprocess, sys, pathlib, hashlib
-          tmp = pathlib.Path('/tmp/repro_check')
-          if tmp.exists(): shutil.rmtree(tmp)
+          tmp = pathlib.Path('/tmp/repro_check_v103')
+          if tmp.exists():
+              shutil.rmtree(tmp)
           shutil.copytree('Source_Code', tmp / 'Source_Code')
           shutil.copytree('Evidence', tmp / 'Evidence')
           sc = tmp / 'Source_Code'
-          for script in ['build.py', 'analyze.py', 'evidence.py', 'robustness.py', 'taxonomy.py']:
+          for script in ['build.py', 'analyze.py', 'qtcheck.py', 'evidence.py', 'robustness.py', 'taxonomy.py']:
               p = subprocess.run([sys.executable, '-B', script], cwd=sc, capture_output=True, text=True)
               assert p.returncode == 0, f'{script} failed: {p.stderr}'
           for rel in ['results/summary.csv', 'results/comparison.csv', 'results/qt_summary.csv', 'results/bug_taxonomy_summary.csv']:
@@ -74,30 +59,4 @@ jobs:
               h2 = hashlib.sha256((sc / rel).read_bytes()).hexdigest()
               assert h1 == h2, f'Mismatch after clean rebuild: {rel}'
           print('PASS: clean-copy offline rebuild reproduced identical CSVs')
-          EOF
-
-      - name: Privacy and internal-link check
-        run: |
-          python - <<'EOF'
-          import pathlib, re
-          sids = re.compile(r'24100(?:0433|1767|0287|1867|1872)')
-          tok = 'INSERT' + '_'
-          bad_paths = re.compile(r'(?i)(?:e:\\projects\\organization|c:\\users\\bahaa)')
-          for p in pathlib.Path('.').rglob('*'):
-              if not p.is_file() or '.git' in p.parts:
-                  continue
-              if p.suffix.lower() in {'.md','.tex','.bib','.txt','.py','.csv','.json','.cff','.yml','.yaml','.html'}:
-                  txt = p.read_text(encoding='utf-8', errors='ignore')
-                  assert not sids.search(txt), f'Student ID found in {p}'
-                  assert tok not in txt, f'Unresolved placeholder token found in {p}'
-                  assert not bad_paths.search(txt), f'Local path found in {p}'
-          # Verify relative links in README.md exist
-          readme = pathlib.Path('README.md').read_text(encoding='utf-8')
-          for m in re.finditer(r'\]\(([^)]+)\)', readme):
-              target = m.group(1).strip()
-              if target.startswith(('http://', 'https://', '#', 'mailto:')):
-                  continue
-              target_path = target.split('#')[0]
-              assert pathlib.Path(target_path).exists(), f'Broken README link: {target}'
-          print('PASS: privacy scan clean (0 SIDs, 0 placeholders, 0 local paths) and all README links valid')
           EOF

@@ -1,3 +1,4 @@
+"""Replay archived assembly with a supplied MARS JAR and compare recorded outcomes."""
 import os,sys,hashlib,json,csv,subprocess,concurrent.futures,re
 from pathlib import Path
 jar=Path(sys.argv[1]).resolve()
@@ -16,6 +17,7 @@ for t,h in jobs:
  assert not re.search(r'(?i)\b(syscall|break)\b|\.(include|incbin|macro)\b',re.sub('#.*','',body))
  (w/(t+'_'+h+'.s')).write_text(source(t,body))
 def run(i):
+ """Run a replay job against the supplied MARS installation."""
  f=w/str(i);f.write_text(''.join(t+'_'+h+' '+t+'\n' for t,h in jobs[i::5]))
  with open(str(f)+'.log','w') as out:
   subprocess.run(['java','-Xmx320m','-XX:ActiveProcessorCount=1','-XX:+DisableExplicitGC','-Djava.awt.headless=true','-cp',str(jar),'Replay.java',str(f)],stdout=out,check=True)

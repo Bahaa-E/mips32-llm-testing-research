@@ -1,0 +1,272 @@
+[
+  {
+    "task": "A1",
+    "wall_s": 3.68,
+    "qt_s": 2.95,
+    "lines": 264,
+    "match_mars": 264,
+    "ok": true,
+    "err": ""
+  },
+  {
+    "task": "A2",
+    "wall_s": 23.68,
+    "qt_s": 22.933,
+    "lines": 0,
+    "match_mars": 0,
+    "ok": false,
+    "err": "is\u00a0linked\u00a0to\u00a0the\u00a0Qt\u00a0library,\u00a0which\u00a0is\u00a0distributed\u00a0under\u00a0the\u00a0GNU\u00a0Lesser\u00a0General\u00a0Public\u00a0License\u00a0version\u00a03\u00a0and\u00a0version\u00a02.1."
+  },
+  {
+    "task": "A3",
+    "wall_s": 3.3,
+    "qt_s": 2.613,
+    "lines": 264,
+    "match_mars": 264,
+    "ok": true,
+    "err": ""
+  },
+  {
+    "task": "A4",
+    "wall_s": 3.24,
+    "qt_s": 2.569,
+    "lines": 264,
+    "match_mars": 264,
+    "ok": true,
+    "err": ""
+  },
+  {
+    "task": "A5",
+    "wall_s": 3.25,
+    "qt_s": 2.569,
+    "lines": 264,
+    "match_mars": 264,
+    "ok": true,
+    "err": ""
+  },
+  {
+    "task": "A6",
+    "wall_s": 3.25,
+    "qt_s": 2.583,
+    "lines": 264,
+    "match_mars": 264,
+    "ok": true,
+    "err": ""
+  },
+  {
+    "task": "L1",
+    "wall_s": 3.24,
+    "qt_s": 2.587,
+    "lines": 264,
+    "match_mars": 264,
+    "ok": true,
+    "err": ""
+  },
+  {
+    "task": "L2",
+    "wall_s": 3.34,
+    "qt_s": 2.592,
+    "lines": 264,
+    "match_mars": 264,
+    "ok": true,
+    "err": ""
+  },
+  {
+    "task": "L3",
+    "wall_s": 23.88,
+    "qt_s": 23.118,
+    "lines": 0,
+    "match_mars": 0,
+    "ok": false,
+    "err": "is\u00a0linked\u00a0to\u00a0the\u00a0Qt\u00a0library,\u00a0which\u00a0is\u00a0distributed\u00a0under\u00a0the\u00a0GNU\u00a0Lesser\u00a0General\u00a0Public\u00a0License\u00a0version\u00a03\u00a0and\u00a0version\u00a02.1."
+  },
+  {
+    "task": "L4",
+    "wall_s": 3.33,
+    "qt_s": 2.649,
+    "lines": 264,
+    "match_mars": 264,
+    "ok": true,
+    "err": ""
+  },
+  {
+    "task": "L5",
+    "wall_s": 3.38,
+    "qt_s": 2.633,
+    "lines": 264,
+    "match_mars": 264,
+    "ok": true,
+    "err": ""
+  },
+  {
+    "task": "L6",
+    "wall_s": 3.3,
+    "qt_s": 2.605,
+    "lines": 264,
+    "match_mars": 264,
+    "ok": true,
+    "err": ""
+  },
+  {
+    "task": "P1",
+    "wall_s": 3.29,
+    "qt_s": 2.609,
+    "lines": 264,
+    "match_mars": 264,
+    "ok": true,
+    "err": ""
+  },
+  {
+    "task": "P2",
+    "wall_s": 3.28,
+    "qt_s": 2.618,
+    "lines": 264,
+    "match_mars": 264,
+    "ok": true,
+    "err": ""
+  },
+  {
+    "task": "P3",
+    "wall_s": 3.57,
+    "qt_s": 2.898,
+    "lines": 264,
+    "match_mars": 264,
+    "ok": true,
+    "err": ""
+  },
+  {
+    "task": "P4",
+    "wall_s": 3.48,
+    "qt_s": 2.817,
+    "lines": 264,
+    "match_mars": 264,
+    "ok": true,
+    "err": ""
+  },
+  {
+    "task": "P5",
+    "wall_s": 25.33,
+    "qt_s": 24.546,
+    "lines": 0,
+    "match_mars": 0,
+    "ok": false,
+    "err": "is\u00a0linked\u00a0to\u00a0the\u00a0Qt\u00a0library,\u00a0which\u00a0is\u00a0distributed\u00a0under\u00a0the\u00a0GNU\u00a0Lesser\u00a0General\u00a0Public\u00a0License\u00a0version\u00a03\u00a0and\u00a0version\u00a02.1."
+  },
+  {
+    "task": "P6",
+    "wall_s": 4.1,
+    "qt_s": 3.383,
+    "lines": 264,
+    "match_mars": 264,
+    "ok": true,
+    "err": ""
+  },
+  {
+    "task": "R1",
+    "wall_s": 3.23,
+    "qt_s": 2.551,
+    "lines": 264,
+    "match_mars": 264,
+    "ok": true,
+    "err": ""
+  },
+  {
+    "task": "R2",
+    "wall_s": 3.21,
+    "qt_s": 2.565,
+    "lines": 264,
+    "match_mars": 264,
+    "ok": true,
+    "err": ""
+  },
+  {
+    "task": "R3",
+    "wall_s": 3.64,
+    "qt_s": 2.801,
+    "lines": 264,
+    "match_mars": 264,
+    "ok": true,
+    "err": ""
+  },
+  {
+    "task": "R4",
+    "wall_s": 3.47,
+    "qt_s": 2.8,
+    "lines": 264,
+    "match_mars": 264,
+    "ok": true,
+    "err": ""
+  },
+  {
+    "task": "R5",
+    "wall_s": 3.68,
+    "qt_s": 3.015,
+    "lines": 264,
+    "match_mars": 264,
+    "ok": true,
+    "err": ""
+  },
+  {
+    "task": "R6",
+    "wall_s": 3.47,
+    "qt_s": 2.809,
+    "lines": 264,
+    "match_mars": 264,
+    "ok": true,
+    "err": ""
+  },
+  {
+    "task": "V1",
+    "wall_s": 22.88,
+    "qt_s": 22.118,
+    "lines": 0,
+    "match_mars": 0,
+    "ok": false,
+    "err": "is\u00a0linked\u00a0to\u00a0the\u00a0Qt\u00a0library,\u00a0which\u00a0is\u00a0distributed\u00a0under\u00a0the\u00a0GNU\u00a0Lesser\u00a0General\u00a0Public\u00a0License\u00a0version\u00a03\u00a0and\u00a0version\u00a02.1."
+  },
+  {
+    "task": "V2",
+    "wall_s": 3.53,
+    "qt_s": 2.854,
+    "lines": 264,
+    "match_mars": 264,
+    "ok": true,
+    "err": ""
+  },
+  {
+    "task": "V3",
+    "wall_s": 3.44,
+    "qt_s": 2.752,
+    "lines": 264,
+    "match_mars": 264,
+    "ok": true,
+    "err": ""
+  },
+  {
+    "task": "V4",
+    "wall_s": 3.44,
+    "qt_s": 2.775,
+    "lines": 264,
+    "match_mars": 264,
+    "ok": true,
+    "err": ""
+  },
+  {
+    "task": "V5",
+    "wall_s": 3.63,
+    "qt_s": 2.906,
+    "lines": 264,
+    "match_mars": 264,
+    "ok": true,
+    "err": ""
+  },
+  {
+    "task": "V6",
+    "wall_s": 3.49,
+    "qt_s": 2.789,
+    "lines": 264,
+    "match_mars": 264,
+    "ok": true,
+    "err": ""
+  }
+]

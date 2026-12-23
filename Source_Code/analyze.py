@@ -1,8 +1,12 @@
+"""Join archived measurements to the planned slots and recompute comparison tables. No simulators."""
 from pathlib import Path
 import os,csv,collections,json
 os.chdir(Path(__file__).resolve().parent)
-def read(n):return list(csv.DictReader(open('results/'+n+'.csv')))
+def read(n):
+ """Read the archived CSV records for the requested source."""
+ return list(csv.DictReader(open('results/'+n+'.csv')))
 def save(n,a):
+ """Write derived rows in their recorded column order."""
  with open('results/'+n+'.csv','w',newline='') as f:
   w=csv.DictWriter(f,fieldnames=a[0]);w.writeheader();w.writerows(a)
 import lzma
@@ -45,6 +49,7 @@ for x in a:
  x.update(ordinary=o,targeted=e,random_groups_flagged=sum(r[i:i+8]!='P'*8 for i in range(0,256,8)) if r else '',paired=o=='PPP' and set(e+r)<=set('PW'),random_groups_wrong=sum('W' in r[i:i+8] for i in range(0,256,8)) if r else '',random=r)
 save('slots',a)
 def summary(k,b):
+ """Aggregate counts for one configuration and its eligible pairs."""
  p=[x for x in b if x['paired']]
  return dict(config=k,planned=len(b),assembled=sum(x['MARS']=='assembled' for x in b),available=sum(x['status']!='uncertain' for x in b),nonempty=sum(bool(x['bytes'] and int(x['bytes'])) for x in b),extracted=sum(bool(x['code_sha256']) for x in b),ordinary_pass=sum(x['ordinary']=='PPP' for x in b),all11_pass=sum(x['ordinary']=='PPP' and x['targeted']=='P'*8 for x in b),paired=len(p),target_wrong=sum('W' in x['targeted'] for x in p),random_mean=sum(x['random_groups_wrong'] for x in p)/32)
 keys=['GPT_Light','GPT_Medium','GPT_High','Gemini','Cohere','Q4096','Q8192','Qoff']
@@ -62,7 +67,9 @@ for key,group in [('Chat',keys[:3]),('API',keys[3:]),('All',keys)]:
  for t in sorted(set(x['task'] for x in a)):
   u=[x for x in b if x['task']==t]
   c.append((len(u),sum('W' in x['targeted'] for x in u),sum(x['random_groups_wrong'] for x in u)/32))
- def totals(l):return list(map(sum,zip(*l)))
+ def totals(l):
+  """Sum each metric over the selected rows."""
+  return list(map(sum,zip(*l)))
  n,e,r=totals(c);delta=[]
  for i in range(10000):
   nn,ee,rr=totals(rng.choices(c,k=30))
@@ -72,11 +79,18 @@ for key,group in [('Chat',keys[:3]),('API',keys[3:]),('All',keys)]:
 save('comparison',stats)
 import math
 b=[x for x in a if x['paired'] and x['config'] in keys[3:]]
-def groups(x):return [x['random'][j:j+8] for j in range(0,256,8)]
-def detect(s,k):return 1-math.comb(s.count('P'),k)/math.comb(8,k)
+def groups(x):
+ """Split a random outcome string into 32 ordered groups of eight."""
+ return [x['random'][j:j+8] for j in range(0,256,8)]
+def detect(s,k):
+ """Compute detection probability under sampling without replacement."""
+ return 1-math.comb(s.count('P'),k)/math.comb(8,k)
 def mixed(x,k):
+ """Combine targeted and random detection at a fixed total budget."""
  return 1-(1-detect(x['targeted'],k))*(1-sum(detect(g,8-k) for g in groups(x))/32)
-def rate(u):return sum('W' in x['targeted'] for x in u),sum(x['random_groups_wrong'] for x in u)/32
+def rate(u):
+ """Return the targeted count and mean per random group."""
+ return sum('W' in x['targeted'] for x in u),sum(x['random_groups_wrong'] for x in u)/32
 mix=[]
 for k in range(9):
  v=[mixed(x,k) for x in b]
@@ -98,6 +112,7 @@ print(min(sens,key=lambda x:x['gap']),max(sens,key=lambda x:x['gap']))
 for x in a:
  if x['slot'] in ('Q8192_L3_R01','Q8192_R3_R08'):print(x['slot'],x['ordinary'],x['targeted'],x['random'].count('W'))
 def stages(x):
+ """Classify the first unsuccessful ordinary stage."""
  if not x['code_sha256']:return x['extraction']
  if x['MARS']=='rejected':return 'assembly'
  for k,n in zip('LXMW',['limit','exception','state mask','wrong word']):

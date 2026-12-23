@@ -1,0 +1,31 @@
+{
+  "controls_30_e8_r256": {
+    "wall_2w_s": 95.1,
+    "passed": 26,
+    "mars_matches": 6864,
+    "total_pos": 7920
+  },
+  "clean_15_3w": {
+    "wall_s": 55.7,
+    "s_per_prog": 3.71,
+    "matches": 3168,
+    "total_pos": 3960
+  },
+  "xonly_3_e8": {
+    "wall_s": 69.3,
+    "mean_qt_per_launch_s": 4.96
+  },
+  "hasl_2_e8": {
+    "wall_s": 91.4,
+    "mean_qt_per_launch_s": 6.44
+  },
+  "r256_58_fault_pos": {
+    "X": 5403,
+    "L": 960
+  },
+  "proj_701_clean_min_3w": 43.4,
+  "proj_79_e8_21_r256_min_3w": 20.5,
+  "proj_722full_plus_780e8_min_3w": 63.9,
+  "proj_58_r256_xl_min_3w": 463.3,
+  "proj_FULL_780_min_3w": 527.2
+}

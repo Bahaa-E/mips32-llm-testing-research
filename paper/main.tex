@@ -1,0 +1,299 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage{graphicx,booktabs,amsmath,url}
+\usepackage[T1]{fontenc}
+\setlength{\textfloatsep}{7pt plus 1pt minus 2pt}
+\setlength{\floatsep}{6pt plus 1pt minus 2pt}
+\setlength{\intextsep}{6pt plus 1pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{1pt}
+
+\newcommand{\repourl}{https://github.com/Bahaa-E/mips32-llm-testing-research}
+
+
+\IEEEoverridecommandlockouts
+\begin{document}
+\title{Beyond Basic Testing: Functional Correctness,\\Bug Taxonomy, and Failure Modes in LLM-Generated MIPS32 Code\thanks{ECE342 Computer Organization --- Project 5, Fall 2026}}
+\author{\IEEEauthorblockN{Bahaa Eldin Mohamed, Mazen Mohammed, Hazem Ayman, Ahmed Essam, Mohamed Tarek}
+\IEEEauthorblockA{Computer Engineering, Nile University\\
+El Sheikh Zayed, Giza, Egypt\\
+\{b.mohamed2433, m.mohammed2467, H.Ayman2487, a.essam2467, m.tarek2472\}@nu.edu.eg}}
+\maketitle
+
+\begin{abstract}
+Of the 871 application programming interface (API) programs that passed the ordinary tests, 206 (23.65\%) failed the additional tests. We tested 30 MIPS32 procedures across eight conditions. Of 1,500 API slots, 665 passed all 267 MARS tests. The other 835 comprised 153 slots without extractable code and 682 rejected or failing programs. Of these, 311 programs carried 323 secondary labels. All 900 GPT programs from 30 shared chats passed, with 704 distinct raw hashes and 624 normalized sources. Among 771 numerically comparable API attempts, eight targeted inputs detected wrong results in 12.32\% versus 11.10\% on average for eight random inputs. The 95\% interval for the difference includes zero ($-0.59$ to $+3.14$ percentage points). Extended QtSpim testing covered 204,128 of 205,920 selected positions and found 814 disagreements. These results support testing boundaries and saved state alongside ordinary examples.
+\end{abstract}
+
+\begin{IEEEkeywords}
+MIPS32, computer organization, LLM code generation, pass@1, bug taxonomy, boundary testing, calling conventions, cross-simulator verification.
+\end{IEEEkeywords}
+
+\section{Introduction}
+A generated digit counter passed three ordinary examples and failed at zero, an input absent from 256 random positions. A second procedure passed every targeted case but failed in all 32 random groups because it never reset its increasing-run counter. Beyond surface syntax, grading assembly requires catching boundary failures, register and stack corruption, and simulator-dependent undefined behavior.
+
+We answer three questions. \textit{RQ1:} What is first-attempt \textit{pass@1} across models, configurations, and task families? \textit{RQ2:} Which defect classes account for all 682 failing or rejected API responses, and where do MARS 4.5 and QtSpim 9.1.24 disagree? \textit{RQ3:} Given an equal budget of eight additional inputs, how often do targeted and random tests expose wrong results in the same procedure?
+
+\section{Related Work}
+High-level code benchmarks such as HumanEval and MBPP evaluate functional correctness via execution \cite{r1,r2}. EvalPlus demonstrates that stronger test banks flip pass judgments \cite{r3}. MultiPL-E extends evaluation across languages \cite{r4}, while DS-1000 and BigCodeBench stress libraries and interfaces \cite{r5,r6}. LiveCodeBench uses newly released tasks to reduce contamination risk \cite{r7}. In architecture education, Leung et al.\ examine auto-graded simulator-backed assembly labs \cite{r8}.
+
+Recent 2025--2026 benchmarks target low-level architecture, assembly, and feedback repair. QuArch evaluates computer architecture reasoning \cite{quarch}. REBENCH studies type and name recovery from stripped binaries \cite{rebench}. VecIntrinBench studies migration to RISC-V Vector \cite{vecintrin}. SuperCoder optimizes assembly via reinforcement learning \cite{super}, and TestCase-Eval evaluates fault exposure of generated tests \cite{tc}. FeedbackEval \cite{febe} and InspectCoder \cite{inspect} study iterative feedback-driven repair and debugger interaction in high-level languages. Our contribution is to compare two input-selection strategies at equal cost while checking saved state and simulator agreement on the same MIPS32 benchmark. This describes the scope of our study. The search log in \path{Source_Code/results/literature_search_log.csv} is incomplete and cannot establish priority.
+
+\section{Benchmark, Models, and Protocol}
+\subsection{Task Contracts}
+We use six tasks per family: Arithmetic (A), Loops (L), Vectors (V), Procedures (P), and Remaining (R). Only P3, P4 and P6 call external helpers. P3 and P4 save registers 16--18 (\texttt{\$s0} through \texttt{\$s2}). P6 also saves register 19 (\texttt{\$s3}). No reference solution uses recursion, byte or halfword transfers, or syscalls.
+
+Each card uses one detailed prompt requesting a standalone QtSpim- and MARS-compatible MIPS32 procedure named \texttt{probe}, with arguments in \texttt{\$a0--\allowbreak\$a2} and return word in \texttt{\$v0}. Prompts also require explicit \texttt{nop} after control transfers, private \texttt{p\_} labels, no I/O or syscalls, and preservation of \texttt{\$s0--\allowbreak\$s7}, \texttt{\$fp}, and \texttt{\$gp}, with restoration of the caller return path and the eight-byte-aligned stack. The mask does not directly test return-address equality. The archived harness compares words modulo $2^{32}$ and sets a 3-bit mask (1 = application binary interface (ABI) post-return, 2 = read-only arrays $0\ldots n-1$, 4 = helper call count). An upgraded template (\path{harness_v2_strict.py}) adds helper-site alignment checks, helper-argument checks, and \texttt{0xDEADBEEF} guard canaries for future reruns.
+
+\subsection{Model Families, Access, and Collection}
+Table~\ref{tab:models} summarizes eight conditions across four model families---one chat interface and three hosted API families. Access through a service does not establish a weight license or rights in the outputs. We did not download or hash model weights. An earlier 450-slot pilot (512-token cap) is excluded in full.
+
+\begin{table}[t]\centering\footnotesize
+\caption{Evaluated conditions (300 planned slots each; Dec.\ 15--18, 2026).}
+\label{tab:models}
+\setlength{\tabcolsep}{2.4pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}llll@{}}\toprule
+Condition & Model ID & Access & Tok.\\\midrule
+GPT L/M/H & GPT-6.3 (chat UI) & Chat & \textemdash\\
+Gemini & \texttt{gemini-3.1-flash-lite} & Hosted API & 4k\\
+Cohere & \texttt{command-a-03-2025} & Hosted API & 4k\\
+Q4096 on & \texttt{qwen/qwen4-35b-a3b} & Hosted API & 4k\\
+Q8192 on & \texttt{qwen/qwen4-35b-a3b} & Hosted API & 8k\\
+Q8192 off & \texttt{qwen/qwen4-35b-a3b} & Hosted API & 8k\\\bottomrule
+\end{tabular}}
+\end{table}
+
+Chat batches (Dec.\ 15--16) requested all 30 tasks per shared context (10 batches/tier). They lack snapshot IDs, seeds, temperatures, token counts, finish reasons, and transcripts, so we treat chat labels as interface settings. There were 704 distinct raw hashes and 624 normalized sources (276 repeats). API runs (Dec.\ 17--18 UTC) issued 10 fresh calls/task (temp 0.2, top-$p$ 0.95, no seed; Cohere omitted \texttt{n=1} after HTTP 422). All 300 Cohere outputs were Markdown-fenced; all 300 Gemini outputs were raw.
+
+\subsection{Collection Accounting and Truncation}
+Of 2,400 planned slots, 2,398 returned data; two Q4096 calls (A1 R04, P6 R05) timed out ambiguously. Length stops totaled 141 (114 Q4096, 26 Q8192, 1 Qoff [Q8192 off]), including 110 empty responses (88 Q4096, 22 Q8192). The \path{MIPS_Router_900.zip} manifest omits \path{reasoning_tokens} for Q4096. By contrast, Q8192 averaged 3,402.3 of 3,898.5 completion tokens, consistent with budget pressure. Missing counts preclude attribution for Q4096. Six ambiguous and four invalid fences were also rejected.
+
+\section{Execution and Analysis Methods}
+We ran MARS 4.5 \cite{mars} with pseudo-instructions enabled, delayed branching disabled and an 8,192-step cap. O3 comprises three ordinary cases, E8 eight targeted cases and R256 thirty-two groups of eight random inputs. Across 30 reference procedures, all 8,010 positions matched in each simulator using a QtSpim-compatible wrapper. The original wrapper failed QtSpim parsing for all 30 controls. Archived command-line checks covered 438 distinct positions (439 rows). The historical Java replay matched 1,278 archived rows. This revision uses those measurements.
+
+\textit{Pass@1} is the observed proportion $c/n$ over all $n$ planned slots; prompt-level comparison and pass-after-feedback are N/A (not run). Among 771 API ordinary passers returning clean words on all 264 extra cases, let $E_i\in\{0,1\}$ flag any E8 mismatch and $R_{ig}\in\{0,1\}$ flag random group $g$:
+\begin{equation}\label{eq:gap}
+ D = \frac{100}{n}\sum_{i=1}^{n}\left(E_i - \frac{1}{32}\sum_{g=1}^{32} R_{ig}\right).
+\end{equation}
+We compute 95\% confidence intervals (CIs) via 10,000 task-clustered bootstrap draws (seed 342) using \eqref{eq:gap}; \texttt{analyze.py} consumes the RNG sequentially across chat then API groups. Sensitivity intervals are exploratory without Holm--Bonferroni adjustment; because five of seven include zero, treating them as a family warrants conservative interpretation.
+
+\section{Results: Pass@1 and Equal-Budget Testing}
+\subsection{First-Attempt Pass@1 by Model, Family, and Rule-Based Level}
+Fig.~\ref{fig:rates} and Table~\ref{tab:flow} summarize attrition. Chat programs achieved 900/900 (100.0\%), while API full-bank \textit{pass@1} spanned 22.3\% (Cohere) to 78.0\% (Gemini). In Fig.~\ref{fig:heatmap}, API family averages range from 34.7\% (Loops) to 49.0\% (Vectors/Remaining), dropping to 10.0\% (Qoff Arithmetic), 13.3\% (Qoff Loops), and 10/60 (Cohere A/L). Disabling thinking at 8,192 tokens raised code extraction (293 vs.\ 270) but coincided with much lower O3+E8 \textit{pass@1} (24.3\% vs.\ 60.7\%). Because token cap and thinking mode varied across separate API runs, this comparison cannot establish causality.
+
+\begin{figure}[!tb]\centering\includegraphics[width=\columnwidth]{rates.pdf}
+\caption{First-attempt \textit{pass@1} per 300 planned slots across stages. Chat batches (top) and independent API calls (bottom) are plotted separately.}\label{fig:rates}\end{figure}
+
+\begin{table}[t]
+\caption{From planned slots to testable procedures (300 planned each).}
+\label{tab:flow}\centering\footnotesize
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Condition & Code & Asm. & O3 & O3+E8 & Paired & All 267\\\midrule
+GPT Light  & 300 & 300 & 300 & 300 & 300 & 300\\
+GPT Medium & 300 & 300 & 300 & 300 & 300 & 300\\
+GPT High   & 300 & 300 & 300 & 300 & 300 & 300\\\midrule
+Gemini     & 300 & 296 & 258 & 234 & 248 & 234\\
+Cohere     & 300 & 265 & 124 &  67 &  90 &  67\\
+Q4096 on   & 184 & 176 & 139 & 125 & 130 & 120\\
+Q8192 on   & 270 & 250 & 208 & 182 & 194 & 174\\
+Q8192 off  & 293 & 253 & 142 &  73 & 109 &  70\\\midrule
+API subtot.& 1,347 & 1,240 & 871 & 681 & 771 & 665\\
+All slots  & 2,247 & 2,140 & 1,771 & 1,581 & 1,671 & 1,565\\\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:tiers} maps all 30 tasks into three structural levels defined in \path{Extension/LEVEL_RULE.md} (commit \texttt{0f13313}): L1 (16 scalar/loop tasks, 800 API slots), L2 (11 array/memory tasks, 550 slots), and L3 (3 helper/stack tasks: P3, P4, P6; 150 slots; 0 recursive tasks). Because primary outcomes were already known when this rule was written, this is a documented rule-based re-analysis, not a blind pre-registration. L1 drops 16.8 percentage points (pp) from O3 to the full 267-case bank ($(473-339)/800$), finishing below L2 full-bank (52.2\%, O3 61.5\%); L3 drops to a full-bank rate of 26.0\% (O3 40.0\%, wide CI from $n_{\text{tasks}}=3$).
+
+\begin{table}[t]\centering\footnotesize
+\caption{Full-bank (267-case) {\normalfont\itshape pass@1} (\%) by rule-based task level ($k$ = tasks, ref. = mean static non-NOP instructions per reference solution; documented re-analysis of known results; 0 recursive tasks; API 95\% CI from 10,000-draw task-clustered bootstrap, seed 342).}
+\label{tab:tiers}
+\setlength{\tabcolsep}{1.9pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Level ($k$, ref.) & GPT & Gem. & Coh. & Q4k & Q8k & Qoff & API [95\% CI]\\\midrule
+L1 (16, 10.4) & 100.0 & 77.5 & 26.3 & 37.5 & 55.0 & 15.6 & 42.4 [32.9, 52.5]\\
+L2 (11, 17.0) & 100.0 & 90.9 & 20.9 & 45.5 & 63.6 & 40.0 & 52.2 [40.0, 65.8]\\
+L3 (3, 25.3)  & 100.0 & 33.3 &  6.7 & 33.3 & 53.3 &  3.3 & 26.0 [6.0, 36.0]\\\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{heatmap.pdf}
+\caption{Full-bank (267-case) \textit{pass@1} by condition and family (60 slots per condition-family cell, 300 per pooled API family).}\label{fig:heatmap}\end{figure}
+
+\subsection{Targeted vs.\ Random Detection at Equal Budget}
+Among 771 paired API responses, E8 flagged 95 (12.32\%) vs.\ 85.59 random mean (11.10\%; $D=+1.22$ pp, 95\% CI $[-0.59, +3.14]$ pp; Fig.~\ref{fig:gap} and Table~\ref{tab:detect}). Arithmetic drove 60/95 targeted hits; Vectors slightly favored random (20.09 vs.\ 18). Procedures showed 0 numerical hits among 138 eligible responses due to survivorship: P3 alone lost 18/44 assembled attempts to mask violations, 8 to step limits, and 6 to exceptions (only 3/50 paired).
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{difference.pdf}
+\caption{Equal-budget wrong-result detection gap (targeted minus random, pp, with 95\% task-clustered bootstrap CIs).}\label{fig:gap}\end{figure}
+
+\begin{table}[t]\centering\footnotesize
+\caption{Equal-budget API detections (top) and exploratory sensitivity checks (bottom; unadjusted for multiplicity).}
+\label{tab:detect}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lrrr@{}}\toprule
+Group & Eligible & Targeted & Random mean\\\midrule
+Gemini & 248 & 14 & 11.03\\
+Cohere &  90 & 23 & 15.75\\
+Q4096 on & 130 & 5 & 9.38\\
+Q8192 on & 194 & 14 & 16.56\\
+Q8192 off & 109 & 39 & 32.88\\
+\textbf{API total} & \textbf{771} & \textbf{95} & \textbf{85.59}\\\midrule
+Sensitivity Check & $n$ & Gap (pp) & 95\% CI\\\midrule
+Variable O3 outputs & 563 & 1.48 & $[-0.89, 3.86]$\\
+Constant O3 outputs & 208 & 0.53 & $[-1.52, 3.25]$\\
+Equal task weights  & 771 & 1.80 & $[-0.13, 3.80]$\\
+Equal API condition & 771 & 2.04 & $[0.11, 4.79]$\\
+Disjoint random grp.& 771 & 1.33 & $[-0.53, 3.28]$\\
+Unique task+setting & 714 & 0.94 & $[-1.10, 2.96]$\\
+Any extra failure   & 871 & 3.42 & $[0.45, 6.88]$\\\bottomrule
+\end{tabular}}\end{table}
+
+Among 871 API attempts passing O3, 190 failed E8 and 16 more failed only at R256. This left 665 full MARS passes. Of these, 653 also passed ordinary QtSpim checks and twelve Gemini programs failed QtSpim parsing. At shorter prefixes (Fig.~\ref{fig:prefix}), targeted inputs led at two tests (61 vs.\ 53.38) and random inputs at four (73.44 vs.\ 69).
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{budget.pdf}
+\caption{Cumulative detection across ordered prefixes (771 paired API responses).}\label{fig:prefix}\end{figure}
+
+\section{Cross-Simulator Verification (QtSpim vs.\ MARS)}
+\subsection{Primary O3 Replay (1,347 API Slots)}
+We first replayed O3 in native Linux QtSpim 9.1.24 \cite{spim} (Table~\ref{tab:qtasym}). All 30 controls passed O3 (and O3+E8+R256 in the extension below). Across 1,347 extractable API slots (1,248 unique), 1,137 of 1,144 comparable triples matched (99.39\%), including 294 shared failures. However, excluding 203 uncompared slots obscures substantial asymmetry: \textbf{46 slots had parse asymmetry} (28 parsed only by MARS, 18 only by QtSpim incl.\ 8 passes and \texttt{Qoff\_A2\_R07} where \texttt{j \$ra} became \texttt{jr \$ra} and looped), 22 hit MARS \texttt{L} vs.\ QtSpim exceptions. Table~\ref{tab:qtasym} also excludes three attempts from direct comparison. For both \path{P6_cca9110fdd9c} attempts, MARS reached its step limit while QtSpim returned 641 with mask 4 (incorrect helper count). For \path{Q8192_P3_R01}, MARS returned three values with mask 4 while QtSpim raised a runtime error.
+
+\begin{table}[t]\centering\footnotesize
+\caption{QtSpim vs.\ MARS cross-tabulation (1,347 API slots; O3 only).}
+\label{tab:qtasym}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}llrrr@{}}\toprule
+QtSpim Status & MARS Category & Comp. & Uniq. & Slots\\\midrule
+\texttt{pass} & 3 outputs & match & 780 & 843\\
+\texttt{failed\_test} & 3 outputs & match & 271 & 294\\
+\texttt{parse\_error} & parse rej. & uncmp. & 88 & 89\\
+\texttt{parse\_error} & 3 outputs & uncmp. & 26 & 28\\
+\texttt{timed\_out} & limit (\texttt{L}) & uncmp. & 21 & 22\\
+\texttt{runtime\_error} & limit (\texttt{L}) & uncmp. & 15 & 22\\
+\texttt{runtime\_error} & excep.\ (\texttt{X}) & uncmp. & 21 & 21\\
+\texttt{pass/fail/rt/to} & parse rej. & uncmp. & 18 & 18\\
+\texttt{failed\_test} & 3 outputs & \textbf{diff.} & 6 & 7\\
+\texttt{failed\_test} & limit (\texttt{L}) & uncmp. & 1 & 2\\
+\texttt{runtime\_error} & 3 outputs & uncmp. & 1 & 1\\\bottomrule
+\end{tabular}}\end{table}
+
+All \textbf{six O3 value-difference programs (7 slots)} reflect undefined reads: five out-of-bounds (OOB) array reads---\path{Cohere_V6_R03/R04} (17 vs.\ 21), \path{Cohere_V6_R09} (17 vs.\ 21), \path{Q4096_P6_R09} (19 vs.\ 31), \path{Q4096_R6_R09} (7 vs.\ 3), \path{Qoff_R6_R10} (7 vs.\ 3)---plus \path{Gemini_L2_R04} reading an uninitialized stack byte via \texttt{lb} (0 vs.\ 56). One UI hang (\path{P2_7f5b7daab164}) resolved with \path{ShowUserStackSeg=false}.
+
+\subsection{Extended QtSpim E8+R256 Replay (Extension)}
+To expand beyond O3, we ran sequential single-instance Windows QtSpim 9.1.24 against E8+R256 for the 30 controls and all 780 unique API programs (843 slots) that passed O3 in both simulators (Table~\ref{tab:qtext}). All 30 controls passed 264/264 (7,920/7,920; \textbf{8,010/8,010 with O3}). All 780 E8 sets (100.0\%) and 773/780 R256 sets (99.10\%) completed with zero dropped captures (\textbf{204,128/205,920 = 99.13\%} unique API positions; 220,504/222,552 = 99.08\% slot-weighted). The remaining 657 API slots comprise 504 extracted submissions outside the joint O3 pass set and 153 without extractable code. GPT slots are outside this extension.
+
+\begin{table}[t]\centering\footnotesize
+\caption{Extended QtSpim 9.1.24 E8+R256 replay vs.\ MARS 4.5 (unique programs; 7 L5 R256 sets [1,792 pos.] not run).}
+\label{tab:qtext}
+\setlength{\tabcolsep}{1.7pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Scope & Exec.\ (\%) & Match & Both X/L & Diff & Exc/L$^\dagger$ & Agr.\ (\%)\\\midrule
+Controls (30) & 7,920 (100) & 7,920 & 0/0 & 0 & 0/0 & 100.00\\
+API E8 (780) & 6,240 (100) & 6,103 & 115/12 & 1 & 9/0 & 99.98\\
+API R256 (773) & 197,888 (99.1) & 191,681 & 5,403/0 & 733 & 65/6 & 99.62\\
+\textbf{API Total} & \textbf{204,128 (99.1)} & \textbf{197,784} & \textbf{5,518/12} & \textbf{734} & \textbf{74/6} & \textbf{99.63}\\\bottomrule
+\multicolumn{7}{@{}l}{\scriptsize $^\dagger$QtSpim exc.\ vs.\ MARS \texttt{L} (74) / MARS \texttt{L} vs.\ QtSpim word (6). 0 mask diffs.}
+\end{tabular}}\end{table}
+
+Of the 198,518 comparable word pairs, 197,784 agreed and no mask differed. Both simulators reported exceptions in 5,518 positions and limits in 12. The 814 observed disagreements comprise 734 different words, 74 QtSpim exceptions against MARS limits and six QtSpim words against MARS limits. The ledger marks 33 explanations verified and 781 proposed. Reads beyond an array may expose different buffer contents. QtSpim reused a batch buffer. Within one Java virtual machine, \texttt{Replay.java} cleared memory block tables and reset registers between cases. Matching exception categories do not identify a common cause. Selected command-line checks ran separately.
+
+Seven L5 random sets (1,792 positions) were unrun. Of 657 API slots outside the extension, 504 have ordinary QtSpim records and 153 yielded no source. All 900 chat programs underwent ordinary checks and a sample of 30 underwent O3+E8 checks (330/330 agreements).
+
+\section{Bug Taxonomy and Delay Model}
+\subsection{Taxonomy Across All 682 Failing/Rejected API Slots}
+The taxonomy covers $1{,}347-665=682$ extracted API programs that failed or were rejected. Each has one primary label (Fig.~\ref{fig:tax}, Table~\ref{tab:tax}). In \path{Evidence/Bug_Taxonomy.csv}, 311 submissions carry 323 secondary labels. Only 29 primary records have source-audit status. A step limit alone cannot establish nontermination. The 107 rejections represent 106 distinct task and source pairs.
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{taxonomy.pdf}
+\caption{Primary defect classes across all 682 failing/rejected API slots. Reported breakdown of 70 exceptions (audit archive unavailable).}\label{fig:tax}\end{figure}
+
+\begin{table}[t]\centering\footnotesize
+\caption{Bug taxonomy for 682 failing/rejected API slots (GPT: 0 failures).}
+\label{tab:tax}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lrl@{}}\toprule
+Bug Class & Slots (\%) & Example(s)\\\midrule
+Wrong result & 330 (48.4\%) & \texttt{A2\_R04}, \texttt{L3\_R01}, \texttt{R3\_R08}\\
+Syntax / assem. & 107 (15.7\%) & \texttt{A1\_R05}, \texttt{L1\_R06} (\texttt{srli})\\
+Exceptions$^\dagger$ & 70 (10.3\%) & \texttt{A1\_R01}, \texttt{L3\_R08}, \texttt{L6\_R07}\\
+Loop or step limit & 63 (9.2\%) & \texttt{L3\_R10} (\texttt{mflo} missing)\\
+Call conv./helper & 61 (8.9\%) & \texttt{P4\_R02}, \texttt{P6\_R01}, \texttt{P3\_R01}\\
+\texttt{\$s} not saved & 37 (5.4\%) & \texttt{P4\_R01}, \texttt{Qoff\_L3\_R04}\\
+Stack misuse & 7 (1.0\%) & \texttt{V5\_R04}, \texttt{L2\_R04}, \texttt{P2\_R04}\\
+Off-by-one loop & 6 (0.9\%) & \texttt{V6\_R03}, \texttt{P6/R6\_R09}\\
+\texttt{\$ra} not saved & 1 (0.1\%) & \texttt{Qoff\_R2\_R09} (\texttt{A2\_R07}$^*$)\\
+Misaligned / width$^\ddagger$ & 0 (0.0\%) & \texttt{V1\_R06} (rt.), \texttt{L2\_R04} (\texttt{lb})\\
+Wrong syscall & 0 (0.0\%) & N/A (forbidden; 0 in 1,347)\\\bottomrule
+\multicolumn{3}{@{}l}{\scriptsize $^\dagger$57 ovf., 6 misaligned rt., 3 ptr., 4 stack (reported). $^*$Also \texttt{j \$ra}.}\\
+\multicolumn{3}{@{}l}{\scriptsize $^\ddagger$0 static odd \texttt{lw/sw}; 6 runtime misaligned in $^\dagger$; 1 \texttt{lb} (\texttt{Gemini\_L2\_R04}).}
+\end{tabular}}\end{table}
+
+The reported exception breakdown (audit archive unavailable) lists 57 arithmetic overflows, \textbf{6 runtime misaligned word accesses}, 3 other invalid pointers (\path{Qoff_V2_R01/R09}, \path{Q8192_R3_R06}), and 4 stack exceptions (\path{Cohere_V6_R08}, \path{Qoff_P5_R02/R03/R10}). \path{Cohere_V1_R06} subtracts the remaining length $n$ from $4n$, giving byte offset $3n$ instead of $4(n-1)$. The other cases include \path{Qoff_R3_R01} and \path{Qoff_V3_R05/R07} (omitting $\times 4$ scaling), and \path{Qoff_A6_R07/R10} (dereferencing scalar \texttt{\$a0}). Scanning all 1,347 extracted API files confirms 0 \texttt{syscall} instructions, 0 odd literal \texttt{lw/sw} offsets, and 1 byte-width load (\texttt{lb} in \path{Gemini_L2_R04}). Other audited defects include RISC-V \texttt{srli} (\path{Q4096_L1_R06}), duplicate \texttt{p\_loop} (\path{Qoff_L6_R09}), missing \texttt{probe:} (\path{Q8192_V3_R03}), frame self-overwrite (\path{Qoff_V5_R04}), \texttt{\$fp} restored before \texttt{\$ra} (\path{Qoff_P2_R04/R06/R10}), clobbered \texttt{\$ra} (\path{Qoff_R2_R09}), and \texttt{\$a1} clobbered by \texttt{lowmul} (\path{Cohere_P6_R01}).
+
+\subsection{Static and Traced Dynamic Single-Cycle Delay Model}
+We assume an illustrative 800 ps single-cycle load path based on the textbook model \cite{clock} (IF 200, ID 100, ALU 200, MEM 200, WB 100 ps; Fig.~\ref{fig:path}). Across all 30 references, estimated non-NOP body cost averages 5.07 ns (A, max 12.00 ns), 13.33 ns (L, max 28.00 ns), 13.73 ns (V, max 20.00 ns), 14.40 ns (P, max 22.40 ns), and 10.80 ns (R, max 17.60 ns; Fig.~\ref{fig:delay}). Across 1,565 full passers, GPT averages 9.16--9.56 ns (11.45--11.95 instr.) vs.\ Gemini 19.44 ns, Cohere 16.36 ns, Qoff 16.27 ns, Q8192 13.71 ns, and Q4096 12.14 ns.
+
+Table~\ref{tab:dyn} estimates costs from selected non-\texttt{nop} body instructions. Helper work is excluded for P3. In L3, 52 cycles at 0.8 ns give 41.6 ns. Each of six multiplications already contributes one cycle. A 32-cycle multiplication adds 31 cycles, giving $(52+6\times31)\times0.8=190.4$ ns. These are modeled costs.
+
+\begin{table}[t]\centering\footnotesize
+\caption{Estimated body cost at 800 ps per cycle with a 32-cycle multiply scenario.}
+\label{tab:dyn}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}llrrr@{}}\toprule
+Task & Input & Dyn.\ instr. & 1-cyc (ns) & \texttt{mult}-32 (ns)\\\midrule
+A6 & any $x$ (ref) & 4 & 3.2 & 3.2\\
+A1 & any $(x,y)$ & 15 & 12.0 & 12.0\\
+L3 & $x=0$ / $|x|<10$ & 7 & 5.6 & 5.6\\
+L3 & $x=42$ (1 \texttt{multu}) & 17 & 13.6 & 38.4\\
+L3 & $x=10^6$ (6 \texttt{multu}) & 52 & 41.6 & 190.4\\
+V1 & $n=0 / 8 / 16$ & 3 / 43 / 83 & 2.4 / 34.4 / 66.4 & same\\
+P3 & $n=8$ (body only) & 65 & 52.0 & 52.0\\\bottomrule
+\end{tabular}}\end{table}
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{path.pdf}
+\caption{Textbook single-cycle load critical path (800 ps; P\&H \cite{clock}).}\label{fig:path}\end{figure}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{delay.pdf}
+\caption{Static single-cycle body latency range and mean across all 30 references.}\label{fig:delay}\end{figure}
+
+\section{Discussion and Limitations}\label{sec:limits}
+Additional tests exposed failures in 206/871 API programs that passed the ordinary examples (23.65\%). Students checking only typical values could miss the zero-input bug or a corrupted saved register. Boundary testing should complement randomized cases and state checks. Of the 190 targeted failures, 18 hit step limits, 76 raised exceptions and 96 returned wrong results without an exception or step limit. One of those 96, \path{Qoff_P6_R10}, raised an exception on a random input. Excluding it left 95 targeted detections in the paired comparison. The 294 shared ordinary failures show that agreement alone cannot certify correctness.
+
+The numerical comparison excludes 100 ordinary passers (82 exceptions and 18 step limits). Its interval includes zero and applies only to survivors. Three Qwen configurations supply 900/1,500 API slots (60\% weight). Full success ranged from 67/300 for Cohere to 234/300 for Gemini. Qwen at 8,192 tokens yielded 174 passes with thinking enabled versus 70 without, a 34.7-point gap. The configurations ran separately, so the differences need not be causal.
+
+\textit{Why the configuration matters.} At 8,192 tokens, disabling thinking increased the number of extractable Qwen procedures from 270 to 293, yet full passes fell from 174 to 70. Counting usable replies alone would therefore reverse the ordering of these two settings. Formatting also matters. Requiring unfenced code would exclude all 67 Cohere passes while retaining all 234 Gemini passes.
+
+\textit{How weighting changes the estimate.} Across the five API settings, 665 of 1,500 attempts passed (44.33\%). To give each model family equal weight, we first averaged the three Qwen rates, then averaged that result with the Gemini and Cohere rates. This gives 46.93\%. The difference reflects how often each family enters the calculation. Both estimates describe the same attempts.
+
+\textit{Which tests expose errors?} The targeted minus random detection gap ranged from $-3.37$ percentage points for Q4096 to $+8.06$ for Cohere. For example, among 90 eligible Cohere procedures, the eight targeted tests detected 23 failures, compared with 15.75 on average per random group of eight. These subgroup differences are descriptive. The pooled interval includes zero.
+
+\textit{Limits of the benchmark.} Each GPT setting reached 300/300. At this ceiling, the pass rate cannot distinguish the three settings. Shared context and repeated sources further limit comparisons. For 327 of 330 wrong results, the exact cause lacks independent verification.
+
+\textit{Deviations from the project brief.} We used 30 tasks and one detailed prompt each. The three structural levels (16/11/3) were assigned after observing results. There was no plain prompt arm, recursion, syscall selection or byte/halfword task. Section~VI describes selective QtSpim testing. No feedback rounds ran, so time to repair and post-feedback pass rates remain unknown. The extension templates are unexecuted.
+
+\textit{Data Availability.} {\raggedright The local v1.0.3 candidate is unpublished. Run \texttt{python -B verify.py} at its root to check hashes, structure and selected data invariants. This does not run either simulator. Project site: \url{https://github.com/Bahaa-E/mips32-llm-testing-research}.\par}
+\section{Conclusion}
+Full-bank API success ranged from 22.3\% to 78.0\%. The largest primary failure group was wrong results (330/682). On the 771 eligible attempts, detection was 12.32\% for targeted inputs versus 11.10\% on average per random group of eight. Nearly one in four initial API passers failed later tests. Agreement between simulators alone also cannot establish correctness, since both agreed on 294 ordinary failures.
+
+\section*{Acknowledgment}
+AI tools assisted with code, analysis, drafting and revision. ChatGPT was also used to organize project files,\vadjust{\vfil\penalty-10000} assist with some literature searching and apply formatting edits. Claude was used to help understand some concepts, review the paper and suggest formatting changes. Generated programs under evaluation are archived separately from these materials.
+
+
+
+
+\begin{thebibliography}{18}
+\bibitem{r1} M. Chen et al., ``Evaluating large language models trained on code,'' arXiv:2107.03374, 2021.
+\bibitem{r2} J. Austin et al., ``Program synthesis with large language models,'' arXiv:2108.07732, 2021.
+\bibitem{r3} J. Liu, C. S. Xia, Y. Wang, and L. Zhang, ``Is your code generated by ChatGPT really correct? Rigorous evaluation of large language models for code generation,'' in \textit{Adv. Neural Inf. Process. Syst.}, vol. 36, 2023.
+\bibitem{r4} F. Cassano et al., ``MultiPL-E: A scalable and polyglot approach to benchmarking neural code generation,'' \textit{IEEE Trans. Softw. Eng.}, vol. 49, no. 7, pp. 3675--3691, 2023, doi: 10.1109/TSE.2023.3267446.
+\bibitem{r5} Y. Lai et al., ``DS-1000: A natural and reliable benchmark for data science code generation,'' in \textit{Proc. 40th Int. Conf. Mach. Learn.}, vol. 202, 2023, pp. 18319--18345.
+\bibitem{r6} T. Y. Zhuo et al., ``BigCodeBench: Benchmarking code generation with diverse function calls and complex instructions,'' in \textit{Proc. Int. Conf. Learn. Represent.}, 2025.
+\bibitem{r7} N. Jain et al., ``LiveCodeBench: Holistic and contamination free evaluation of large language models for code,'' in \textit{Proc. Int. Conf. Learn. Represent.}, 2025.
+\bibitem{r8} C. Y. Leung, C. Gordon, E. Kazakou, and Y. Rajasekhar, ``Analyzing the use of auto-graded labs with a built-in simulator to learn assembly programming,'' in \textit{Proc. ASEE Annu. Conf. Expo.}, 2022, doi: \mbox{\texttt{10.18260/1-2-{}-41512}}.
+\bibitem{quarch} S. Prakash et al., ``QuArch: A benchmark for evaluating LLM reasoning in computer architecture,'' arXiv:2510.22087v1, 2025.
+\bibitem{rebench} J. Y. Won, X. Jin, S. Ma, and Z. Lin, ``REBENCH: A procedural, fair-by-construction benchmark for LLMs on stripped-binary types and names (Extended Version),'' arXiv:2604.27319, 2026.
+\bibitem{vecintrin} L. Han, C. Kang, M. Xing, and Y. Wu, ``VecIntrinBench: Benchmarking cross-architecture intrinsic code migration for RISC-V Vector,'' arXiv:2511.18867, 2025.
+\bibitem{super} A. Wei et al., ``SuperCoder: Assembly program superoptimization with large language models,'' arXiv:2505.11480, 2025.
+\bibitem{tc} Z. Yang, Z. Kuang, X. Xia, and Y. Zhao, ``Can LLMs generate high-quality test cases for algorithm problems? TestCase-Eval: A systematic evaluation of fault coverage and exposure,'' arXiv:2506.12278, 2025.
+\bibitem{febe} D. Dai et al., ``FeedbackEval: A benchmark for evaluating large language models in feedback-driven code repair tasks,'' arXiv:2504.06939, 2025.
+\bibitem{inspect} Y. Wang et al., ``InspectCoder: Dynamic analysis-enabled self repair through interactive LLM-debugger collaboration,'' arXiv:2510.18327, 2025.
+\bibitem{mars} K. Vollmar and P. Sanderson, ``MARS: An education-oriented MIPS assembly language simulator,'' in \textit{Proc. 37th SIGCSE Tech. Symp. Comput. Sci. Educ.}, 2006, pp. 239--243.
+\bibitem{spim} J. Larus, ``SPIM: A MIPS32 Simulator.'' Accessed: Dec.\ 19, 2026. [Online]. Available: \url{https://spimsimulator.sourceforge.net/}
+\bibitem{clock} D. A. Patterson and J. L. Hennessy, \textit{Computer Organization and Design: The Hardware/Software Interface}, 5th ed. Morgan Kaufmann, 2014, pp. 274--275, Fig. 4.26.
+\end{thebibliography}
+\end{document}
+
+

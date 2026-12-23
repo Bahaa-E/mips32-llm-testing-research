@@ -10,8 +10,7 @@
 6. **Reasoning-budget truncation:** `MIPS_Router_900.zip` omits `reasoning_tokens` for `Q4096`; `Q8192` shows heavy reasoning usage, strongly indicating hidden reasoning exhausted `Q4096`'s 4,096-token budget (114 length stops, 88 empty).
 7. **Incomplete literature search log:** `Source_Code/results/literature_search_log.csv` is incomplete and cannot establish priority.
 8. **External simulator binaries not bundled:** `Mars4_5.jar` and QtSpim 9.1.24 are not redistributed in this repository; live re-execution requires installing them locally.
-9. **Outstanding final video:** The final `v1.0.3` experiment recording was not attached (`video/README.md`).
-10. **Publication status:** Course research project; **not** peer-reviewed or accepted by an IEEE conference.
+9. **Publication status:** Course research project; **not** peer-reviewed or accepted by an IEEE conference.
 
 ## Deviations from the ECE342 Project 5 Course Brief
 

@@ -399,7 +399,7 @@ export default function App() {
             ['Results Workbook (.xlsx)', studyData.meta.workbookUrl, '13 sheets, 394 live formulas, 0 errors'],
             ['Presentation (PDF, 10 slides)', studyData.meta.slidesPdfUrl, '10-minute course talk deck'],
             ['Presentation (PPTX)', studyData.meta.slidesPptxUrl, 'Editable deck with 600s speaker notes'],
-            ['Walkthrough Video (MP4)', studyData.meta.videoUrl, '4:32 1080p live MARS & QtSpim run'],
+            ['Experiment Video (MP4, v1.0.3)', studyData.meta.videoUrl, '2:58 1080p live MARS & QtSpim experiment demonstration (156.93 MiB)'],
             ['Video Captions (SRT)', studyData.meta.captionsUrl, '49 timed cues matching narration'],
             ['Reproducibility Archive (.zip)', studyData.meta.reproZipUrl, 'Complete v1.0.1 verified snapshot'],
             ['Release v1.0.1', studyData.meta.releaseUrl, 'All 8 asset hashes & release notes'],

@@ -33,7 +33,7 @@ mips32-llm-testing-research/
 ├── Extension/      # Extended QtSpim 9.1.24 scripts & results/ (EXTENSION_SHA256SUMS.txt)
 ├── Evidence/       # 682-slot taxonomy and audit CSVs
 ├── Extensions_Kit/ # Unexecuted templates (not run)
-└── video/          # README.md noting final v1.0.3 video is pending
+└── video/          # Published v1.0.3 experiment video link, metadata & SHA-256 (release asset)
 ```
 
 ## 3. Level 1 — Archive Integrity Verification (Offline, Safe)

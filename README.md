@@ -6,7 +6,7 @@
 [![Release v1.0.3](https://img.shields.io/badge/version-v1.0.3-blue)](https://github.com/Bahaa-E/mips32-llm-testing-research/releases/tag/v1.0.3)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB)](https://www.python.org/)
 
-**Quick Links:** [Start Here](START_HERE.md) · [Final IEEE Paper (PDF)](paper/MIPS_IEEE_Balanced.pdf) · [LaTeX Source](paper/main.tex) · [Results Workbook (XLSX)](results/MIPS_Results.xlsx) · [Presentation (PPTX)](<presentation/Can we trust AI-generated MIPS code_.pptx>) · [Presentation (PDF)](<presentation/Can we trust AI-generated MIPS code_.pdf>) · [Video Status](video/README.md) · [Reproducibility Guide](REPRODUCIBILITY.md) · [Citation](CITATION.cff) · [License Notes](LICENSE_NOTES.md)
+**Quick Links:** [Start Here](START_HERE.md) · [Final IEEE Paper (PDF)](paper/MIPS_IEEE_Balanced.pdf) · [LaTeX Source](paper/main.tex) · [Results Workbook (XLSX)](results/MIPS_Results.xlsx) · [Presentation (PPTX)](<presentation/Can we trust AI-generated MIPS code_.pptx>) · [Presentation (PDF)](<presentation/Can we trust AI-generated MIPS code_.pdf>) · [Experiment Video (MP4, 2:58)](https://github.com/Bahaa-E/mips32-llm-testing-research/releases/download/v1.0.3/MIPS32_Experiment_Demonstration_v1.0.3.mp4) · [Reproducibility Guide](REPRODUCIBILITY.md) · [Citation](CITATION.cff) · [License Notes](LICENSE_NOTES.md)
 
 > **Publication status note (v1.0.3):** The authoritative paper [`paper/MIPS_IEEE_Balanced.pdf`](paper/MIPS_IEEE_Balanced.pdf) and its matching source [`paper/main.tex`](paper/main.tex) retain their historical wording *"The local v1.0.3 candidate is unpublished."* unchanged under strict artifact preservation rules. Version **v1.0.3** is now published in this repository. This is a university course research project — it is **not** peer-reviewed and has **not** been accepted by an IEEE conference.
 
@@ -148,7 +148,6 @@ All **682** failing or rejected API slots are classified in `Evidence/Bug_Taxono
 - **Limited root-cause verification:** 327 of 330 wrong-result slots and 781 of 814 extended QtSpim disagreements lack independent causal verification.
 - **Incomplete literature log:** `Source_Code/results/literature_search_log.csv` is incomplete and cannot establish priority.
 - **Unexecuted extension templates:** Templates in `Extensions_Kit/` and `harness_v2_strict.py` were not executed.
-- **Outstanding video:** Final v1.0.3 experiment recording is not yet attached (`video/README.md`).
 - **Academic status:** Course research project; **not** peer-reviewed or IEEE-accepted.
 
 See [`LIMITATIONS.md`](LIMITATIONS.md) for the complete list.
@@ -188,13 +187,17 @@ mips32-llm-testing-research/
 │   └── results/               # 11 hashed evidence files + EXTENSION_SHA256SUMS.txt
 ├── Evidence/                  # Exhaustive 682-slot taxonomy and audit CSV tables
 ├── Extensions_Kit/            # Unexecuted future-work prompt/repair templates
-├── video/                     # Video status README (final v1.0.3 recording pending)
+├── video/                     # Published v1.0.3 experiment video link, metadata & SHA-256 (release asset)
 ├── docs/                      # Supporting guides, SVG assets, and PNG/SVG summary figures
 ├── website/                   # Optional React research website (contains v1.0.1-era UI copy)
 └── MIPS_Demo.html             # Offline interactive bug-taxonomy failure viewer
 ```
 
 *Note:* Raw response archives are retained at `Source_Code/inputs/` (rather than moved to a new top-level `raw_responses/` directory) so that `Source_Code/build.py` and existing relative paths work unchanged.
+
+### Experiment Video (`v1.0.3` Release Asset)
+
+- **Watch / Download:** [MIPS32_Experiment_Demonstration_v1.0.3.mp4](https://github.com/Bahaa-E/mips32-llm-testing-research/releases/download/v1.0.3/MIPS32_Experiment_Demonstration_v1.0.3.mp4) — **`2:58`** (`178.667 s`), **`156.93 MiB`** (`164,553,027` bytes), `1920×1080` `30 fps` H.264 / 48 kHz stereo AAC (details & SHA-256 in [`video/README.md`](video/README.md)).
 
 ## 13. Installation
 

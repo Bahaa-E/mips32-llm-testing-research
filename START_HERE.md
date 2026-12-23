@@ -10,7 +10,7 @@ Welcome to **Beyond Basic Testing: Functional Correctness, Bug Taxonomy, and Fai
 | Matching LaTeX Source | [`paper/main.tex`](paper/main.tex) | Exact source, `references.bib`, `IEEEtran.cls`, figures, and `data/` |
 | Results Workbook | [`results/MIPS_Results.xlsx`](results/MIPS_Results.xlsx) | 18 worksheets, 8 charts, 2,400 planned slots (byte-for-byte original) |
 | Final Presentation | [`presentation/Can we trust AI-generated MIPS code_.pptx`](<presentation/Can we trust AI-generated MIPS code_.pptx>) | 10-slide presentation + read-only exported PDF alongside it |
-| Experiment Video | [`video/README.md`](video/README.md) | **Outstanding:** final v1.0.3 recording not yet supplied |
+| Experiment Video | [MP4 (2:58, 156.93 MiB)](https://github.com/Bahaa-E/mips32-llm-testing-research/releases/download/v1.0.3/MIPS32_Experiment_Demonstration_v1.0.3.mp4) ([details](video/README.md)) | Final `v1.0.3` 1080p live experiment demonstration (release asset) |
 | Extended QtSpim Data | [`Extension/results/`](Extension/results/) | 204,128 / 205,920 positions; 814 observed disagreements (781 proposed, 33 verified) |
 | Benchmark & Raw Data | [`Source_Code/`](Source_Code/) | 30 reference `.s`, `prompts.json`, `task_cards.md`, 1,872 `subjects/`, `inputs/`, `results/` |
 | Bug Taxonomy | [`Evidence/Bug_Taxonomy.csv`](Evidence/Bug_Taxonomy.csv) | All 682 failing/rejected API slots |
